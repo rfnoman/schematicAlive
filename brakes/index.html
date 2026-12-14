@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Car Brakes Work: build a disc brake, run it | Schematic Alive</title>
+<meta name="description" content="Put a car disc brake together, press Run and watch how one foot stops a one-tonne car: pedal, master cylinder, brake fluid, caliper, pads and friction. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Your Foot Stops a One-Tonne Car",
+  "description": "Press the pedal and it shoves a piston into the master cylinder. Brake fluid can't be squeezed, so it pushes the caliper pistons, which clamp the pads onto the spinning disc. Friction turns speed into heat and the car slows down.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT39S",
+  "embedUrl": "https://www.youtube.com/embed/ouHLuXWisx8",
+  "contentUrl": "https://www.youtube.com/shorts/ouHLuXWisx8"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Brakes</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Disc brake workbench: drag the parts into place">
+      <!-- tray -->
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: the parts that are already fitted ===== -->
+      <g id="context">
+        <!-- firewall -->
+        <path class="ctx2" d="M170 96 V430"/>
+        <path class="ctx2" d="M170 110 l-10 10 M170 150 l-10 10 M170 190 l-10 10 M170 340 l-10 10 M170 380 l-10 10 M170 420 l-10 10"/>
+
+        <!-- speed gauge -->
+        <path class="ctx" d="M400 120 A70 70 0 0 1 540 120"/>
+        <path class="ctx2" d="M400 120 h10 M540 120 h-10 M470 50 v10 M420.5 70.5 l7 7 M519.5 70.5 l-7 7"/>
+        <line id="needle" class="stroke-focus" data-f="speed" x1="470" y1="120" x2="510" y2="80" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="470" cy="120" r="7" class="solid"/>
+        <text id="speedText" class="gauge-text halo" x="470" y="160">60 km/h</text>
+        <text class="gauge-sub" x="470" y="182">WHEEL SPEED</text>
+
+        <!-- pedal (rotates about its pivot) -->
+        <g id="pedal" data-f="pedal">
+          <path class="solid fill" d="M113 156 L127 156 L106 462 L92 462 Z"/>
+          <rect class="solid fill" x="60" y="460" width="66" height="18" rx="4"/>
+          <path class="fine" d="M66 466 h54 M66 472 h54"/>
+        </g>
+        <circle class="solid" cx="120" cy="160" r="10"/>
+        <circle cx="120" cy="160" r="3" fill="#000"/>
+        <path class="ctx" d="M96 132 h48 v-18 h-48 Z"/>
+        <line id="pushrod" x1="112" y1="275" x2="200" y2="275" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- master cylinder -->
+        <rect class="solid" x="245" y="212" width="70" height="38" rx="4"/>
+        <g data-f="fluid"><rect class="fluid" x="249" y="226" width="62" height="21"/></g>
+        <rect class="solid" x="265" y="203" width="30" height="10" rx="2"/>
+        <path class="fine" d="M252 220 h56"/>
+        <rect class="solid" x="190" y="250" width="170" height="50" rx="5"/>
+        <rect x="196" y="260" width="160" height="30" fill="#fff" stroke="#000" stroke-width="1.3"/>
+        <g data-f="fluid"><rect id="mfluid" class="fluid" x="240" y="261" width="114" height="28"/></g>
+        <g id="mpiston" data-f="mpiston">
+          <rect class="solid fill" x="200" y="261" width="40" height="28" rx="2" style="stroke-width:2"/>
+          <path class="fine" d="M210 261 v28 M232 261 v28"/>
+        </g>
+        <path class="fine" d="M200 300 v8 M350 300 v8"/>
+
+        <!-- brake line -->
+        <path class="pipe" d="M360 275 H652"/>
+        <g data-f="fluid"><path class="fluid-line" d="M360 275 H652"/></g>
+        <path id="pulse" class="pulse" d="M360 275 H652"/>
+        <path class="fine" d="M560 266 v18 M574 266 v18"/>
+
+        <!-- fluid in the caliper bore (shows through the caliper's opening) -->
+        <g data-f="fluid"><rect id="cfluid" class="fluid" x="670" y="237" width="13" height="76"/></g>
+
+        <!-- wheel hub, axle, tyre -->
+        <path class="ctx" d="M829 388 H990 M829 412 H990"/>
+        <rect class="ctx" x="855" y="350" width="50" height="100" rx="6"/>
+        <path class="ctx2" d="M862 362 h36 M862 438 h36"/>
+        <rect class="ctx2" x="935" y="170" width="50" height="460" rx="22"/>
+        <path class="ctx2" d="M935 250 h50 M935 550 h50"/>
+        <path id="spin" class="motion" d="M918 322 A16 78 0 0 1 918 478" stroke-dasharray="10 10" opacity="0"/>
+        <path id="spinHead" class="motion" d="M908 468 L918 478 L926 466" opacity="0"/>
+
+        <!-- heat leaving the disc -->
+        <g id="heat" opacity="0">
+          <path class="motion" d="M762 470 q-10 -6 -20 0 t-20 0 t-20 0"/>
+          <path class="motion" d="M762 510 q-10 -6 -20 0 t-20 0 t-20 0"/>
+          <path class="motion" d="M762 550 q-10 -6 -20 0 t-20 0 t-20 0"/>
+          <path class="motion" d="M808 480 q10 -6 20 0 t20 0 t20 0"/>
+          <path class="motion" d="M808 520 q10 -6 20 0 t20 0 t20 0"/>
+          <path class="motion" d="M808 560 q10 -6 20 0 t20 0 t20 0"/>
+        </g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="disc" data-f="disc">
+          <rect class="solid fill" x="-12" y="-180" width="24" height="360" rx="3"/>
+          <path class="fine" d="M-3 -172 V172 M3 -172 V172"/>
+          <path class="fine" d="M-3 -150 h6 M-3 -120 h6 M-3 -90 h6 M-3 -60 h6 M-3 60 h6 M-3 90 h6 M-3 120 h6 M-3 150 h6"/>
+          <rect class="solid fill" x="12" y="-55" width="32" height="110" rx="3"/>
+          <path class="fine" d="M12 -40 H58 M12 -30 H58 M12 30 H58 M12 40 H58 M22 -55 v110"/>
+        </g>
+
+        <g id="caliper" data-f="caliper">
+          <path class="solid fill" d="M-135 -95 H95 V55 H42 V-70 H-30 V-40 H-115 V40 H-30 V70 H-135 Z"/>
+          <rect class="solid" x="-126" y="-110" width="14" height="15" rx="2"/>
+          <path class="fine" d="M-135 -80 H95 M-135 55 H-30 M-120 70 v-110"/>
+          <circle class="fine" cx="68" cy="-20" r="7"/>
+          <circle class="fine" cx="68" cy="25" r="7"/>
+          <circle class="fine" cx="-135" cy="0" r="6"/>
+          <g data-f="seal">
+            <rect class="dark fill" x="-66" y="-48" width="10" height="8"/>
+            <rect class="dark fill" x="-66" y="40" width="10" height="8"/>
+          </g>
+        </g>
+
+        <g id="piston" data-f="piston">
+          <rect class="solid fill" x="-30" y="-38" width="60" height="76" rx="3"/>
+          <path class="fine" d="M30 -26 H-12 V26 H30"/>
+        </g>
+
+        <g id="padA" data-f="pads">
+          <rect class="dark" x="-11" y="-38" width="8" height="76" rx="1"/>
+          <rect class="solid fill" x="-3" y="-34" width="14" height="68" rx="2" style="stroke-width:2"/>
+          <path class="fine" d="M-3 -2 h14 M-3 2 h14"/>
+        </g>
+        <g id="padB" data-f="pads">
+          <rect class="dark" x="-11" y="-38" width="8" height="76" rx="1"/>
+          <rect class="solid fill" x="-3" y="-34" width="14" height="68" rx="2" style="stroke-width:2"/>
+          <path class="fine" d="M-3 -2 h14 M-3 2 h14"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/ouHLuXWisx8" target="_blank" rel="noopener">Watch on YouTube: How Your Foot Stops a One-Tonne Car</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  let spinPhase = 0;
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 620',
+    video: { id: 'ouHLuXWisx8', start: 5.6, end: 38.5, poster: 'poster.jpg' },
+    parts: [
+      { id: 'disc',    start: [150, 890],  hint: 'The disc bolts onto the wheel hub, on the axle at the right.' },
+      { id: 'padA',    start: [560, 790], hint: 'A pad goes on each side of the disc, friction side facing it.' },
+      { id: 'caliper', start: [330, 900], hint: 'The caliper wraps over the top edge of the disc.' },
+      { id: 'padB',    start: [860, 960], hint: 'A pad goes on each side of the disc, friction side facing it.' },
+      { id: 'piston',  start: [700, 900], hint: 'The piston sits inside the caliper, where the brake fluid pushes.' },
+    ],
+    slots: {
+      disc:    { x: 785, y: 400, accepts: ['disc'] },
+      caliper: { x: 785, y: 275, accepts: ['caliper'] },
+      piston:  { x: 713, y: 275, accepts: ['piston'] },
+      padIn:   { x: 754, y: 275, accepts: ['padA', 'padB'] },
+      padOut:  { x: 816, y: 275, accepts: ['padA', 'padB'], mirror: true },
+    },
+    steps: [
+      { t: 5.6,  name: 'Pedal',    label: 'Master cylinder', caption: 'Press the pedal, and it shoves a piston into the master cylinder.', focus: { mpiston: 'red', pedal: 'gold' } },
+      { t: 9.7,  name: 'Fluid',    label: 'Master cylinder', caption: 'Brake fluid races down thin pipes!', focus: { fluid: 'green', mpiston: 'gold' } },
+      { t: 12.9, name: 'Piston',   label: 'Caliper',  caption: 'Here\u2019s the clever part! Fluid can\u2019t be squeezed, so it pushes the caliper pistons.', focus: { piston: 'red', fluid: 'gold' } },
+      { t: 19.4, name: 'Clamp',    label: 'Caliper',  caption: 'They clamp the pads onto the spinning disc!', focus: { pads: 'red', caliper: 'gold' } },
+      { t: 22.7, name: 'Friction', label: 'Friction', caption: 'Friction turns all that speed into heat, and the car slows down.', focus: { disc: 'red', pads: 'gold' } },
+      { t: 28.6, name: 'Stopped',  label: 'Brakes',   caption: 'That\u2019s how brakes work!', focus: { speed: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. How does a car turn its wheels? Find out in the full video!' },
+
+    animate(t, dt, mode) {
+      const press = sm(t, 5.8, 6.8) * (1 - sm(t, 28.8, 29.6));     // pedal down
+      const pist  = sm(t, 15.4, 16.6) * (1 - sm(t, 29.0, 30.0));   // caliper piston out
+      const clamp = sm(t, 19.5, 20.5) * (1 - sm(t, 29.3, 30.3));   // caliper slides, outer pad meets disc
+      const heat  = sm(t, 21, 23.5) * (1 - sm(t, 27, 31));
+      const speed = t < 20 ? 60 : 60 * (1 - sm(t, 20, 28.2));
+
+      // pedal and pushrod
+      const a = -9 * press, r = a * Math.PI / 180;
+      $('pedal').setAttribute('transform', `rotate(${a} 120 160)`);
+      const ax = 120 + (-8) * Math.cos(r) - 115 * Math.sin(r);
+      const ay = 160 + (-8) * Math.sin(r) + 115 * Math.cos(r);
+      const mdx = ax - 112;
+      $('mpiston').setAttribute('transform', `translate(${mdx} 0)`);
+      $('pushrod').setAttribute('x1', ax); $('pushrod').setAttribute('y1', ay);
+      $('pushrod').setAttribute('x2', 200 + mdx);
+      $('mfluid').setAttribute('x', 240 + mdx); $('mfluid').setAttribute('width', 114 - mdx);
+
+      // pressure pulse along the line while the FLUID step plays
+      const pulseOn = t >= 9.7 && t < 12.9;
+      $('pulse').style.opacity = pulseOn ? 0.85 : 0;
+      $('pulse').style.strokeDashoffset = -((t - 9.7) * 160 % 144);
+
+      // caliper: piston and inner pad move out, body and outer pad slide in
+      cfg.moveSlot('piston', 8 * pist, 0);
+      cfg.moveSlot('padIn', 8 * pist, 0);
+      cfg.moveSlot('caliper', -8 * clamp, 0);
+      cfg.moveSlot('padOut', -8 * clamp, 0);
+      $('cfluid').setAttribute('x', 670 - 8 * clamp);
+      $('cfluid').setAttribute('width', 13 + 8 * pist + 8 * clamp);
+
+      // wheel speed, spin arrow, heat
+      const g = Math.PI * (1 - Math.min(speed, 80) / 80);
+      $('needle').setAttribute('x2', 470 + 58 * Math.cos(g));
+      $('needle').setAttribute('y2', 120 - 58 * Math.sin(g));
+      $('speedText').textContent = Math.round(speed) + ' km/h';
+      spinPhase += speed * dt * 1.2;
+      $('spin').style.strokeDashoffset = -spinPhase;
+      const spinOp = mode === 'build' ? 0 : Math.min(1, speed / 25);
+      $('spin').setAttribute('opacity', spinOp); $('spinHead').setAttribute('opacity', spinOp);
+      $('heat').setAttribute('opacity', heat);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

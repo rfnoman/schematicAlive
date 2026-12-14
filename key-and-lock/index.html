@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Key and Lock Work: build a pin tumbler lock, run it | Schematic Alive</title>
+<meta name="description" content="Put a pin tumbler lock together, press Run and watch how a lock knows it's your key: springs, driver pins, key pins, the plug, the shear line and the bolt. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .shear { fill: none; stroke: var(--gray-1); stroke-width: 2; stroke-dasharray: 8 7; }
+  .f-green .shear { stroke: var(--green); stroke-width: 3; }
+  .bore { fill: #fff; stroke: var(--ink); stroke-width: 1.3; }
+  .spring { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Does a Lock Know It's Your Key?",
+  "description": "Inside a lock, springs shove pins down into the plug so it can't turn. Each pin is cut in two. The right key lifts every split to one line, the edge of the plug, so the plug turns and an arm drags the bolt out of the frame.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT52S",
+  "embedUrl": "https://www.youtube.com/embed/VYDLCWLdvbY",
+  "contentUrl": "https://www.youtube.com/shorts/VYDLCWLdvbY"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Key and Lock</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Pin tumbler lock workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: the lock housing (cut in half) and the door frame ===== -->
+      <g id="context">
+        <text class="gauge-sub" x="600" y="100">LOCK CUT IN HALF</text>
+        <!-- housing: a C-shape around the plug, open at the front -->
+        <path class="solid" d="M430 120 H770 V410 H430 V390 H750 V300 H430 Z"/>
+        <path class="fine" d="M430 134 H770 M760 134 V396 M440 396 H760"/>
+        <g id="chambers"></g>
+        <circle class="fine" cx="455" cy="200" r="7"/><circle class="fine" cx="745" cy="200" r="7"/>
+        <path class="fine" d="M450 200 h10 M740 200 h10"/>
+
+        <!-- front view of the lock and the bolt -->
+        <text class="gauge-sub" x="420" y="470">FRONT VIEW</text>
+        <path class="ctx2" d="M800 560 H860 V665 M800 560 V600 M800 650 V665"/>
+        <path class="ctx2" d="M860 560 H990 M860 665 H990"/>
+        <circle class="ctx2" cx="830" cy="575" r="4"/><circle class="ctx2" cx="830" cy="655" r="4"/>
+        <text class="gauge-sub" x="900" y="620">FRAME</text>
+        <path id="turnArrow" class="motion" d="M600 495 A55 55 0 0 1 615 560 l-2 -14 M615 560 l12 -6" opacity="0"/>
+        <path id="slideArrow" class="motion" d="M760 585 H700 l12 -8 M700 585 l12 8" opacity="0"/>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <!-- plug: origin on the shear line, middle chamber -->
+        <g id="plug" data-f="plug">
+          <rect class="solid fill" x="-170" y="0" width="320" height="90" rx="3"/>
+          <rect class="bore" x="-170" y="18" width="300" height="68"/>
+          <path class="fine" d="M-170 30 H130 M-170 74 H130"/>
+          <g id="plugBores"></g>
+          <rect class="solid" x="150" y="30" width="12" height="30" rx="2"/>
+          <circle class="fine" cx="-160" cy="9" r="3"/>
+        </g>
+
+        <!-- key: origin on the shear line, middle chamber, fully pushed in -->
+        <g id="key" data-f="key">
+          <path id="keyBlade" class="solid fill"/>
+          <path class="fine" d="M-160 64 H120 M-160 72 H128"/>
+          <path class="solid fill" d="M-185 40 H-170 V84 H-185 Z"/>
+          <path class="solid fill" fill-rule="evenodd" d="M-257 62 a42 42 0 1 0 84 0 a42 42 0 1 0 -84 0 Z M-236 46 a10 10 0 1 1 20 0 a10 10 0 1 1 -20 0 Z"/>
+          <path class="fine" d="M-232 74 h30 M-232 82 h22"/>
+        </g>
+
+        <!-- driver pins (top halves): origin on the shear line -->
+        <g id="drivers" data-f="drivers"></g>
+        <!-- key pins (bottom halves): origin on the shear line -->
+        <g id="keypins" data-f="keypins"></g>
+        <!-- springs: origin on the shear line -->
+        <g id="springs" data-f="springs"></g>
+
+        <!-- bolt with its slotted yoke: origin at the bolt's centre line -->
+        <g id="bolt" data-f="bolt">
+          <path class="solid fill" fill-rule="evenodd" d="M-83 -98 H-23 V-13 H-83 Z M-75 -90 H-31 V-17 H-75 Z"/>
+          <rect class="solid fill" x="-100" y="-13" width="320" height="26" rx="3"/>
+          <path class="fine" d="M200 -13 V13 M-60 -6 H180"/>
+          <circle class="fine" cx="-92" cy="0" r="3"/>
+        </g>
+      </g>
+
+      <!-- front view of the plug, drawn over the bolt's yoke -->
+      <g id="over">
+        <g id="arm" data-f="arm">
+          <path class="solid fill" d="M-9 0 L-5 55 H5 L9 0 Z"/>
+          <circle class="solid" cx="0" cy="55" r="7"/>
+        </g>
+        <circle class="solid" cx="560" cy="545" r="40"/>
+        <circle class="fine" cx="560" cy="545" r="35"/>
+        <g data-f="plug"><circle class="solid fill" cx="560" cy="545" r="28"/></g>
+        <g id="face">
+          <path class="bore" d="M-4 -20 H4 V-6 L8 0 L4 6 V20 H-4 V6 L-8 0 L-4 -6 Z"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/VYDLCWLdvbY" target="_blank" rel="noopener">Watch on YouTube: How Does a Lock Know It's Your Key?</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+  // ---- geometry (all relative to the shear line y = 300 and the middle chamber x = 600)
+  const PX = [-100, -50, 0, 50, 100];          // chamber x
+  const L = [44, 30, 56, 36, 50];              // key pin lengths = depth of each key cut below the shear line
+  const D = 44;                                // driver pin length
+  const FLOOR = 84;                            // key bottom / keyway floor
+  const TOP = -158;                            // chamber top
+  const PEAK = 22;                             // top of the key between cuts
+
+  // key top edge at local x (key coords), or null outside the blade
+  function keyTop(x) {
+    if (x < -170 || x > 155) return null;
+    if (x > 138) return PEAK + (x - 138) / 17 * 40;          // tip ramp
+    for (let i = 0; i < 5; i++) {
+      const d = Math.abs(x - PX[i]);
+      if (d <= 4) return L[i];
+      if (d <= 18) return L[i] + (PEAK - L[i]) * (d - 4) / 14;
+    }
+    return PEAK;
+  }
+  (function drawLock() {
+    let d = 'M-170 ' + FLOOR + ' V' + PEAK;
+    for (let x = -170; x <= 155; x += 1) d += ' L' + x + ' ' + keyTop(x).toFixed(1);
+    d += ' L155 ' + FLOOR + ' Z';
+    $('keyBlade').setAttribute('d', d);
+    const ch = $('chambers'), pb = $('plugBores'), dr = $('drivers'), kp = $('keypins'), sp = $('springs');
+    PX.forEach((x, i) => {
+      el(ch, 'rect', { class: 'bore', x: 600 + x - 12, y: 300 + TOP, width: 24, height: -TOP });
+      el(pb, 'rect', { class: 'bore', x: x - 12, y: 0, width: 24, height: 18 });
+      const g1 = el(dr, 'g', { id: 'dp' + i });
+      el(g1, 'rect', { class: 'solid fill', x: x - 10, y: -D, width: 20, height: D, rx: 3, style: 'stroke-width:2' });
+      el(g1, 'path', { class: 'fine', d: `M${x - 10} ${-D + 8} h20` });
+      const g2 = el(kp, 'g', { id: 'kp' + i });
+      el(g2, 'path', { class: 'solid fill', d: `M${x - 10} 0 H${x + 10} V${L[i] - 9} L${x} ${L[i]} L${x - 10} ${L[i] - 9} Z`, style: 'stroke-width:2' });
+      el(g2, 'path', { class: 'fine', d: `M${x - 10} 6 h20` });
+      el(sp, 'path', { class: 'spring', id: 'sp' + i });
+    });
+  })();
+  function springPath(x, y1, y2) {
+    const n = 9, h = (y2 - y1) / n;
+    let d = `M${x - 8} ${y1}`;
+    for (let k = 0; k < n; k++) d += ` L${x + (k % 2 ? -8 : 8)} ${(y1 + h * (k + 0.5)).toFixed(1)}`;
+    return d + ` L${x - 8} ${y2} M${x - 9} ${y1} h18 M${x - 9} ${y2} h18`;
+  }
+  function setPins(keyX, drop) {
+    // keyX = how far the key is pulled out (px, <= 0); drop = springs push pins down when nothing holds them
+    PX.forEach((x, i) => {
+      const top = keyTop(x - keyX);
+      let bottom = top === null ? FLOOR : Math.min(FLOOR, top);
+      // without a key, pins are pushed down as the springs extend
+      if (top === null) bottom = L[i] + (FLOOR - L[i]) * drop;
+      const dy = bottom - L[i];                     // offset of the pin stack from "aligned"
+      $('kp' + i).setAttribute('transform', `translate(0 ${dy})`);
+      $('dp' + i).setAttribute('transform', `translate(0 ${dy})`);
+      $('sp' + i).setAttribute('d', springPath(x, TOP + 2, -D + dy));
+    });
+  }
+  setPins(0, 0);
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 640',
+    video: { id: 'VYDLCWLdvbY', start: 13.7, end: 50.9, poster: 'poster.jpg' },
+    parts: [
+      { id: 'key',      start: [330, 740],  hint: 'The key slides into the slot in the plug, from the front.' },
+      { id: 'plug',     start: [770, 730],  hint: 'The plug sits in the hole at the bottom of the lock body.' },
+      { id: 'springs',  start: [190, 1060], hint: 'Springs sit at the very top of each pin hole.' },
+      { id: 'drivers',  start: [470, 935],  hint: 'The top halves of the pins sit under the springs.' },
+      { id: 'keypins',  start: [470, 975],  hint: 'The bottom halves of the pins sit in the plug, on the key.' },
+      { id: 'bolt',     start: [730, 1040],  hint: 'The bolt slides into the door frame, under the front view.' },
+    ],
+    slots: {
+      plug:    { x: 600, y: 300, accepts: ['plug'] },
+      key:     { x: 600, y: 300, accepts: ['key'] },
+      springs: { x: 600, y: 300, accepts: ['springs'] },
+      drivers: { x: 600, y: 300, accepts: ['drivers'] },
+      keypins: { x: 600, y: 300, accepts: ['keypins'] },
+      bolt:    { x: 600, y: 625, accepts: ['bolt'] },
+    },
+    steps: [
+      { t: 13.7, name: 'Springs',  label: 'Locked', caption: 'Inside, springs shove pins down into the plug.', focus: { drivers: 'red', plug: 'gold' } },
+      { t: 16.8, name: 'Jammed',   label: 'Locked', caption: 'They block the gap, so the plug is jammed.', focus: { drivers: 'red', plug: 'gold' } },
+      { t: 20.3, name: 'Key in',   label: 'Insert', caption: 'Now the key slides in. Its teeth push every pin up and down, up and down.', focus: { key: 'red', keypins: 'gold' } },
+      { t: 26.1, name: 'Secret',   label: 'Align',  caption: 'Here’s the secret. Each pin is cut in two.', focus: { keypins: 'red', key: 'gold' } },
+      { t: 29.6, name: 'One line', label: 'Align',  caption: 'The right key lifts every split to one line, the edge of the plug.', focus: { keypins: 'red', key: 'gold', shear: 'green' } },
+      { t: 34.6, name: 'Turn',     label: 'Twist',  caption: 'Nothing crosses the gap anymore. So the plug turns.', focus: { plug: 'red', key: 'gold' } },
+      { t: 39.2, name: 'Bolt',     label: 'Unlock', caption: 'An arm on the back of the plug drags the bolt out of the frame.', focus: { bolt: 'red', arm: 'gold' } },
+      { t: 44.2, name: 'Wrong key', label: 'Key and lock', caption: 'A wrong key leaves a pin in the way. The right one clears them all.', focus: { keypins: 'red', shear: 'green' } },
+      { t: 48.6, name: 'Open',     label: 'Key and lock', caption: 'That’s how a key opens a lock.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to watch any part again.' },
+
+    animate(t, dt, mode) {
+      const built = mode !== 'build';
+      // key: out at the start, slides in 20.4 -> 25.4 (pins ride over its teeth), stays in
+      const keyX = built ? -330 * (1 - sm(t, 20.5, 25.4)) : 0;
+      const drop = built ? sm(t, 14.0, 15.2) : 0;
+      // plug turns (front view): 0 -> 30 deg in TWIST, 30 -> 90 in UNLOCK
+      const psi = built ? 30 * sm(t, 36.8, 38.6) + 60 * sm(t, 39.8, 42.6) : 0;
+      const r = psi * Math.PI / 180;
+      const boltDx = -55 * Math.max(0, Math.sin(r) - 0.5);    // pin-in-slot: the arm only drags once it meets the slot edge
+      // a little rattle while the plug is jammed
+      const rattle = built && t > 17 && t < 19.6 ? Math.sin(t * 40) * 1.5 * (1 - sm(t, 19, 19.6)) : 0;
+
+      cfg.moveSlot('key', keyX, 0);
+      if (cfg.isPlaced('drivers') && cfg.isPlaced('keypins') && cfg.isPlaced('springs')) setPins(keyX, drop);
+      else setPins(0, 0);
+      cfg.moveSlot('plug', 0, 0);
+      $('face').setAttribute('transform', `translate(560 545) rotate(${psi + rattle})`);
+      $('arm').setAttribute('transform', `translate(560 545) rotate(${psi + rattle})`);
+      cfg.moveSlot('bolt', boltDx, 0);
+
+      const twist = built && t >= 34.6 && t < 39.2 ? 1 : 0;
+      const slide = built && t >= 39.2 && t < 48.6 ? 1 : 0;
+      $('turnArrow').setAttribute('opacity', twist || (built && t >= 39.2 && t < 43) ? 1 : 0);
+      $('slideArrow').setAttribute('opacity', slide);
+    },
+  };
+  // the shear line is drawn last in the context so it shows over the plug
+  const shear = el($('over'), 'g', { 'data-f': 'shear' });
+  el(shear, 'path', { class: 'shear', d: 'M400 300 H800' });
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

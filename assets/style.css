@@ -1,0 +1,87 @@
+/* Schematic Alive — interactive pages. Colors and type follow .claude/rules/design.md */
+:root {
+  --bg: #FFFFFF; --ink: #000000; --gray-1: #6E6E6E; --gray-2: #BFBFBF; --gray-3: #F0F0F0;
+  --red: #E63027; --gold: #D4A017; --green: #1F9D4C;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background-color: var(--bg);
+  /* drafting grid fixed to the frame: fine every 54 px, main every 270 px */
+  background-image:
+    linear-gradient(rgba(191,191,191,.45) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(191,191,191,.45) 2px, transparent 2px),
+    linear-gradient(rgba(191,191,191,.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(191,191,191,.2) 1px, transparent 1px);
+  background-size: 270px 270px, 270px 270px, 54px 54px, 54px 54px;
+  background-attachment: fixed;
+}
+.halo { text-shadow: 0 0 2px #fff, 0 0 6px #fff, 0 0 12px #fff, 0 0 18px #fff; }
+
+header { max-width: 1240px; margin: 0 auto; padding: 28px 20px 8px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+header .brand { font-weight: 700; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--gray-1); text-decoration: none; }
+header h1 { margin: 0; font-size: 40px; font-weight: 700; }
+header p { margin: 0; color: var(--gray-1); font-size: 17px; }
+
+main { max-width: 1240px; margin: 0 auto; padding: 8px 20px 40px; display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } header h1 { font-size: 32px; } }
+
+.bench { position: relative; }
+.bench svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+.panel { margin-top: 6px; min-height: 112px; }
+.label { font-weight: 700; font-size: 26px; letter-spacing: .04em; text-transform: uppercase; min-height: 32px; }
+.caption { font-weight: 500; font-size: 22px; line-height: 1.3; margin-top: 4px; min-height: 58px; }
+.hint { color: var(--gray-1); font-size: 16px; margin-top: 4px; min-height: 20px; }
+
+.controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+button { font: inherit; font-weight: 700; font-size: 17px; border-radius: 6px; padding: 11px 20px; cursor: pointer; border: 2px solid var(--ink); background: #fff; color: var(--ink); }
+button.primary { background: var(--ink); color: #fff; }
+button:disabled { border-color: var(--gray-2); color: var(--gray-2); background: #fff; cursor: default; }
+
+.side .video { position: relative; width: 100%; aspect-ratio: 9 / 16; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--gray-3); }
+.side .video > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.side .video .fallback { z-index: 2; background: var(--gray-3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; color: var(--gray-1); }
+.side .video .fallback img { width: 100%; height: auto; position: static; border: 1px solid var(--gray-2); }
+.side .yt-link { display: block; margin-top: 8px; color: var(--ink); font-weight: 500; }
+.steps { list-style: none; margin: 16px 0 0; padding: 0; }
+.steps li button { width: 100%; text-align: left; display: flex; justify-content: space-between; border: 0; border-left: 4px solid var(--gray-2); border-radius: 0; padding: 7px 12px; font-size: 15px; letter-spacing: .04em; background: transparent; }
+.steps li button span:last-child { color: var(--gray-1); font-weight: 500; }
+.steps li button.on { border-left-color: var(--red); }
+.steps li button:disabled { color: var(--gray-2); }
+
+/* ---- SVG drawing ---- */
+.ctx { fill: none; stroke: var(--gray-1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ctx2 { fill: none; stroke: var(--gray-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.solid { fill: var(--gray-3); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.fine { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; }
+.dark { fill: var(--gray-1); stroke: var(--ink); stroke-width: 1.3; }
+.fluid { fill: var(--gray-2); stroke: none; }
+.fluid-line { fill: none; stroke: var(--gray-2); stroke-width: 8; stroke-linecap: butt; }
+.pipe { fill: none; stroke: var(--ink); stroke-width: 14; stroke-linecap: butt; }
+.tray-box { fill: rgba(255,255,255,.6); stroke: var(--gray-2); stroke-width: 2; stroke-dasharray: 8 8; }
+.tray-text { font-size: 22px; font-weight: 700; letter-spacing: .04em; fill: var(--gray-1); }
+.ghost * { fill: none !important; stroke: var(--gray-2) !important; stroke-width: 2 !important; stroke-dasharray: 6 6; }
+.part { cursor: grab; }
+.part.dragging { cursor: grabbing; }
+.part.placed { cursor: default; }
+.part.shake { animation: shake .35s; }
+@keyframes shake { 25% { translate: -8px 0 } 75% { translate: 8px 0 } }
+
+.fill, .fluid, .fluid-line { transition: fill .3s, stroke .3s; }
+.f-red .fill { fill: var(--red); }
+.f-gold .fill { fill: var(--gold); }
+.f-green .fill, .f-green .fluid { fill: var(--green); }
+.f-green .fluid-line { stroke: var(--green); }
+.f-green.stroke-focus { stroke: var(--green); }
+.pulse { fill: none; stroke: #fff; stroke-width: 4; stroke-dasharray: 24 120; opacity: 0; }
+.motion { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+.gauge-text { font-size: 26px; font-weight: 700; text-anchor: middle; }
+.gauge-sub { font-size: 14px; font-weight: 500; fill: var(--gray-1); text-anchor: middle; letter-spacing: .04em; }
+.f-gold .fluid { fill: var(--gold); }
+.f-gold .fluid-line { stroke: var(--gold); }
+.f-red .fluid { fill: var(--red); }
+.f-red .fluid-line { stroke: var(--red); }
+.hit { fill: transparent; stroke: none; }

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Car Differential Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a car differential together, press Run and watch why the wheels can spin at different speeds in a turn: driveshaft, pinion, ring gear, small gears and axles. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Why a Car's Wheels Spin at Different Speeds",
+  "description": "In a turn the outer wheel goes further than the inner one, so it must spin faster. The driveshaft turns a big ring gear, and small gears inside it pass the push to both wheels. Going straight they don't spin; in a turn they roll around each other, so one wheel speeds up as the other slows down.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT35S",
+  "embedUrl": "https://www.youtube.com/embed/5szYLl_M6BU",
+  "contentUrl": "https://www.youtube.com/shorts/5szYLl_M6BU"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Differential</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Differential workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: rear axle seen from above (front of the car at the top) ===== -->
+      <g id="context">
+        <path class="ctx2" d="M40 40 V560 Q40 620 110 630 Q500 668 890 630 Q960 620 960 560 V40"/>
+        <text class="gauge-sub" x="500" y="652">REAR OF THE CAR</text>
+
+        <!-- axle housing: banjo round the differential, tubes out to the wheels -->
+        <circle class="ctx2" cx="500" cy="390" r="172"/>
+        <path class="ctx2" d="M128 366 H330 M128 414 H330 M670 366 H872 M670 414 H872"/>
+        <path class="ctx2" d="M150 360 v60 M190 360 v60 M810 360 v60 M850 360 v60"/>
+        <circle class="ctx2" cx="350" cy="262" r="4"/><circle class="ctx2" cx="650" cy="262" r="4"/>
+        <circle class="ctx2" cx="350" cy="518" r="4"/><circle class="ctx2" cx="650" cy="518" r="4"/>
+
+        <!-- driveshaft coming back from the gearbox -->
+        <path class="ctx" d="M431 40 V70 M455 40 V70"/>
+        <path class="ctx2" d="M425 52 h36"/>
+
+        <!-- half-shafts (axles) -->
+        <g data-f="axles">
+          <rect class="solid fill" x="111" y="381" width="304" height="18" rx="3"/>
+          <rect class="solid fill" x="585" y="381" width="304" height="18" rx="3"/>
+        </g>
+        <path class="fine" d="M140 381 v18 M146 381 v18 M854 381 v18 M860 381 v18 M380 381 v18 M386 381 v18 M614 381 v18 M620 381 v18"/>
+
+        <!-- wheels: tyre, hub and studs; tread marks are moved by the script -->
+        <g>
+          <rect class="solid" x="58" y="300" width="54" height="180" rx="14"/>
+          <path id="treadL" class="fine"/>
+          <rect class="solid" x="108" y="356" width="14" height="68" rx="3"/>
+          <path class="fine" d="M112 366 h6 M112 384 h6 M112 396 h6 M112 414 h6"/>
+          <rect class="solid" x="888" y="300" width="54" height="180" rx="14"/>
+          <path id="treadR" class="fine"/>
+          <rect class="solid" x="878" y="356" width="14" height="68" rx="3"/>
+          <path class="fine" d="M882 366 h6 M882 384 h6 M882 396 h6 M882 414 h6"/>
+        </g>
+
+        <!-- wheel paths in a right turn (drawn by the script) -->
+        <g id="tracks" opacity="0">
+          <g data-f="outer"><path id="trackO" class="solid fill" style="stroke-width:1.3"/></g>
+          <g data-f="inner"><path id="trackI" class="solid fill" style="stroke-width:1.3"/></g>
+        </g>
+
+        <!-- differential case (carrier), cut open; it turns with the ring gear -->
+        <path class="ctx" d="M409 290 Q440 280 500 280 Q560 280 568 330 V358 H596 V422 H568 V450 Q560 500 500 500 Q440 500 409 490"/>
+        <path class="ctx" d="M378 360 H350 V420 H378"/>
+        <path id="xpin" class="solid" style="stroke-width:2"/>
+
+        <text id="note" class="gauge-text halo" x="150" y="560" opacity="0" style="font-size:24px">outer wheel faster</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="ring" data-f="ring">
+          <path class="solid fill" d="M-11 -157 L10 -157 L20 -120 L20 120 L10 157 L-11 157 Z"/>
+          <path class="fine" d="M-2 -157 V157"/>
+          <path data-k="teeth" class="fine"/>
+          <path data-k="bolts" class="dark"/>
+        </g>
+
+        <g id="pinion" data-f="pinion">
+          <rect class="solid fill" x="-34" y="-162" width="68" height="12" rx="3"/>
+          <rect class="solid fill" x="-14" y="-150" width="28" height="130"/>
+          <rect class="solid fill" x="-25" y="-80" width="50" height="18" rx="3"/>
+          <path class="fine" d="M-25 -71 h50 M-14 -40 h28 M-14 -34 h28"/>
+          <path class="solid fill" d="M-50 -22 L50 -22 L38 22 L-38 22 Z"/>
+          <path data-k="teeth" class="fine"/>
+          <path data-k="bolts" class="dark"/>
+        </g>
+
+        <g id="sideA" data-f="side">
+          <path class="solid fill" d="M-15 -50 L6 -83 L15 -83 L15 83 L6 83 L-15 50 Z"/>
+          <rect class="solid fill" x="15" y="-26" width="26" height="52" rx="2"/>
+          <path class="fine" d="M6 -83 V83 M22 -26 v52 M28 -26 v52"/>
+          <path data-k="teeth" class="fine"/>
+        </g>
+        <g id="sideB" data-f="side">
+          <path class="solid fill" d="M-15 -50 L6 -83 L15 -83 L15 83 L6 83 L-15 50 Z"/>
+          <rect class="solid fill" x="15" y="-26" width="26" height="52" rx="2"/>
+          <path class="fine" d="M6 -83 V83 M22 -26 v52 M28 -26 v52"/>
+          <path data-k="teeth" class="fine"/>
+        </g>
+
+        <g id="spiderA" data-f="spider">
+          <path data-k="sil" class="solid fill" d="M-51 -16.5 L51 -16.5 L30 16.5 L-30 16.5 Z"/>
+          <path data-k="face" class="solid fill" style="stroke-width:1.5"/>
+          <path data-k="teeth" class="fine"/>
+        </g>
+        <g id="spiderB" data-f="spider">
+          <path data-k="sil" class="solid fill" d="M-51 -16.5 L51 -16.5 L30 16.5 L-30 16.5 Z"/>
+          <path data-k="face" class="solid fill" style="stroke-width:1.5"/>
+          <path data-k="teeth" class="fine"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/5szYLl_M6BU" target="_blank" rel="noopener">Watch on YouTube: Why a Car’s Wheels Spin at Different Speeds</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const f1 = (v) => v.toFixed(1);
+  const TAU = Math.PI * 2;
+
+  // narration pages, exactly as in the video (seconds)
+  const CAPS = [[0.27, 'When a car turns,'], [1.37, 'its wheels can’t all spin at the same speed.'], [4.4, 'Here’s the clever fix.'], [6.57, 'In a turn, the outer wheel goes further'], [8.67, 'than the inner one, so it must spin faster.'], [12.57, 'The driveshaft turns a big ring gear.'], [15.7, 'Small gears inside it pass the push to both wheels.'], [19.47, 'Going straight, the small gears don’t spin,'], [21.77, 'and both wheels turn together.'], [24.7, 'In a turn, they roll around each other,'], [27.1, 'so one wheel speeds up as the other slows down.'], [30.93, 'That’s how a differential works.']];
+  const NOTES = [[25.8, 30.67, 'outer wheel faster']];
+
+  // ---- gear layout (top view). Ring 36 teeth : pinion 10. Side gears 16 : small (spider) gears 10.
+  const C = { x: 500, y: 390 };
+  const N_RING = 36, N_PIN = 10, N_SIDE = 16, N_SP = 10;
+  const SP_D = 66.5;                 // spider gear centre, distance from the axle line along its pin
+
+  function hull(pts) {               // convex hull, monotone chain
+    const p = pts.map((q) => [q[0], q[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+    for (const q of p.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  }
+  const poly = (pts) => 'M' + pts.map((q) => f1(q[0]) + ' ' + f1(q[1])).join(' L') + ' Z';
+
+  // spider gear seen from above while the case turns: al = case angle, be = its own spin, zs = which side of the pin
+  function spider(el, al, be, zs) {
+    const uy = -Math.cos(al), uz = zs * Math.sin(al), wy = zs * Math.sin(al), wz = Math.cos(al);
+    const P = (s, r, ph) => [r * Math.cos(ph), s * uy + r * Math.sin(ph) * wy, s * uz + r * Math.sin(ph) * wz];
+    const circ = (s, r) => { const a = []; for (let i = 0; i < 40; i++) a.push(P(s, r, i / 40 * TAU)); return a; };
+    const big = circ(16.5, 51), small = circ(-16.5, 30);
+    el.querySelector('[data-k=sil]').setAttribute('d', poly(hull(big.concat(small))));
+    const face = uz >= 0 ? big : small;
+    let fd = '';
+    if (Math.abs(uz) > 0.08) {
+      const sf = uz >= 0 ? 16.5 : -16.5, hole = [];
+      for (let i = 0; i < 24; i++) hole.push(P(sf, 9, i / 24 * TAU));
+      fd = poly(face) + ' ' + poly(hole);
+    }
+    el.querySelector('[data-k=face]').setAttribute('d', fd);
+    const ps = Math.sin(0.567), pc = Math.cos(0.567);
+    let d = '';
+    for (let i = 0; i < N_SP; i++) {
+      const ph = be + i / N_SP * TAU;
+      if (pc * Math.sin(ph) * wz - ps * uz < 0.05) continue;
+      const a = P(-16.5, 30, ph), b = P(16.5, 51, ph);
+      d += `M${f1(a[0])} ${f1(a[1])} L${f1(b[0])} ${f1(b[1])} `;
+    }
+    el.querySelector('[data-k=teeth]').setAttribute('d', d);
+  }
+  function sideTeeth(el, th) {
+    let d = '';
+    for (let i = 0; i < N_SIDE; i++) {
+      const a = th + i / N_SIDE * TAU;
+      if (Math.cos(a) <= 0) continue;
+      d += `M-15 ${f1(50 * Math.sin(a))} L6 ${f1(83 * Math.sin(a))} `;
+    }
+    el.querySelector('[data-k=teeth]').setAttribute('d', d);
+  }
+  function ringMarks(el, th) {
+    let d = '', b = '';
+    for (let i = 0; i < N_RING; i++) {
+      const a = th + i / N_RING * TAU;
+      if (Math.cos(a) > 0) d += `M10 ${f1(157 * Math.sin(a))} L20 ${f1(120 * Math.sin(a))} `;
+    }
+    for (let i = 0; i < 10; i++) {
+      const a = th + i / 10 * TAU;
+      if (Math.cos(a) > 0.15) { const y = 128 * Math.sin(a); b += `M-11 ${f1(y - 4)} h-6 v8 h6 Z `; }
+    }
+    el.querySelector('[data-k=teeth]').setAttribute('d', d);
+    el.querySelector('[data-k=bolts]').setAttribute('d', b);
+  }
+  function pinionMarks(el, ph) {
+    let d = '', b = '';
+    for (let i = 0; i < N_PIN; i++) {
+      const a = ph + i / N_PIN * TAU;
+      if (Math.cos(a) > 0) d += `M${f1(38 * Math.sin(a))} 22 L${f1(50 * Math.sin(a))} -22 `;
+    }
+    for (let i = 0; i < 4; i++) {
+      const a = ph + i / 4 * TAU;
+      if (Math.cos(a) > 0.2) { const x = 25 * Math.sin(a); b += `M${f1(x - 3)} -162 v-6 h6 v6 Z `; }
+    }
+    el.querySelector('[data-k=teeth]').setAttribute('d', d);
+    el.querySelector('[data-k=bolts]').setAttribute('d', b);
+  }
+  function tread(id, x0, x1, th) {
+    let d = '';
+    for (let i = 0; i < 22; i++) {
+      const a = th + i / 22 * TAU;
+      if (Math.cos(a) > 0.1) { const y = C.y + 88 * Math.sin(a); d += `M${x0} ${f1(y)} H${x1} `; }
+    }
+    $(id).setAttribute('d', d);
+  }
+  // wheel paths for a right turn about a point on the axle line: same angle, so the outer path is longer
+  const TURN_X = 1400;
+  function band(r, sweep) {
+    const a0 = Math.PI, a1 = Math.PI + sweep, n = 30, out = [], inn = [];
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + (a1 - a0) * i / n;
+      out.push([TURN_X + (r + 7) * Math.cos(a), C.y + (r + 7) * Math.sin(a)]);
+      inn.push([TURN_X + (r - 7) * Math.cos(a), C.y + (r - 7) * Math.sin(a)]);
+    }
+    return poly(out.concat(inn.reverse()));
+  }
+
+  // draw the starting pose before the engine copies the outlines
+  spider($('spiderA'), 0, 0, 1); spider($('spiderB'), 0, 0, 1);
+  sideTeeth($('sideA'), 0); sideTeeth($('sideB'), 0);
+  ringMarks($('ring'), 0); pinionMarks($('pinion'), 0);
+
+  // which slot each moving gear ended up in (read once from where the engine placed it)
+  const slotOf = {};
+  function learnSlots() {
+    for (const id of ['spiderA', 'spiderB', 'sideA', 'sideB']) {
+      if (slotOf[id]) continue;
+      const el = $(id);
+      if (!el.classList.contains('placed')) continue;
+      const m = /translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(el.getAttribute('transform') || '');
+      if (!m) continue;
+      const x = +m[1], y = +m[2];
+      slotOf[id] = Object.keys(cfg.slots).find((n) => Math.abs(cfg.slots[n].x - x) < 0.5 && Math.abs(cfg.slots[n].y - y) < 0.5);
+    }
+  }
+
+  // how hard the car is turning right: the hook, the cornering step and the turning step
+  const TURN = (t) => sm(t, 0.6, 1.6) * (1 - sm(t, 5.4, 6.2)) + sm(t, 6.7, 7.6) * (1 - sm(t, 11.7, 12.4)) + sm(t, 24.8, 25.8) * (1 - sm(t, 30.4, 31.2));
+  const W = 1.1;                     // case speed, rad/s
+  const SUM = [0];                   // running total of TURN, so every angle is a pure function of video time
+  for (let i = 1; i <= 4000; i++) SUM.push(SUM[i - 1] + TURN((i - 0.5) / 100) / 100);
+  const turnSum = (t) => { const x = Math.max(0, Math.min(3999.99, t * 100)), i = Math.floor(x); return SUM[i] + (SUM[i + 1] - SUM[i]) * (x - i); };
+  const capEl = $('caption');
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 30 1000 640',
+    video: { id: '5szYLl_M6BU', start: 0.27, end: 34.3, poster: 'poster.jpg' },
+    parts: [
+      { id: 'ring',    start: [130, 890], hint: 'The big ring gear bolts to the case, beside the small gears, where the pinion can reach its teeth.' },
+      { id: 'pinion',  start: [300, 925], hint: 'The pinion is on the end of the driveshaft, coming in from the front.' },
+      { id: 'sideA',   start: [480, 830], hint: 'A side gear sits on the inner end of each axle.' },
+      { id: 'sideB',   start: [650, 830], hint: 'A side gear sits on the inner end of each axle.' },
+      { id: 'spiderA', start: [560, 1010], hint: 'The small gears sit on the pin inside the case, between the two side gears.' },
+      { id: 'spiderB', start: [820, 1010], hint: 'The small gears sit on the pin inside the case, between the two side gears.' },
+    ],
+    slots: {
+      ring:  { x: 389, y: 390, accepts: ['ring'] },
+      pinion:{ x: 443, y: 233, accepts: ['pinion'] },
+      sideR: { x: 545, y: 390, accepts: ['sideA', 'sideB'] },
+      sideL: { x: 455, y: 390, accepts: ['sideA', 'sideB'], mirror: true },
+      spT:   { x: 500, y: 390 - SP_D, accepts: ['spiderA', 'spiderB'] },
+      spB:   { x: 500, y: 390 + SP_D, accepts: ['spiderA', 'spiderB'] },
+    },
+    steps: [
+      { t: 0.27,  name: 'Turning wheels', label: 'Differential', caption: 'When a car turns, its wheels can’t all spin at the same speed. Here’s the clever fix.', focus: { ring: 'red', pinion: 'red', side: 'red', spider: 'red' } },
+      { t: 6.57,  name: 'Cornering', label: 'Cornering', caption: 'In a turn, the outer wheel goes further than the inner one, so it must spin faster.', focus: { outer: 'red', inner: 'gold' } },
+      { t: 12.57, name: 'Ring gear', label: 'Ring gear', caption: 'The driveshaft turns a big ring gear.', focus: { ring: 'red', pinion: 'gold', axles: 'green' } },
+      { t: 15.7,  name: 'Small gears', label: 'Ring gear', caption: 'Small gears inside it pass the push to both wheels.', focus: { ring: 'red', pinion: 'gold', axles: 'green' } },
+      { t: 19.47, name: 'Straight', label: 'Straight', caption: 'Going straight, the small gears don’t spin, and both wheels turn together.', focus: { spider: 'red', axles: 'green' } },
+      { t: 24.7,  name: 'Turning', label: 'Turning', caption: 'In a turn, they roll around each other, so one wheel speeds up as the other slows down.', focus: { spider: 'red', axles: 'green' } },
+      { t: 30.93, name: 'Differential', label: 'Differential', caption: 'That’s how a differential works.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to watch the small gears roll in a turn. Every system in the car is in the full video!' },
+
+    animate(t, dt, mode) {
+      learnSlots();
+      // how hard the car is turning right (the hook, the cornering step and the turning step)
+      const turn = TURN(t);
+      const al = -W * t;                              // the case turns steadily (drawn slow)
+      const del = W * 0.46 * turnSum(t);              // half the track / turn radius = 415 / 900
+      const thL = al - del, thR = al + del;           // left (outer) axle runs ahead, right (inner) lags
+
+      // wheel paths
+      const tr = $('tracks');
+      tr.setAttribute('opacity', mode === 'build' ? 0 : Math.min(1, turn * 1.4));
+      const grow = Math.max(sm(t, 0.6, 3.2) * (1 - sm(t, 6.2, 6.3)), sm(t, 6.6, 9.0), sm(t, 24.8, 27.0));
+      const sw = 0.27 * Math.max(0.02, grow);
+      $('trackO').setAttribute('d', band(TURN_X - 85, sw));
+      $('trackI').setAttribute('d', band(TURN_X - 915, sw));
+
+      // gears
+      ringMarks($('ring'), al);
+      pinionMarks($('pinion'), al * N_RING / N_PIN);
+      for (const id of ['sideA', 'sideB']) sideTeeth($(id), slotOf[id] === 'sideL' ? thL : thR);
+      const be = del * N_SIDE / N_SP;
+      const layer = $('parts');
+      for (const id of ['spiderA', 'spiderB']) {
+        const s = slotOf[id];
+        if (!s) { spider($(id), 0, 0, 1); continue; }
+        const top = s === 'spT';
+        spider($(id), al, top ? be : -be, top ? 1 : -1);
+        const dy = SP_D * (1 - Math.cos(al));
+        cfg.moveSlot(s, 0, top ? dy : -dy, top ? 0 : 180);
+      }
+      // the small gear on the far side of the pin is drawn behind the side gears
+      if (mode !== 'build' && slotOf.spiderA && slotOf.spiderB) {
+        const zA = (slotOf.spiderA === 'spT' ? 1 : -1) * Math.sin(al);
+        const back = zA < 0 ? $('spiderA') : $('spiderB'), front = back.id === 'spiderA' ? $('spiderB') : $('spiderA');
+        if (layer.firstChild !== back) layer.insertBefore(back, layer.firstChild);
+        if (layer.lastChild !== front) layer.appendChild(front);
+      }
+      // the pin the small gears turn on
+      const ca = Math.abs(Math.cos(al)), sa = Math.abs(Math.sin(al));
+      const hy = 92 * ca + 8 * sa;
+      $('xpin').setAttribute('d', cfg.isPlaced('spT') || cfg.isPlaced('spB') ? `M492 ${f1(C.y - hy)} H508 V${f1(C.y + hy)} H492 Z` : '');
+
+      tread('treadL', 58, 112, thL);
+      tread('treadR', 888, 942, thR);
+
+      const n = NOTES.find((q) => t >= q[0] && t < q[1]);
+      $('note').setAttribute('opacity', mode === 'running' && n ? 1 : 0);
+      if (mode === 'running') {
+        let c = null; for (const p of CAPS) if (t >= p[0] - 0.05) c = p[1];
+        if (c && capEl.textContent !== c) capEl.textContent = c;
+      }
+    },
+  };
+  SchematicPlay.mount(cfg);
+  // the lower small gear's outline is the upper one turned over
+  const g = svg.querySelector('#ghosts [data-slot="spB"]');
+  if (g) g.setAttribute('transform', `translate(500 ${390 + SP_D}) rotate(180)`);
+})();
+</script>
+</body>
+</html>

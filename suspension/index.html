@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Car Suspension Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put one wheel's suspension together, press Run and watch why a car doesn't bounce like a ball: the coil spring soaks up the bump and the shock absorber pushes oil through tiny holes to slow the bounce. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .coil-out { fill: none; stroke: #000; stroke-width: 11; stroke-linecap: round; }
+  .coil { fill: none; stroke: var(--gray-3); stroke-width: 7; stroke-linecap: round; transition: stroke .3s; }
+  .coil-back { fill: none; stroke: var(--gray-1); stroke-width: 4; stroke-linecap: round; }
+  .f-red .coil { stroke: var(--red); } .f-gold .coil { stroke: var(--gold); } .f-green .coil { stroke: var(--green); }
+  /* oil keeps its own colour inside the coloured shock absorber */
+  [data-f=oil] .fluid { fill: var(--gray-2); }
+  [data-f=oil].f-green .fluid { fill: var(--green); }
+  .shock-in .fluid { fill: var(--gray-2); }
+  .note { font-size: 22px; font-weight: 500; text-anchor: middle; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Why Cars Don't Bounce Like a Ball",
+  "description": "Watch the wheel hit a bump. A coil spring squeezes and soaks up the hit, but a spring alone keeps bouncing. The shock absorber pushes oil through tiny holes, and that slows the bounce, so the wheel rides over the bump while the body stays smooth and level.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT38S",
+  "embedUrl": "https://www.youtube.com/embed/xfU2CkWV8j0",
+  "contentUrl": "https://www.youtube.com/shorts/xfU2CkWV8j0"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Suspension</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Suspension workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- road (scrolls under the wheel) -->
+        <path class="ctx" d="M0 600 H1000"/>
+        <path class="ctx2" d="M0 622 H1000"/>
+        <path id="dashes" class="ctx2" d=""/>
+        <path id="bumps" class="solid" style="stroke-width:2" d=""/>
+
+        <!-- the rest of the car, a drawing that moves with the body -->
+        <g id="bodyCtx">
+          <path class="ctx2" d="M190 232 L250 176 Q300 128 420 118 L650 116 Q740 120 800 176 L890 232"/>
+          <path class="ctx2" d="M300 222 L345 160 H500 V222 M530 222 V160 H690 L740 222"/>
+          <path class="ctx2" d="M150 232 H200 M880 232 H930"/>
+          <!-- subframe bracket down to the arm pivot -->
+          <path class="ctx" d="M286 268 L292 506 M314 268 L308 506"/>
+          <path class="ctx2" d="M290 330 h20 M291 400 h18 M292 470 h16"/>
+          <circle class="ctx" cx="300" cy="520" r="17"/>
+        </g>
+        <text id="note" class="note halo" x="560" y="76" opacity="0">shown 4 times slower</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="body" data-f="body">
+          <rect class="solid fill" x="-340" y="-19" width="680" height="38" rx="4"/>
+          <path class="fine" d="M-340 -9 H340 M-230 -19 v38 M-60 -19 v38 M120 -19 v38 M250 -19 v38"/>
+          <circle class="fine" cx="-300" cy="2" r="4"/><circle class="fine" cx="-200" cy="2" r="4"/><circle class="fine" cx="160" cy="2" r="4"/><circle class="fine" cx="300" cy="2" r="4"/>
+          <!-- top mounts for the shock absorber and the spring -->
+          <rect class="solid" x="-78" y="19" width="36" height="10" rx="2"/>
+          <rect class="solid" x="-22" y="19" width="64" height="8" rx="2"/>
+        </g>
+
+        <g id="arm" data-f="arm">
+          <path class="solid fill" d="M0 -14 L340 -10 L340 10 L0 14 Z"/>
+          <circle class="solid fill" cx="0" cy="0" r="20"/>
+          <circle class="fine" cx="0" cy="0" r="9"/>
+          <rect class="solid fill" x="222" y="-18" width="56" height="10" rx="2"/>
+          <circle class="solid" cx="180" cy="0" r="9"/>
+          <path class="fine" d="M40 -4 H310 M40 4 H310"/>
+          <circle class="solid fill" cx="340" cy="0" r="16"/>
+        </g>
+
+        <g id="wheel" data-f="wheel">
+          <path class="solid fill" fill-rule="evenodd" d="M-80 0 a80 80 0 1 0 160 0 a80 80 0 1 0 -160 0 Z M-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0 Z"/>
+          <circle class="fine" r="70" stroke-dasharray="7 9"/>
+          <circle class="solid" r="56" style="stroke-width:2"/>
+          <path class="solid" style="stroke-width:1.5" d="M-5 -16 L-4 -52 L4 -52 L5 -16 Z" transform="rotate(0)"/>
+          <path class="solid" style="stroke-width:1.5" d="M-5 -16 L-4 -52 L4 -52 L5 -16 Z" transform="rotate(72)"/>
+          <path class="solid" style="stroke-width:1.5" d="M-5 -16 L-4 -52 L4 -52 L5 -16 Z" transform="rotate(144)"/>
+          <path class="solid" style="stroke-width:1.5" d="M-5 -16 L-4 -52 L4 -52 L5 -16 Z" transform="rotate(216)"/>
+          <path class="solid" style="stroke-width:1.5" d="M-5 -16 L-4 -52 L4 -52 L5 -16 Z" transform="rotate(288)"/>
+          <circle class="solid" r="18"/>
+          <circle cx="0" cy="-9" r="2.5"/><circle cx="8.6" cy="-2.8" r="2.5"/><circle cx="5.3" cy="7.3" r="2.5"/><circle cx="-5.3" cy="7.3" r="2.5"/><circle cx="-8.6" cy="-2.8" r="2.5"/>
+        </g>
+
+        <g id="spring" data-f="spring">
+          <rect class="solid" x="-30" y="-6" width="60" height="8" rx="2"/>
+          <path data-k="back" class="coil-back"/>
+          <path data-k="out" class="coil-out"/>
+          <path data-k="front" class="coil"/>
+          <rect data-k="top" class="solid" x="-30" y="-254" width="60" height="8" rx="2"/>
+        </g>
+
+        <g id="shock" data-f="shock">
+          <rect data-k="rod" class="solid" x="-4" y="-252" width="8" height="150"/>
+          <circle data-k="eye" class="solid" cx="0" cy="-252" r="8"/>
+          <g class="shock-in" data-f="oil">
+            <rect class="fluid" x="-14" y="-144" width="28" height="138"/>
+            <path data-k="jets" class="fluid" d=""/>
+          </g>
+          <g data-k="piston">
+            <rect class="solid" x="-14" y="-109" width="28" height="14" style="stroke-width:2"/>
+            <rect x="-9" y="-109" width="4" height="14" fill="#fff" stroke="#000" stroke-width="1"/>
+            <rect x="5" y="-109" width="4" height="14" fill="#fff" stroke="#000" stroke-width="1"/>
+          </g>
+          <path class="solid fill" d="M-20 0 V-150 H-14 V-6 H14 V-150 H20 V0 Z"/>
+          <rect class="solid fill" x="-20" y="-156" width="40" height="8" rx="2"/>
+          <circle class="solid fill" cx="0" cy="8" r="8"/>
+          <circle cx="0" cy="8" r="3" fill="#000"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/xfU2CkWV8j0" target="_blank" rel="noopener">Watch on YouTube: Why Cars Don’t Bounce Like a Ball</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const f1 = (v) => v.toFixed(1);
+
+  const CAPS = [[0.27, 'Roads are full of bumps!'], [2.8, 'So why doesn’t your car bounce like a ball?'], [6.17, 'Watch the wheel hit a bump.'], [8.57, 'A coil spring squeezes, and soaks up the hit!'], [12.43, 'But a spring alone keeps bouncing.'], [15.07, 'Here’s the clever part!'], [17.27, 'The shock absorber pushes oil through tiny holes,'], [20.37, 'and that slows the bounce.'], [23.07, 'So the wheel rides over the bump,'], [25.2, 'while the body stays smooth and level!'], [29.07, 'That’s how suspension works!'], [31.37, 'But how do all these parts work together?'], [35.1, 'Find out more in the full video!']];
+  const NOTES = [[6.6, 28.8, 'shown 4 times slower']];
+
+  // ---- road: bumps reach the wheel at these video times (drawn 4x slower, like the video)
+  const V = 150, WX = 640, R = 80, BH = 34, BW = 150;
+  const BUMPS = [1.6, 8.6, 24.0];
+  function road(x, t) {          // road height (px, up) at screen x
+    let h = 0;
+    for (const T of BUMPS) {
+      const bx = WX + V * (T - t), u = (x - bx) / BW + 0.5;
+      if (u > 0 && u < 1) h += BH * 0.5 * (1 - Math.cos(2 * Math.PI * u));
+    }
+    return h;
+  }
+  // ---- body on its spring and shock absorber, worked out once for the whole video (so any time can be shown)
+  // the spring-only bounce: the damping is turned down for the first big bump, as in the video
+  const OM = 2 * Math.PI * 0.45;
+  const ZETA = (t) => 0.35 - 0.31 * sm(t, 6.0, 6.4) * (1 - sm(t, 17.3, 18.2));
+  const DT = 1 / 600, TEND = 40, SIM = [];
+  (function simulate() {
+    let z = 0, v = 0, zu0 = road(WX, 0);
+    for (let i = 0, n = Math.round(TEND / DT); i <= n; i++) {
+      const t = i * DT, zu = road(WX, t), vu = (zu - zu0) / DT; zu0 = zu;
+      if (i % 6 === 0) SIM.push(z);
+      const a = -OM * OM * (z - zu) - 2 * ZETA(t) * OM * (v - vu);
+      v += a * DT; z += v * DT;
+    }
+  })();
+  const bodyZ = (t) => { const x = Math.max(0, Math.min(SIM.length - 1.001, t * 100)), i = Math.floor(x); return SIM[i] + (SIM[i + 1] - SIM[i]) * (x - i); };
+
+  // ---- linkage: arm pivot on the body, wheel on the road
+  const PV = { x: 300, y: 520 }, L = 340, BODY_BOTTOM = 268;
+  function pose(t) {
+    const zs = bodyZ(t), zu = road(WX, t);
+    const py = PV.y - zs, hy = 520 - zu;
+    const hx = PV.x + Math.sqrt(L * L - (hy - py) * (hy - py));
+    const a = Math.atan2(hy - py, hx - PV.x);
+    const at = (d) => ({ x: PV.x + d * Math.cos(a), y: py + d * Math.sin(a) });
+    return { zs, zu, py, hx, hy, a, spring: at(250), shock: at(180), top: BODY_BOTTOM - zs };
+  }
+
+  // ---- coil spring of any length (front half thick, back half thin)
+  function coil(el, len) {
+    const n = 7, r = 24, y0 = -6, p = (len - 12) / n;
+    let fr = '', bk = '';
+    for (let i = 0; i < n; i++) {
+      const y = y0 - i * p;
+      fr += `M${-r} ${f1(y)} Q0 ${f1(y - p * 0.25)} ${r} ${f1(y - p / 2)} `;
+      bk += `M${r} ${f1(y - p / 2)} Q0 ${f1(y - p * 0.75)} ${-r} ${f1(y - p)} `;
+    }
+    el.querySelector('[data-k=front]').setAttribute('d', fr);
+    el.querySelector('[data-k=out]').setAttribute('d', fr);
+    el.querySelector('[data-k=back]').setAttribute('d', bk);
+    el.querySelector('[data-k=top]').setAttribute('y', f1(-len - 2));
+  }
+  // ---- shock absorber of any length; oil squirts through the piston holes the way the piston pushes it
+  const ROD = 150;
+  function shock(el, len, vel) {
+    const py = -(len - ROD);                    // piston centre
+    el.querySelector('[data-k=rod]').setAttribute('y', f1(-len));
+    el.querySelector('[data-k=rod]').setAttribute('height', f1(ROD));
+    el.querySelector('[data-k=eye]').setAttribute('cy', f1(-len));
+    el.querySelector('[data-k=piston]').setAttribute('transform', `translate(0 ${f1(py + 102)})`);
+    const k = Math.min(1, Math.abs(vel) / 40), l = 8 + 26 * k;
+    let d = '';
+    if (k > 0.05) for (const x of [-7, 7]) {
+      const y0 = vel < 0 ? py - 7 : py + 7, s = vel < 0 ? -1 : 1;   // squeezing: oil goes up through the holes
+      d += `M${x - 2} ${f1(y0)} C${x - 2.5} ${f1(y0 + s * l * 0.5)} ${x - 4} ${f1(y0 + s * l * 0.8)} ${x} ${f1(y0 + s * l)} C${x + 4} ${f1(y0 + s * l * 0.8)} ${x + 2.5} ${f1(y0 + s * l * 0.5)} ${x + 2} ${f1(y0)} Z `;
+    }
+    el.querySelector('[data-k=jets]').setAttribute('d', d);
+  }
+  coil($('spring'), 252); shock($('shock'), 252, 0);
+
+  const capEl = $('caption');
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 610',
+    video: { id: 'xfU2CkWV8j0', start: 0.27, end: 37.5, poster: 'poster.jpg' },
+    parts: [
+      { id: 'body',   start: [500, 770], hint: 'The body rests on top of the spring and the shock absorber.' },
+      { id: 'arm',    start: [80, 935],  hint: 'The arm swings from the bracket under the body out to the wheel.' },
+      { id: 'wheel',  start: [560, 955], hint: 'The wheel sits on the road, at the end of the arm.' },
+      { id: 'spring', start: [770, 1058], hint: 'The coil spring stands on the arm, under the body.' },
+      { id: 'shock',  start: [900, 1050], hint: 'The shock absorber stands beside the spring, between the arm and the body.' },
+    ],
+    slots: {
+      body:   { x: 540, y: 249, accepts: ['body'] },
+      arm:    { x: 300, y: 520, accepts: ['arm'] },
+      wheel:  { x: 640, y: 520, accepts: ['wheel'] },
+      spring: { x: 550, y: 520, accepts: ['spring'] },
+      shock:  { x: 480, y: 520, accepts: ['shock'] },
+    },
+    steps: [
+      { t: 0.27,  name: 'Bumps',        label: 'Suspension',     caption: 'Roads are full of bumps! So why doesn’t your car bounce like a ball?', focus: { spring: 'red', shock: 'gold' } },
+      { t: 6.17,  name: 'Spring',       label: 'Spring',         caption: 'Watch the wheel hit a bump. A coil spring squeezes, and soaks up the hit!', focus: { spring: 'red' } },
+      { t: 12.43, name: 'Bouncing',     label: 'Shock absorber', caption: 'But a spring alone keeps bouncing. Here’s the clever part!', focus: { shock: 'red', spring: 'gold' } },
+      { t: 17.27, name: 'Oil',          label: 'Shock absorber', caption: 'The shock absorber pushes oil through tiny holes, and that slows the bounce.', focus: { shock: 'red', spring: 'gold', oil: 'green' } },
+      { t: 23.07, name: 'Smooth ride',  label: 'Smooth ride',    caption: 'So the wheel rides over the bump, while the body stays smooth and level!', focus: { body: 'gold', wheel: 'green' } },
+      { t: 29.07, name: 'Suspension',   label: 'Suspension',     caption: 'That’s how suspension works!', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. But how do all these parts work together? Find out more in the full video!' },
+
+    animate(t, dt, mode) {
+      const P = pose(t);
+      // road: dashes and bumps scroll left under the wheel
+      let d = '';
+      const off = (V * t) % 80;
+      for (let x = -off; x < 1000; x += 80) d += `M${f1(x)} 611 h36 `;
+      $('dashes').setAttribute('d', d);
+      let b = '';
+      for (const T of BUMPS) {
+        const bx = WX + V * (T - t);
+        if (bx < -BW || bx > 1000 + BW) continue;
+        b += `M${f1(bx - BW / 2)} 600 `;
+        for (let i = 1; i <= 20; i++) { const u = i / 20; b += `L${f1(bx - BW / 2 + u * BW)} ${f1(600 - BH * 0.5 * (1 - Math.cos(2 * Math.PI * u)))} `; }
+        b += 'Z ';
+      }
+      $('bumps').setAttribute('d', b);
+
+      // body and the drawing that rides with it
+      $('bodyCtx').setAttribute('transform', `translate(0 ${f1(-P.zs)})`);
+      cfg.moveSlot('body', 0, -P.zs);
+      // arm swings about its pivot; wheel rolls at the end of it
+      cfg.moveSlot('arm', 0, P.py - PV.y, P.a * 180 / Math.PI);
+      const roll = mode === 'build' ? 0 : (V * t / R) * 180 / Math.PI;
+      cfg.moveSlot('wheel', P.hx - 640, P.hy - 520, roll);
+      // spring and shock absorber stretch between the arm and the body
+      const sp = P.spring, sh = P.shock;
+      const sLen = Math.hypot(550 - sp.x, P.top - sp.y), sRot = Math.atan2(550 - sp.x, sp.y - P.top) * 180 / Math.PI;
+      coil($('spring'), cfg.isPlaced('spring') ? sLen : 252);
+      cfg.moveSlot('spring', sp.x - 550, sp.y - 520, sRot);
+      const hLen = Math.hypot(480 - sh.x, P.top - sh.y), hRot = Math.atan2(480 - sh.x, sh.y - P.top) * 180 / Math.PI;
+      const P2 = pose(t - 0.03), hLen2 = Math.hypot(480 - P2.shock.x, P2.top - P2.shock.y);
+      shock($('shock'), cfg.isPlaced('shock') ? hLen : 252, mode === 'running' ? (hLen - hLen2) / 0.03 : 0);
+      cfg.moveSlot('shock', sh.x - 480, sh.y - 520, hRot);
+
+      const n = NOTES.find((q) => t >= q[0] && t < q[1]);
+      $('note').setAttribute('opacity', mode === 'running' && n ? 1 : 0);
+      if (mode === 'running') {
+        let c = null; for (const p of CAPS) if (t >= p[0] - 0.05) c = p[1];
+        if (c && capEl.textContent !== c) capEl.textContent = c;
+      }
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

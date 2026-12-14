@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Car Engine Works: build a cylinder, run it | Schematic Alive</title>
+<meta name="description" content="Put one cylinder of a car engine together, piston, connecting rod, crankshaft, valves and spark plug, press Run and watch the four strokes: intake, squeeze, power and exhaust. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "What Really Happens Inside a Car Engine",
+  "description": "Every time you press the pedal, tiny explosions happen inside the engine. The piston pulls in air and fuel, squeezes it, a spark plug lights it and the burning gas pushes the piston down hard. Then the burnt gas is pushed out, and the crankshaft turns all that up and down pushing into spinning.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT43S",
+  "embedUrl": "https://www.youtube.com/embed/q1_48Z5odYU",
+  "contentUrl": "https://www.youtube.com/shorts/q1_48Z5odYU"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Car Engine</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Engine cylinder workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: one cylinder cut open ===== -->
+      <g id="context">
+        <!-- gas in the cylinder (height follows the piston) -->
+        <g data-f="mix"><rect id="gMix" class="fluid" x="432" y="240" width="136" height="40" opacity="0"/></g>
+        <g data-f="gas"><rect id="gBurn" class="fluid" x="432" y="240" width="136" height="40" opacity="0"/></g>
+        <g data-f="exh"><rect id="gExh" class="fluid" x="432" y="240" width="136" height="40" opacity="0"/></g>
+
+        <!-- cylinder block walls with water jackets -->
+        <path class="solid" d="M380 240 H432 V452 H380 Z M568 240 H620 V452 H568 Z"/>
+        <rect x="392" y="262" width="26" height="120" rx="8" fill="#fff" stroke="#000" stroke-width="1.3"/>
+        <rect x="582" y="262" width="26" height="120" rx="8" fill="#fff" stroke="#000" stroke-width="1.3"/>
+        <path class="fine" d="M432 240 V452 M568 240 V452"/>
+        <!-- crankcase round the crankshaft, oil pan -->
+        <path class="ctx" d="M380 452 L340 470 V640 H660 V470 L620 452"/>
+        <path class="ctx2" d="M350 600 H650 M340 626 H660"/>
+        <circle class="ctx2" cx="500" cy="540" r="32"/>
+
+        <!-- cylinder head, ports, gasket -->
+        <path class="solid" d="M370 150 H630 V240 H370 Z"/>
+        <path class="fine" d="M370 240 H630 M370 236 H630"/>
+        <path d="M370 176 H420 Q470 176 489 236 H441 Q430 212 370 214 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+        <path d="M630 176 H580 Q530 176 511 236 H559 Q570 212 630 214 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+        <circle class="fine" cx="384" cy="160" r="4"/><circle class="fine" cx="616" cy="160" r="4"/>
+        <!-- intake manifold and exhaust pipe stubs -->
+        <path class="ctx" d="M370 176 H300 M370 214 H300 M630 176 H700 M630 214 H700"/>
+        <path class="ctx2" d="M330 170 v50 M670 170 v50"/>
+        <!-- cam carrier and the two camshafts -->
+        <path class="ctx" d="M380 50 H620 V112 H380 Z"/>
+        <g id="camI"><path class="solid" d="M0 -18 A18 18 0 1 0 0 18 Q14 18 0 34 Q-14 18 0 18" style="stroke-width:2"/><circle class="fine" r="5"/></g>
+        <g id="camE"><path class="solid" d="M0 -18 A18 18 0 1 0 0 18 Q14 18 0 34 Q-14 18 0 18" style="stroke-width:2"/><circle class="fine" r="5"/></g>
+        <!-- valve guides and spring seats -->
+        <path class="ctx" d="M452 150 h26 M522 150 h26"/>
+
+        <!-- flows: air and fuel in, burnt gas out -->
+        <g id="flowIn" opacity="0">
+          <path id="fIn" class="motion" d="M300 195 H410 Q450 195 462 228" stroke-dasharray="12 10"/>
+          <path class="motion" d="M452 222 L462 232 L468 218"/>
+        </g>
+        <g id="flowOut" opacity="0">
+          <path id="fOut" class="motion" d="M538 228 Q550 195 590 195 H700" stroke-dasharray="12 10"/>
+          <path class="motion" d="M688 185 L700 195 L688 205"/>
+        </g>
+
+        <!-- the engine has four cylinders (seen from above) -->
+        <rect class="ctx" x="656" y="300" width="150" height="56" rx="8"/>
+        <circle class="ctx" cx="682" cy="328" r="14"/>
+        <circle class="ctx2" cx="714" cy="328" r="14"/>
+        <circle class="ctx2" cx="747" cy="328" r="14"/>
+        <circle class="ctx2" cx="780" cy="328" r="14"/>
+        <text class="gauge-sub" x="731" y="378">FOUR CYLINDERS</text>
+        <text class="gauge-sub" x="731" y="396">THIS IS ONE</text>
+        <path class="ctx2" d="M682 342 L620 420"/>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="crank" data-f="crank">
+          <path class="solid fill" d="M-24 -55 A24 24 0 0 1 24 -55 L30 0 L64 36 A72 72 0 0 1 -64 36 L-30 0 Z"/>
+          <path class="fine" d="M-54 44 A64 64 0 0 0 54 44"/>
+          <circle class="solid" r="22"/>
+          <circle class="fine" r="8"/>
+          <circle class="solid" cx="0" cy="-55" r="17"/>
+          <circle class="fine" cx="0" cy="-55" r="6"/>
+          <path class="fine" d="M-6 -30 h12 M-4 -26 h8"/>
+        </g>
+
+        <g id="rod" data-f="rod">
+          <path class="solid fill" d="M-16 0 A16 16 0 0 1 16 0 L11 150 L-11 150 Z"/>
+          <path class="solid fill" d="M-30 160 A30 30 0 0 1 30 160 V172 H-30 Z"/>
+          <path class="solid fill" d="M-30 176 H30 A30 30 0 0 1 -30 176 Z"/>
+          <circle class="solid" cx="0" cy="170" r="17"/>
+          <circle cx="0" cy="0" r="10" fill="#fff" stroke="#000" stroke-width="2"/>
+          <path class="fine" d="M-4 20 V140 M4 20 V140"/>
+          <circle class="fine" cx="-22" cy="174" r="3"/><circle class="fine" cx="22" cy="174" r="3"/>
+        </g>
+
+        <g id="piston" data-f="piston">
+          <path class="solid fill" d="M-66 -40 H66 V20 L60 34 H-60 L-66 20 Z"/>
+          <path class="fine" d="M-66 -32 H66 M-66 -25 H66 M-66 -18 H66"/>
+          <circle cx="0" cy="0" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <circle class="fine" cx="0" cy="0" r="5"/>
+          <path class="fine" d="M-40 -8 V30 M40 -8 V30"/>
+        </g>
+
+        <g id="ivalve" data-f="ivalve">
+          <path class="solid fill" d="M-23 2 H23 L18 -6 L4 -14 V-150 H-4 V-14 L-18 -6 Z"/>
+          <!-- spring and retainer -->
+          <path class="fine" d="M-14 -92 L14 -98 M-14 -100 L14 -106 M-14 -108 L14 -114 M-14 -116 L14 -122 M-14 -124 L14 -130"/>
+          <rect class="solid" x="-17" y="-138" width="34" height="8" rx="2"/>
+        </g>
+
+        <g id="evalve" data-f="evalve">
+          <path class="solid fill" d="M-20 2 H20 L16 -6 L4 -14 V-150 H-4 V-14 L-16 -6 Z"/>
+          <path class="fine" d="M-14 -92 L14 -98 M-14 -100 L14 -106 M-14 -108 L14 -114 M-14 -116 L14 -122 M-14 -124 L14 -130"/>
+          <rect class="solid" x="-17" y="-138" width="34" height="8" rx="2"/>
+        </g>
+
+        <g id="plug" data-f="plug">
+          <rect class="solid" x="-5" y="-10" width="10" height="12" rx="1"/>
+          <path class="fine" d="M-7 4 h14"/>
+          <rect class="solid fill" x="-10" y="-46" width="20" height="36"/>
+          <path class="fine" d="M-10 -40 h20 M-10 -34 h20 M-10 -28 h20 M-10 -22 h20 M-10 -16 h20"/>
+          <rect class="solid fill" x="-16" y="-64" width="32" height="18" rx="2"/>
+          <path class="fine" d="M-6 -64 v18 M6 -64 v18"/>
+          <path class="solid fill" d="M-9 -64 V-118 Q-9 -124 -4 -124 H4 Q9 -124 9 -118 V-64 Z"/>
+          <path class="fine" d="M-9 -100 h18 M-9 -94 h18 M-9 -88 h18 M-9 -82 h18"/>
+          <rect class="solid" x="-4" y="-134" width="8" height="10" rx="2"/>
+        </g>
+      </g>
+
+      <g id="over">
+        <path id="spark" class="solid" d="M500 252 l-10 -6 l7 -3 l-14 -8 l18 5 l-3 -8 l14 10 l-6 2 l12 6 z" style="stroke-width:1.5" opacity="0"/>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/q1_48Z5odYU" target="_blank" rel="noopener">Watch on YouTube: What Really Happens Inside a Car Engine</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const lin = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+
+  // geometry: crank centre (500, 540), crank radius 55, rod 170 long
+  const CX = 500, CY = 540, R = 55, L = 170, PIN0 = CY - R - L;   // piston pin at the top (315)
+  const DECK = 240, CROWN = 40;                                       // head face; crown sits 40 above the pin
+
+  // crank angle in degrees (0 = piston at the top): one stroke per narration line, then it runs
+  function crankAngle(t) {
+    if (t < 34) {
+      return 360 * sm(t, 7.5, 11.9) + 180 * sm(t, 12.3, 17.6) + 180 * sm(t, 18.0, 23.2)
+           + 180 * sm(t, 24.0, 28.6) + 180 * sm(t, 29.2, 33.4);
+    }
+    const u = t - 34;                                      // then it runs: eases up to one turn per 1.6 s
+    return 1080 + 360 * (u < 1 ? u * u / 2 : u - 0.5) / 1.6;
+  }
+
+  const cfg = {
+    svg,
+    builtViewBox: '60 40 880 610',
+    video: { id: 'q1_48Z5odYU', start: 6.8, end: 42.3, poster: 'poster.jpg' },
+    parts: [
+      { id: 'piston', start: [140, 800],  hint: 'The piston slides in the cylinder, under the valves.' },
+      { id: 'ivalve', start: [340, 930],  hint: 'This is the bigger intake valve: it sits on the left, where air and fuel come in.' },
+      { id: 'evalve', start: [420, 930],  hint: 'This is the exhaust valve: it sits on the right, where the burnt gas goes out.' },
+      { id: 'plug',   start: [520, 940],  hint: 'The spark plug sits in the middle of the head, between the valves.' },
+      { id: 'rod',    start: [650, 780],  hint: 'The connecting rod joins the piston to the crankshaft.' },
+      { id: 'crank',  start: [860, 900],  hint: 'The crankshaft turns at the bottom, in the crankcase.' },
+    ],
+    slots: {
+      crank:  { x: CX,  y: CY,   accepts: ['crank'] },
+      rod:    { x: CX,  y: PIN0, accepts: ['rod'] },
+      piston: { x: CX,  y: PIN0, accepts: ['piston'] },
+      ivalve: { x: 465, y: 236,  accepts: ['ivalve'] },
+      evalve: { x: 535, y: 236,  accepts: ['evalve'] },
+      plug:   { x: 500, y: 240,  accepts: ['plug'] },
+    },
+    steps: [
+      { t: 6.8,  name: 'Cylinder',   label: 'CYLINDER',   caption: 'The engine has four cylinders. In each one, a piston slides up and down.', focus: { piston: 'red' } },
+      { t: 12.3, name: 'Intake',     label: 'INTAKE',     caption: 'First the piston moves down and pulls in air and fuel through an open valve.', focus: { ivalve: 'red', piston: 'gold', mix: 'green' } },
+      { t: 18.0, name: 'Squeeze',    label: 'SQUEEZE',    caption: 'Then the valves close, and the piston squeezes the mixture into a tiny space.', focus: { mix: 'red', piston: 'gold' } },
+      { t: 23.8, name: 'Power',      label: 'POWER',      caption: 'A spark plug lights it. The burning gas pushes the piston down hard.', focus: { gas: 'red', piston: 'gold' } },
+      { t: 29.2, name: 'Exhaust',    label: 'EXHAUST',    caption: 'Then the piston pushes the burnt gas out, and it all starts again.', focus: { evalve: 'red', exh: 'green' } },
+      { t: 34.0, name: 'Crankshaft', label: 'CRANKSHAFT', caption: 'The crankshaft turns all that up and down pushing into spinning.', focus: { crank: 'red', rod: 'gold' } },
+      { t: 38.7, name: 'Running',    label: 'Car Engine', caption: 'That’s how a car engine works.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. How do the valves know when to open? Find out in the full video!' },
+
+    animate(t, dt, mode) {
+      const on = mode !== 'build';
+      const th = on ? crankAngle(t) : 0;
+      const a = th * Math.PI / 180;
+
+      // slider-crank: the rod keeps its length
+      const px = R * Math.sin(a), py = -R * Math.cos(a);           // crank pin from the crank centre
+      const pinY = CY + py - Math.sqrt(L * L - px * px);
+      cfg.moveSlot('crank', 0, 0, th);
+      cfg.moveSlot('piston', 0, pinY - PIN0);
+      cfg.moveSlot('rod', 0, pinY - PIN0, -Math.asin(px / L) * 180 / Math.PI);
+
+      // four-stroke cycle from the crank angle: phi 0 = start of intake
+      const ph = on && th >= 360 ? (th - 360) % 720 : -1;
+      const liftI = ph >= 0 && ph <= 180 ? Math.sin(Math.PI * ph / 180) : 0;
+      const liftE = ph >= 540 ? Math.sin(Math.PI * (ph - 540) / 180) : 0;
+      cfg.moveSlot('ivalve', 0, 16 * liftI);
+      cfg.moveSlot('evalve', 0, 14 * liftE);
+      // camshafts turn at half crank speed; each lobe points down when its valve is fully open
+      const cph = on && th >= 360 ? th - 360 : 0;
+      $('camI').setAttribute('transform', `translate(465 70) rotate(${(cph - 90) / 2})`);
+      $('camE').setAttribute('transform', `translate(535 70) rotate(${(cph - 630) / 2})`);
+
+      // gas between the head and the piston crown
+      const crown = pinY - CROWN, h = Math.max(0, crown - DECK);
+      ['gMix', 'gBurn', 'gExh'].forEach((id) => $(id).setAttribute('height', h));
+      const inMix = ph >= 0 && ph < 360, inBurn = ph >= 360 && ph < 540, inExh = ph >= 540;
+      $('gMix').setAttribute('opacity', inMix ? 0.7 * Math.min(1, ph / 40 + 0.15) : 0);
+      $('gBurn').setAttribute('opacity', inBurn ? 0.75 : 0);
+      $('gExh').setAttribute('opacity', inExh ? 0.6 * (1 - (ph - 540) / 200) : 0);
+      $('spark').setAttribute('opacity', ph >= 352 && ph < 380 ? 1 : 0);
+
+      // flows through the open valves
+      $('flowIn').setAttribute('opacity', Math.min(1, liftI * 3));
+      $('flowOut').setAttribute('opacity', Math.min(1, liftE * 3));
+      $('fIn').style.strokeDashoffset = -(t * 40 % 22);
+      $('fOut').style.strokeDashoffset = -(t * 40 % 22);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

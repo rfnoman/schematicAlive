@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Car Exhaust Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a car exhaust together, press Run and watch how it cleans and quiets the gas: exhaust pipe, catalytic converter honeycomb and muffler with its chambers and holes. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .pipe.big { stroke-width: 28; }
+  .fluid-line.big { stroke-width: 20; }
+  .fluid-line.gasm { stroke-width: 12; stroke-linejoin: round; }
+  .flow { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 16 30; }
+  .wave { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How a Car Exhaust Cleans and Quiets the Gas",
+  "description": "The burnt gas leaves the engine hot, loud and dirty. It races down the exhaust pipe to the back of the car. In the catalytic converter, a honeycomb coated with rare metals turns the worst gases into safer ones. Then the muffler sends the gas through chambers and holes, so the bangs fade to a soft hum.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT40S",
+  "embedUrl": "https://www.youtube.com/embed/kMfKCzsYfHQ",
+  "contentUrl": "https://www.youtube.com/shorts/kMfKCzsYfHQ"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Exhaust</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Exhaust workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- car floor above the exhaust -->
+        <path class="ctx2" d="M20 250 H990 M20 262 H990"/>
+        <text class="gauge-sub" x="300" y="240">UNDER THE CAR</text>
+        <path class="ctx2" d="M520 262 V372 M508 300 h24 M640 262 v28 M860 262 v28"/>
+
+        <!-- engine and manifold -->
+        <path class="ctx" d="M30 300 H150 V500 H30 Z M30 340 h120 M30 460 h120 M60 300 v-14 h60 v14"/>
+        <text class="gauge-sub" x="90" y="525">ENGINE</text>
+
+        <!-- pipe walls (the middle pipe is a part) -->
+        <path class="pipe big" d="M150 400 H194"/>
+        <path class="pipe big" d="M406 400 H452"/>
+        <path class="pipe big" d="M588 400 H602"/>
+        <path class="pipe big" d="M898 460 H990"/>
+        <path class="fine" d="M170 386 v28 M180 386 v28 M440 386 v28 M960 446 v28"/>
+        <text class="gauge-sub" x="950" y="500">TAILPIPE</text>
+
+        <!-- catalytic converter shell, cut in half -->
+        <path class="solid" d="M190 384 L228 312 H372 L410 384 V416 L372 488 H228 L190 416 Z"/>
+        <path d="M200 388 L234 322 H366 L400 388 V412 L366 478 H234 L200 412 Z" fill="#fff"/>
+        <path class="ctx2" d="M234 322 H366 M234 478 H366 M240 316 l8 6 M260 316 l8 6 M280 316 l8 6 M300 316 l8 6 M320 316 l8 6 M340 316 l8 6 M240 484 l8 -6 M260 484 l8 -6 M280 484 l8 -6 M300 484 l8 -6 M320 484 l8 -6 M340 484 l8 -6"/>
+        <path class="fine" d="M228 312 V488 M372 312 V488"/>
+        <text class="gauge-sub" x="300" y="520">CATALYTIC CONVERTER</text>
+
+        <!-- muffler shell, cut in half, with its two baffles -->
+        <rect class="solid" x="600" y="288" width="300" height="224" rx="22"/>
+        <rect x="608" y="296" width="284" height="208" rx="16" fill="#fff"/>
+        <path class="fine" d="M620 288 v-6 M880 288 v-6 M620 512 v6 M880 512 v6"/>
+        <g data-f="baffles">
+          <rect class="solid fill" x="694" y="296" width="12" height="208"/>
+          <rect class="solid fill" x="794" y="296" width="12" height="208"/>
+          <path class="fine" d="M694 316 h12 M694 484 h12 M794 316 h12 M794 484 h12"/>
+        </g>
+        <text class="gauge-sub" x="750" y="540">MUFFLER</text>
+
+        <!-- the gas: dirty from the engine, cleaner after the converter, then through the muffler -->
+        <g data-f="gas"><path id="gasA" class="fluid-line big" d="M150 400 H200" opacity="0"/></g>
+        <g data-f="clean"><path id="gasB" class="fluid-line big" d="M400 400 H600" opacity="0"/></g>
+        <g data-f="mgas">
+          <path id="gasM" class="fluid-line gasm" d="M600 400 H828 C878 400 888 340 856 340 H642 C596 340 596 460 672 460 H990" opacity="0"/>
+        </g>
+        <path id="flowG" class="flow" d="M150 400 H200 M400 400 H600 H828 C878 400 888 340 856 340 H642 C596 340 596 460 672 460 H990" opacity="0"/>
+
+        <!-- noise: loud bangs before the muffler, a soft hum after it -->
+        <path id="waveIn" class="wave" opacity="0"/>
+        <path id="waveOut" class="wave" opacity="0"/>
+        <text class="gauge-sub" x="520" y="140">LOUD BANGS</text>
+        <text class="gauge-sub" x="945" y="140">SOFT HUM</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="honeycomb" data-f="honeycomb">
+          <rect class="solid fill" x="-72" y="-76" width="144" height="152" rx="4"/>
+          <path id="cells" class="fine"/>
+          <path class="fine" d="M-62 -76 V76 M62 -76 V76"/>
+        </g>
+
+        <g id="pipe" data-f="pipe">
+          <rect class="solid fill" x="-68" y="-14" width="136" height="7"/>
+          <rect class="solid fill" x="-68" y="7" width="136" height="7"/>
+          <rect class="solid" x="-70" y="-22" width="8" height="44" rx="2"/>
+          <rect class="solid" x="62" y="-22" width="8" height="44" rx="2"/>
+          <circle class="fine" cx="-66" cy="-17" r="2"/><circle class="fine" cx="-66" cy="17" r="2"/>
+          <circle class="fine" cx="66" cy="-17" r="2"/><circle class="fine" cx="66" cy="17" r="2"/>
+          <path class="solid" d="M-6 -14 V-26 H6 V-14" style="stroke-width:2"/>
+        </g>
+
+        <g id="tubeA" data-f="tubes">
+          <rect class="solid fill" x="-115" y="-17" width="230" height="34" rx="3"/>
+          <path class="holes fine"/>
+        </g>
+        <g id="tubeB" data-f="tubes">
+          <rect class="solid fill" x="-115" y="-17" width="230" height="34" rx="3"/>
+          <path class="holes fine"/>
+        </g>
+        <g id="tubeC" data-f="tubes">
+          <rect class="solid fill" x="-115" y="-17" width="230" height="34" rx="3"/>
+          <path class="holes fine"/>
+        </g>
+      </g>
+
+      <!-- gas through the honeycomb channels, seen through the cut -->
+      <g id="over">
+        <path id="flowCat" class="flow" style="stroke-width:2.5;stroke-dasharray:10 18" opacity="0"/>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/kMfKCzsYfHQ" target="_blank" rel="noopener">Watch on YouTube: How a Car Exhaust Cleans and Quiets the Gas</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+  // honeycomb channels (cut lengthwise they are long thin passages)
+  (function () {
+    let d = '', f = '';
+    for (let y = -68; y <= 68; y += 8.5) { d += `M-72 ${y.toFixed(1)} H72 `; }
+    $('cells').setAttribute('d', d);
+    for (let y = -64; y <= 64; y += 17) { f += `M228 ${(400 + y).toFixed(1)} H372 `; }
+    $('flowCat').setAttribute('d', f);
+    // perforations: two rows of holes along each tube
+    let h = '';
+    for (let x = -100; x <= 100; x += 14) { h += `M${x + 2.5} -7 a2.5 2.5 0 1 0 -5 0 a2.5 2.5 0 1 0 5 0 M${x + 9.5} 7 a2.5 2.5 0 1 0 -5 0 a2.5 2.5 0 1 0 5 0 `; }
+    svg.querySelectorAll('.holes').forEach((el) => el.setAttribute('d', h));
+  })();
+
+  // a sound wave: sharp spikes (bangs) or a low smooth ripple (hum)
+  function wave(id, x0, x1, y, amp, sharp, ph) {
+    let d = '';
+    for (let x = x0; x <= x1; x += 3) {
+      const u = (x - x0) * 0.12 + ph;
+      let v = Math.sin(u);
+      if (sharp) v = Math.pow(Math.max(0, Math.sin(u * 0.5)), 12) * 2 - 1 + 0.25 * Math.sin(u * 3.1);
+      d += (x === x0 ? 'M' : 'L') + x + ' ' + (y - amp * v).toFixed(1) + ' ';
+    }
+    $(id).setAttribute('d', d);
+  }
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 110 1000 450',
+    video: { id: 'kMfKCzsYfHQ', start: 7.73, end: 38.6, poster: 'poster.jpg' },
+    parts: [
+      { id: 'honeycomb', start: [180, 885], hint: 'The honeycomb goes inside the catalytic converter, the first can after the engine.' },
+      { id: 'pipe',      start: [400, 885], hint: 'This pipe joins the converter to the muffler.' },
+      { id: 'tubeA',     start: [700, 770], hint: 'The holey tubes go inside the muffler, through its two baffles.' },
+      { id: 'tubeB',     start: [700, 885], hint: 'The holey tubes go inside the muffler, through its two baffles.' },
+      { id: 'tubeC',     start: [700, 1000], hint: 'The holey tubes go inside the muffler, through its two baffles.' },
+    ],
+    slots: {
+      honeycomb: { x: 300, y: 400, accepts: ['honeycomb'] },
+      pipe:      { x: 520, y: 400, accepts: ['pipe'] },
+      tubeIn:    { x: 715, y: 400, accepts: ['tubeA', 'tubeB', 'tubeC'] },
+      tubeBack:  { x: 750, y: 340, accepts: ['tubeA', 'tubeB', 'tubeC'] },
+      tubeOut:   { x: 785, y: 460, accepts: ['tubeA', 'tubeB', 'tubeC'] },
+    },
+    steps: [
+      { t: 7.73,  name: 'Exhaust pipe', label: 'Exhaust pipe', caption: 'Check this out! It races down the exhaust pipe, under the car, to the back.', focus: { pipe: 'red', gas: 'green', clean: 'green', mgas: 'green' } },
+      { t: 14.4,  name: 'Converter',    label: 'Converter',    caption: 'Here’s the clever part!', focus: { honeycomb: 'red' } },
+      { t: 16.37, name: 'Honeycomb',    label: 'Converter',    caption: 'In the catalytic converter, a honeycomb coated with rare metals turns the worst gases into safer ones.', focus: { honeycomb: 'red', clean: 'green' } },
+      { t: 24.17, name: 'Muffler',      label: 'Muffler',      caption: 'Then the muffler sends the gas through chambers and holes,', focus: { tubes: 'red', baffles: 'gold', mgas: 'green' } },
+      { t: 27.6,  name: 'Soft hum',     label: 'Muffler',      caption: 'so the bangs fade to a soft hum.', focus: { tubes: 'red', baffles: 'gold', mgas: 'green' } },
+      { t: 31.5,  name: 'Exhaust',      label: 'Exhaust',      caption: 'That’s how the exhaust works!', focus: { gas: 'green', clean: 'green', mgas: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. But why doesn’t the engine melt? Find out more in the full video!' },
+
+    animate(t, dt, mode) {
+      const run = mode !== 'build';
+      const built = ['honeycomb', 'pipe', 'tubeIn', 'tubeBack', 'tubeOut'].every(cfg.isPlaced);
+      const go = run && built;
+      ['gasA', 'gasB', 'gasM'].forEach((id) => $(id).setAttribute('opacity', run ? 1 : 0));
+      $('flowG').setAttribute('opacity', go ? 0.9 : 0);
+      $('flowG').style.strokeDashoffset = -(t * 90) % 46;
+      $('flowCat').setAttribute('opacity', go ? 0.9 : 0);
+      $('flowCat').style.strokeDashoffset = -(t * 60) % 28;
+
+      // the engine's bangs pulse into the pipe; after the muffler only a soft hum is left
+      wave('waveIn', 450, 590, 185, 34, true, -t * 9);
+      wave('waveOut', 905, 985, 185, go ? 5 : 34, !go, -t * 9);
+      $('waveIn').setAttribute('opacity', run ? 1 : 0);
+      $('waveOut').setAttribute('opacity', run ? 1 : 0);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Engine Cooling Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a car's cooling system together, press Run and watch why the engine doesn't melt: water pump, coolant channels, thermostat, radiator and fan. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .hose { fill: none; stroke: #000; stroke-width: 26; stroke-linejoin: round; }
+  .hose-in { fill: none; stroke: #F0F0F0; stroke-width: 20; stroke-linejoin: round; transition: stroke .3s; }
+  .f-gold .hose-in { stroke: var(--gold); }
+  .fluid-line.cool { stroke-width: 10; stroke-linejoin: round; }
+  .flow { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 12 24; }
+  .wisp { fill: none; stroke: var(--gray-2); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 46 30; transition: stroke .3s; }
+  .f-green .wisp { stroke: var(--green); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Why Doesn't a Car Engine Melt?",
+  "description": "A water pump pushes coolant through channels around the hot cylinders, where it soaks up the heat. A thermostat valve stays shut while the engine warms up, then opens. Hot coolant flows through the thin tubes of the radiator and rushing air carries the heat away. When the car stands still, a fan pulls the air through instead.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT33S",
+  "embedUrl": "https://www.youtube.com/embed/FFMrf92JDzg",
+  "contentUrl": "https://www.youtube.com/shorts/FFMrf92JDzg"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Engine Cooling</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Engine cooling workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- air coming in through the grille (behind the radiator and fan) -->
+        <g data-f="air">
+          <path id="air1" class="wisp" d="M990 180 C930 170 880 190 820 180 S700 170 600 185" opacity="0"/>
+          <path id="air2" class="wisp" d="M990 260 C930 250 880 270 820 260 S700 250 600 265" opacity="0"/>
+          <path id="air3" class="wisp" d="M990 360 C930 350 880 370 820 360 S700 350 600 365" opacity="0"/>
+          <path id="air4" class="wisp" d="M990 440 C930 430 880 450 820 440 S700 430 600 445" opacity="0"/>
+        </g>
+        <path class="ctx2" d="M930 130 V490 M948 130 V490 M930 150 h18 M930 190 h18 M930 230 h18 M930 270 h18 M930 310 h18 M930 350 h18 M930 390 h18 M930 430 h18 M930 470 h18"/>
+        <text class="gauge-sub" x="939" y="520">GRILLE</text>
+
+        <!-- hoses: top (thermostat to radiator), bottom (radiator to pump) -->
+        <g data-f="hoses">
+          <path class="hose" d="M530 122 V84 H790 V126"/>
+          <path class="hose" d="M790 494 V610 H150 V524"/>
+          <path class="hose-in" d="M530 122 V84 H790 V126"/>
+          <path class="hose-in" d="M790 494 V610 H150 V524"/>
+        </g>
+        <g data-f="coolant">
+          <path id="topCool" class="fluid-line cool" d="M530 124 V84 H790 V128"/>
+          <path id="botCool" class="fluid-line cool" d="M790 492 V610 H150 V522"/>
+        </g>
+        <path id="flowRad" class="flow" d="M530 124 V84 H790 V128 M790 492 V610 H150 V522" opacity="0"/>
+        <path class="fine" d="M600 71 v26 M612 71 v26 M300 597 v26 M312 597 v26 M777 540 h26 M777 552 h26"/>
+
+        <!-- fan shroud and motor bracket -->
+        <path class="ctx2" d="M740 136 L700 172 V448 L740 484"/>
+        <path class="ctx2" d="M612 300 H580 M612 320 H580"/>
+
+        <!-- engine: one cylinder cut open, with the water jacket round it -->
+        <path class="solid" d="M220 130 H480 V470 H220 Z"/>
+        <path class="fine" d="M220 200 H480 M230 130 v-8 h40 v8 M430 130 v-8 h40 v8"/>
+        <g data-f="coolant">
+          <path class="fluid" d="M252 150 H448 V440 H412 V188 H288 V440 H252 Z"/>
+        </g>
+        <path class="fine" d="M252 150 H448 V440 H412 V188 H288 V440 H252 Z"/>
+        <path id="flowEng" class="flow" d="M270 436 V169 H430 V436 M430 169 H448" opacity="0"/>
+        <rect x="300" y="200" width="100" height="270" fill="#fff" stroke="#000" stroke-width="2"/>
+        <g data-f="burn"><path id="burn" class="fluid" d="M301 201 H399 V230 H301 Z" opacity="0"/></g>
+        <path class="solid" d="M330 186 h10 v8 h20 v-8 h10 v14 h-40 Z" style="stroke-width:2"/>
+        <g id="pistonG">
+          <rect class="solid" x="302" y="-24" width="96" height="50" rx="3"/>
+          <path class="fine" d="M302 -15 H398 M302 -8 H398"/>
+          <circle class="solid" cx="350" cy="0" r="8"/>
+        </g>
+        <line id="rod" x1="350" y1="300" x2="350" y2="500" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+        <line id="rod2" x1="350" y1="300" x2="350" y2="500" stroke="#F0F0F0" stroke-width="7" stroke-linecap="round"/>
+        <path class="ctx" d="M250 470 V530 Q250 560 280 560 H420 Q450 560 450 530 V470"/>
+        <circle class="ctx" cx="350" cy="510" r="30"/>
+        <circle id="crankPin" class="solid" cx="350" cy="485" r="7"/>
+        <circle class="solid" cx="350" cy="510" r="7"/>
+
+        <!-- water pump housing; outlet into the jacket -->
+        <path class="pipe" d="M186 440 H252"/>
+        <g data-f="coolant"><path class="fluid-line" d="M186 440 H254"/></g>
+        <circle class="solid" cx="150" cy="470" r="56"/>
+        <g data-f="coolant"><circle class="fluid" cx="150" cy="470" r="48"/></g>
+        <circle class="fine" cx="150" cy="470" r="48"/>
+        <circle class="fine" cx="104" cy="430" r="4"/><circle class="fine" cx="196" cy="510" r="4"/>
+        <text class="gauge-sub" x="72" y="552">WATER PUMP</text>
+
+        <!-- thermostat housing: coolant comes in from the head, leaves at the top -->
+        <path class="pipe" d="M448 170 H497" style="stroke-width:20"/>
+        <g data-f="coolant"><path class="fluid-line cool" d="M446 170 H500"/></g>
+        <path class="solid" d="M495 122 H565 V240 H495 Z"/>
+        <path d="M499 126 H561 V236 H499 Z" fill="#fff"/>
+        <g data-f="coolant"><path class="fluid" d="M499 152 H561 V236 H499 Z"/></g>
+        <g data-f="coolant"><path id="outCool" class="fluid" d="M499 126 H561 V152 H499 Z" opacity="0"/></g>
+        <path class="solid" d="M495 146 H512 V152 H495 Z M548 146 H565 V152 H548 Z" style="stroke-width:2"/>
+        <path class="fine" d="M512 130 H548 M530 130 V136"/>
+        <path id="tSpring" class="fine"/>
+        <path class="solid" d="M512 228 H548 V234 H512 Z" style="stroke-width:1.5"/>
+
+        <!-- engine temperature -->
+        <path class="ctx" d="M60 230 A60 60 0 0 1 180 230"/>
+        <path class="ctx2" d="M60 230 h10 M180 230 h-10 M120 170 v10"/>
+        <text class="gauge-sub" x="58" y="250">C</text>
+        <text class="gauge-sub" x="182" y="250">H</text>
+        <line id="tNeedle" x1="120" y1="230" x2="70" y2="230" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="120" cy="230" r="7" class="solid"/>
+        <text class="gauge-sub" x="120" y="272">ENGINE TEMPERATURE</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="impeller" data-f="impeller">
+          <circle class="solid fill" r="40"/>
+          <path id="vanes" class="solid" style="stroke-width:1.5"/>
+          <circle class="solid" r="12"/>
+          <circle r="4" fill="#000"/>
+        </g>
+
+        <g id="thermostat">
+          <g data-f="valve">
+            <rect class="solid fill" x="-30" y="-8" width="60" height="10" rx="2"/>
+          </g>
+          <rect class="solid" x="-3" y="-30" width="6" height="24"/>
+          <g data-f="wax">
+            <rect class="solid fill" x="-12" y="4" width="24" height="40" rx="5"/>
+            <path class="fine" d="M-12 16 h24 M-12 28 h24"/>
+          </g>
+        </g>
+
+        <g id="radiator" data-f="radiator">
+          <rect class="solid" x="-50" y="-180" width="100" height="32" rx="8"/>
+          <rect class="solid" x="-50" y="148" width="100" height="32" rx="8"/>
+          <rect class="solid fill" x="-44" y="-148" width="88" height="296"/>
+          <path class="fine" d="M-32 -148 V148 M-20 -148 V148 M-8 -148 V148 M4 -148 V148 M16 -148 V148 M28 -148 V148 M40 -148 V148"/>
+          <path class="fine" d="M-44 -120 h88 M-44 -90 h88 M-44 -60 h88 M-44 -30 h88 M-44 0 h88 M-44 30 h88 M-44 60 h88 M-44 90 h88 M-44 120 h88"/>
+          <rect class="solid" x="-8" y="-194" width="16" height="14" rx="3"/>
+          <circle class="fine" cx="-38" cy="-164" r="4"/><circle class="fine" cx="38" cy="-164" r="4"/>
+          <circle class="fine" cx="-38" cy="164" r="4"/><circle class="fine" cx="38" cy="164" r="4"/>
+          <rect class="solid" x="50" y="-60" width="10" height="20" rx="2"/>
+          <rect class="solid" x="50" y="40" width="10" height="20" rx="2"/>
+        </g>
+
+        <g id="fan" data-f="fan">
+          <rect class="solid" x="-78" y="-34" width="52" height="68" rx="8"/>
+          <path class="fine" d="M-70 -34 v68 M-60 -34 v68 M-50 -34 v68"/>
+          <path id="blades" class="solid fill" style="stroke-width:2"/>
+          <rect class="solid" x="-26" y="-22" width="34" height="44" rx="6"/>
+          <circle class="fine" cx="-9" cy="0" r="6"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/FFMrf92JDzg" target="_blank" rel="noopener">Watch on YouTube: Why Doesn't a Car Engine Melt?</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+  // fan blades seen from the side: each blade is a slanted paddle that sweeps up and round
+  function fanBlades(ang) {
+    const n = 5;
+    let d = '';
+    for (let k = 0; k < n; k++) {
+      const a = ang + 2 * Math.PI * k / n, sn = Math.sin(a), sl = 9 * Math.cos(a);
+      if (Math.abs(sn) < 0.08) continue;
+      const y1 = 22 * sn, y2 = 138 * sn;
+      d += `M${(-7 + sl).toFixed(1)} ${y1.toFixed(1)} L${(7 + sl).toFixed(1)} ${y1.toFixed(1)} L${(7 - sl).toFixed(1)} ${y2.toFixed(1)} L${(-7 - sl).toFixed(1)} ${y2.toFixed(1)} Z `;
+    }
+    $('blades').setAttribute('d', d);
+  }
+  fanBlades(0.3);
+
+  // impeller vanes: six curved blades from the hub to the rim
+  (function () {
+    let d = '';
+    for (let k = 0; k < 6; k++) {
+      const a = k * Math.PI / 3;
+      const P = (r, b) => `${(r * Math.sin(b)).toFixed(1)} ${(-r * Math.cos(b)).toFixed(1)}`;
+      d += `M${P(12, a)} Q${P(26, a + 0.15)} ${P(37, a + 0.6)} L${P(37, a + 0.75)} Q${P(24, a + 0.35)} ${P(12, a + 0.3)} Z `;
+    }
+    $('vanes').setAttribute('d', d);
+  })();
+
+  // thermostat spring, from the valve's underside down to the bottom frame
+  function tSpring(top) {
+    const bot = 228, n = 6, p = (bot - top) / n;
+    let d = `M512 ${top.toFixed(1)}`;
+    for (let i = 0; i < n; i++) d += ` L548 ${(top + p * (i + 0.5)).toFixed(1)} L512 ${(top + p * (i + 1)).toFixed(1)}`;
+    $('tSpring').setAttribute('d', d);
+  }
+
+  // crank (350, 510), throw 25, rod 90
+  const CX = 350, CY = 510, CT = 25, CL = 90;
+  const pinY = (th) => CY - (CT * Math.cos(th) + Math.sqrt(CL * CL - Math.pow(CT * Math.sin(th), 2)));
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 610',
+    video: { id: 'FFMrf92JDzg', start: 4.93, end: 32.0, poster: 'poster.jpg' },
+    parts: [
+      { id: 'radiator',   start: [200, 885], hint: 'The radiator stands at the front of the car, behind the grille, between the two hoses.' },
+      { id: 'fan',        start: [440, 885], hint: 'The fan sits right behind the radiator, inside its cowl.' },
+      { id: 'thermostat', start: [640, 885], hint: 'The thermostat goes in its housing, where the hot coolant leaves the engine.' },
+      { id: 'impeller',   start: [830, 885], hint: 'The impeller spins inside the water pump, at the bottom left of the engine.' },
+    ],
+    slots: {
+      impeller:   { x: 150, y: 470, accepts: ['impeller'] },
+      thermostat: { x: 530, y: 160, accepts: ['thermostat'] },
+      radiator:   { x: 790, y: 310, accepts: ['radiator'] },
+      fan:        { x: 690, y: 310, accepts: ['fan'] },
+    },
+    steps: [
+      { t: 4.93,  name: 'Water pump', label: 'Water pump', caption: 'A water pump pushes coolant through channels around the hot cylinders, where it soaks up the heat.', focus: { impeller: 'red', burn: 'gold', coolant: 'green' } },
+      { t: 11.33, name: 'Thermostat', label: 'Thermostat', caption: 'A thermostat valve stays shut while the engine warms up, then opens.', focus: { valve: 'red', wax: 'gold', coolant: 'green' } },
+      { t: 17.0,  name: 'Radiator',   label: 'Radiator',   caption: 'Hot coolant flows through the thin tubes of the radiator.', focus: { radiator: 'red', hoses: 'gold' } },
+      { t: 20.67, name: 'Air',        label: 'Radiator',   caption: 'Air rushing through carries the heat away.', focus: { radiator: 'red', hoses: 'gold', air: 'green' } },
+      { t: 23.93, name: 'Fan',        label: 'Fan',        caption: 'When the car stands still, a fan pulls the air through instead.', focus: { fan: 'red', air: 'green' } },
+      { t: 28.6,  name: 'Cool',       label: 'Engine cooling', caption: 'That’s how an engine stays cool.', focus: { coolant: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. Want to see every system inside a car? Watch the full video!' },
+
+    animate(t, dt, mode) {
+      const run = mode !== 'build';
+      const pumpOk = cfg.isPlaced('impeller');
+      const go = run && pumpOk;
+
+      // engine running: piston, rod and the burning gas that heats the cylinder
+      const th = run ? 2 * Math.PI * t / 1.1 : 0;
+      const py = pinY(th), cpx = CX + CT * Math.sin(th), cpy = CY - CT * Math.cos(th);
+      $('pistonG').setAttribute('transform', `translate(0 ${py})`);
+      ['rod', 'rod2'].forEach((id) => { const r = $(id); r.setAttribute('x1', 350); r.setAttribute('y1', py); r.setAttribute('x2', cpx); r.setAttribute('y2', cpy); });
+      $('crankPin').setAttribute('cx', cpx); $('crankPin').setAttribute('cy', cpy);
+      const crown = py - 24;
+      $('burn').setAttribute('d', `M301 201 H399 V${crown.toFixed(1)} H301 Z`);
+      const ph = ((th % (4 * Math.PI)) + 4 * Math.PI) % (4 * Math.PI);
+      $('burn').setAttribute('opacity', run && ph >= 2 * Math.PI && ph < 3 * Math.PI ? 1 - 0.6 * (ph - 2 * Math.PI) / Math.PI : 0);
+
+      // pump
+      cfg.moveSlot('impeller', 0, 0, run ? 160 * t : 0);
+      $('flowEng').setAttribute('opacity', go ? 0.9 : 0);
+      $('flowEng').style.strokeDashoffset = -(t * 45) % 36;
+
+      // temperature climbs while warming up; the wax melts and pushes the valve open
+      const temp = run ? 0.2 + 0.1 * sm(t, 5, 11.4) + 0.25 * sm(t, 11.4, 14.0) : 0;
+      const ga = Math.PI * (1 - temp);
+      $('tNeedle').setAttribute('x2', 120 + 50 * Math.cos(ga));
+      $('tNeedle').setAttribute('y2', 230 - 50 * Math.sin(ga));
+      const open = run ? sm(t, 13.9, 15.2) : 0;
+      const thOk = cfg.isPlaced('thermostat');
+      cfg.moveSlot('thermostat', 0, 14 * open);
+      tSpring(162 + (thOk ? 14 * open : 0));
+      const through = go && thOk ? open : 0;
+      $('outCool').setAttribute('opacity', through);
+      ['topCool', 'botCool'].forEach((id) => $(id).setAttribute('opacity', 0.25 + 0.75 * through));
+      $('flowRad').setAttribute('opacity', cfg.isPlaced('radiator') ? 0.9 * through : 0);
+      $('flowRad').style.strokeDashoffset = -(t * 45) % 36;
+
+      // air: rushing through while the car drives, then pulled by the fan while it stands still
+      const air = run ? sm(t, 20.3, 21.2) : 0;
+      ['air1', 'air2', 'air3', 'air4'].forEach((id, i) => {
+        const el = $(id);
+        el.setAttribute('opacity', air);
+        el.style.strokeDashoffset = -((t * (t > 23.9 ? 120 : 160) + i * 19) % 76);
+      });
+      const fanOn = run ? sm(t, 24.0, 25.0) * (1 - sm(t, 31.2, 32)) : 0;
+      fanBlades(0.3 + (run ? 7 * Math.max(0, t - 24.0) * fanOn : 0));
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Microphone ADC Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a microphone together, press Run and watch your voice turn into numbers: diaphragm, back plate, voltage, preamp, sampling, levels and bits. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .trace { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-red .trace { stroke: var(--red); }
+  .f-gold .trace { stroke: var(--gold); }
+  .f-green .trace { stroke: var(--green); }
+  .thin { fill: none; stroke: var(--gray-2); stroke-width: 1.5; transition: stroke .3s; }
+  .f-red .thin { stroke: var(--red); }
+  .f-gold .thin { stroke: var(--gold); }
+  .arc { fill: none; stroke: var(--gray-2); stroke-width: 5; stroke-linecap: round; transition: stroke .3s; }
+  .f-green .arc { stroke: var(--green); }
+  .gapfill { fill: transparent; stroke: none; transition: fill .3s; }
+  .f-red .gapfill { fill: var(--red); fill-opacity: .55; }
+  .digit { font-size: 18px; font-weight: 700; text-anchor: middle; }
+  .note { font-size: 20px; font-weight: 500; text-anchor: middle; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How a Microphone Turns Your Voice Into Numbers",
+  "description": "Sound waves push a very thin skin, the diaphragm, in and out. As the gap to the metal plate behind it changes, the voltage follows the sound. A preamp makes the tiny signal stronger, then the ADC measures it 48,000 times a second, rounds each measurement to the nearest step and writes it in ones and zeros.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT50S",
+  "embedUrl": "https://www.youtube.com/embed/lshbeR0ziwM",
+  "contentUrl": "https://www.youtube.com/shorts/lshbeR0ziwM"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Microphone ADC</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Microphone workbench: drag the parts into place">
+      <defs>
+        <clipPath id="bitClip"><rect id="bitClipR" x="772" y="440" width="220" height="110"/></clipPath>
+      </defs>
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- shock mount around the capsule -->
+        <path class="ctx2" d="M110 96 H262 M110 324 H262 M120 96 l-10 -14 M250 96 l10 -14 M120 324 l-10 14 M250 324 l10 14"/>
+        <path class="ctx2" d="M150 96 v14 M230 96 v14 M150 324 v-14 M230 324 v-14"/>
+        <!-- sound waves arriving from the left -->
+        <g id="waves" data-f="sound"></g>
+        <!-- gap between the diaphragm and the back plate -->
+        <g data-f="gap"><path id="gap" class="gapfill"/></g>
+        <!-- signal wire from the back plate, the voltage drawn along it -->
+        <path class="ctx" d="M188 210 H618"/>
+        <path class="ctx2" d="M140 120 V84 H300 M300 84 v8"/>
+        <g data-f="volt"><path id="volt" class="trace"/></g>
+        <!-- preamp feedback resistor, and its output -->
+        <path class="ctx" d="M630 198 V150 H660 M700 150 H730 V210"/>
+        <rect class="ctx" x="660" y="142" width="40" height="16" rx="5"/>
+        <path class="ctx" d="M712 210 H990 V350 H40 V515 H60"/>
+        <g data-f="big"><path id="big" class="trace" opacity="0"/></g>
+
+        <!-- ADC: wave, samples, levels and steps -->
+        <path class="ctx" d="M60 398 V632 H630"/>
+        <path id="levels" class="thin" data-f="levels" opacity="0"/>
+        <g data-f="awave"><path id="awave" class="trace" opacity="0"/></g>
+        <g data-f="samples"><path id="samples" class="thin" style="stroke-width:3" opacity="0"/></g>
+        <g data-f="stairs"><path id="stairs" class="trace" opacity="0" pathLength="1"/></g>
+        <path id="clock" class="ctx2"/>
+        <path class="ctx" d="M630 515 H670"/>
+        <text id="slowNote" class="note halo" x="345" y="392" opacity="0">shown slowed down</text>
+
+        <!-- bits out of the chip -->
+        <path class="ctx" d="M770 515 H990"/>
+        <g clip-path="url(#bitClip)">
+          <g id="bitsOut" data-f="bits">
+            <path id="bitWave" class="trace"/>
+            <g id="bitDigits"></g>
+          </g>
+        </g>
+        <text id="stepNote" class="note halo" x="880" y="600" opacity="0">step 11 = 1011</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts ===== -->
+      <g id="parts">
+        <g id="capsule">
+          <path class="solid" d="M-62 -100 H55 V100 H-62 V88 H40 V-88 H-62 Z"/>
+          <rect class="solid" x="-62" y="-92" width="12" height="12" rx="2" style="stroke-width:2"/>
+          <rect class="solid" x="-62" y="80" width="12" height="12" rx="2" style="stroke-width:2"/>
+          <rect class="dark" x="-30" y="-84" width="18" height="12" rx="2"/>
+          <rect class="dark" x="-30" y="72" width="18" height="12" rx="2"/>
+          <path class="fine" d="M-20 -100 v12 M10 -100 v12 M-20 88 v12 M10 88 v12"/>
+          <circle class="fine" cx="47" cy="-60" r="3"/><circle class="fine" cx="47" cy="60" r="3"/>
+        </g>
+
+        <g id="backplate" data-f="plate">
+          <rect class="solid fill" x="-6" y="-70" width="12" height="140" rx="2"/>
+          <path class="fine" d="M-6 -50 h12 M-6 -30 h12 M-6 -10 h12 M-6 10 h12 M-6 30 h12 M-6 50 h12" style="stroke:#fff;stroke-width:3"/>
+        </g>
+
+        <g id="diaphragm" data-f="diaphragm">
+          <path id="skin" class="solid fill" style="stroke-width:1.5"/>
+        </g>
+
+        <g id="preamp" data-f="preamp">
+          <path class="solid fill" d="M-30 -32 L34 0 L-30 32 Z"/>
+          <path class="fine" d="M-42 -12 H-30 M-42 12 H-30 M34 0 H44 M2 -16 V-30 M2 16 V30" style="stroke-width:2.5"/>
+          <path class="fine" d="M-24 -12 h8 M-24 12 h8 M-20 8 v8"/>
+        </g>
+
+        <g id="adc" data-f="adc">
+          <path id="adcPins" class="fine" style="stroke-width:2.5"/>
+          <rect class="solid fill" x="-40" y="-40" width="80" height="80" rx="4"/>
+          <circle class="fine" cx="-28" cy="-28" r="4"/>
+          <path class="fine" d="M-24 8 H24 M-24 18 H10"/>
+          <text class="gauge-sub" x="0" y="-4" style="fill:#000">ADC</text>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/lshbeR0ziwM" target="_blank" rel="noopener">Watch on YouTube: How a Microphone Turns Your Voice Into Numbers</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+
+  const F = 1.1;                                    // sound wave, slowed right down so it can be seen (Hz)
+  const bend = (T) => 9 * Math.sin(2 * Math.PI * F * T);
+  function skin(b) {
+    return `M-2 -82 Q${b * 2 - 2} 0 -2 82 L2 82 Q${b * 2 + 2} 0 2 -82 Z`;
+  }
+  $('skin').setAttribute('d', skin(0));
+
+  // ADC chip pins
+  (function () {
+    let d = '';
+    for (let i = -30; i <= 30; i += 12) d += `M-50 ${i} H-40 M40 ${i} H50 M${i} -50 V-40 M${i} 40 V50 `;
+    $('adcPins').setAttribute('d', d);
+  })();
+
+  // ---- the ADC graph: 1.5 cycles of the wave, 24 samples, 16 levels (4 bits)
+  const GX = 60, GW = 560, BASE = 630, LH = 14.4, N = 24;
+  const lv = (i) => 7.5 + 7 * Math.sin(2 * Math.PI * i / 16 + Math.PI / 6);   // first sample is level 11
+  const yOf = (l) => BASE - 0.5 * LH - l * LH;
+  (function () {
+    let a = '', s = '', st = '', lvls = '', ck = '';
+    for (let x = 0; x <= GW; x += 4) a += (x ? 'L' : 'M') + `${GX + x} ${yOf(7.5 + 7 * Math.sin(2 * Math.PI * (x / GW) * 1.5 + Math.PI / 6)).toFixed(1)} `;
+    for (let i = 0; i < N; i++) {
+      const x = GX + i * GW / N, q = Math.round(lv(i));
+      s += `M${x} ${BASE} V${yOf(lv(i)).toFixed(1)} `;
+      st += (i ? 'L' : 'M') + `${x} ${yOf(q)} L${x + GW / N} ${yOf(q)} `;
+      ck += `M${x} ${BASE} v8 `;
+    }
+    for (let l = 0; l < 16; l++) lvls += `M${GX} ${yOf(l)} H${GX + GW} `;
+    $('awave').setAttribute('d', a); $('samples').setAttribute('d', s); $('stairs').setAttribute('d', st);
+    $('levels').setAttribute('d', lvls); $('clock').setAttribute('d', ck);
+    $('samples').setAttribute('pathLength', 1);
+  })();
+
+  // ---- bits out: each step written as 4 bits, the first is step 11 = 1011
+  const BW = 13, BITS = [];
+  for (let i = 0; i < 8; i++) Math.round(lv(i)).toString(2).padStart(4, '0').split('').forEach((b) => BITS.push(+b));
+  (function () {
+    let d = '', x = 0;
+    BITS.forEach((b, i) => { const y = b ? 500 : 528; d += (i ? 'L' : 'M') + `${x} ${y} L${x + BW} ${y} `; x += BW; });
+    $('bitWave').setAttribute('d', d);
+    BITS.forEach((b, i) => { const t = el('text', { class: 'digit', x: i * BW + BW / 2, y: 488, style: 'font-size:14px' }, $('bitDigits')); t.textContent = b; });
+  })();
+
+  // sound wave arcs
+  const ARCS = [];
+  for (let i = 0; i < 3; i++) ARCS.push(el('path', { class: 'arc' }, $('waves')));
+
+  function sine(x0, x1, yc, amp, k, ph) {
+    let d = '';
+    for (let x = x0; x <= x1; x += 3) d += (x === x0 ? 'M' : 'L') + `${x} ${(yc - amp * Math.sin(k * (x - x0) + ph)).toFixed(1)} `;
+    return d;
+  }
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 60 1000 600',
+    video: { id: 'lshbeR0ziwM', start: 9.97, end: 49.0, poster: 'poster.jpg' },
+    parts: [
+      { id: 'capsule',   start: [130, 890], hint: 'The capsule housing goes at the top left, its open side facing the sound.' },
+      { id: 'diaphragm', start: [260, 880], hint: 'The diaphragm is stretched across the open front of the capsule.' },
+      { id: 'backplate', start: [330, 880], hint: 'The metal back plate sits right behind the diaphragm, inside the capsule.' },
+      { id: 'preamp',    start: [500, 840], hint: 'The preamp sits at the end of the signal wire from the capsule.' },
+      { id: 'adc',       start: [700, 890], hint: 'The ADC chip takes in the measured steps and sends out the bits.' },
+    ],
+    slots: {
+      capsule:   { x: 190, y: 210, accepts: ['capsule'] },
+      diaphragm: { x: 140, y: 210, accepts: ['diaphragm'] },
+      backplate: { x: 182, y: 210, accepts: ['backplate'] },
+      preamp:    { x: 662, y: 210, accepts: ['preamp'] },
+      adc:       { x: 720, y: 515, accepts: ['adc'] },
+    },
+    steps: [
+      { t: 9.97,  name: 'Diaphragm', label: 'Diaphragm', caption: 'Sound waves push a very thin skin, called the diaphragm, in and out.', focus: { diaphragm: 'red', sound: 'green' } },
+      { t: 14.8,  name: 'Plate',     label: 'Voltage',   caption: 'Right behind it sits a metal plate.', focus: { gap: 'red', plate: 'gold', volt: 'green' } },
+      { t: 17.53, name: 'Voltage',   label: 'Voltage',   caption: 'As the gap changes, the voltage changes, so it follows the sound.', focus: { gap: 'red', plate: 'gold', volt: 'green' } },
+      { t: 22.53, name: 'Preamp',    label: 'Preamp',    caption: 'That signal is tiny, so a preamp makes it stronger.', focus: { preamp: 'red', volt: 'green', big: 'green' } },
+      { t: 26.83, name: 'Sample',    label: 'Sample',    caption: 'Then the ADC measures the voltage 48,000 times a second.', focus: { samples: 'red', awave: 'green' } },
+      { t: 32.17, name: 'Levels',    label: 'Levels',    caption: 'Each measurement is rounded to the nearest step.', focus: { stairs: 'red', levels: 'gold', awave: 'green' } },
+      { t: 35.83, name: 'Bits',      label: 'Bits',      caption: 'Each step is written in ones and zeros. Step 11 becomes 1011.', focus: { bits: 'red', adc: 'gold' } },
+      { t: 42.6,  name: 'Numbers',   label: 'Microphone', caption: 'Now your voice can be saved and sent. That’s how a microphone turns sound into numbers.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to jump straight to it.' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      const T = live ? t : 0;
+      const on = live ? sm(T, 10.0, 10.8) : 0;
+      const b = on * bend(T);
+
+      // sound waves arrive and push the diaphragm in and out
+      ARCS.forEach((a, i) => {
+        const p = (F * T + i / 3) % 1, x = 30 + 100 * p, h = 50 + 40 * (1 - p);
+        a.setAttribute('d', `M${x} ${210 - h} Q${x + 22} 210 ${x} ${210 + h}`);
+        a.style.opacity = on * Math.min(1, 4 * (1 - p));
+      });
+      if (cfg.isPlaced('diaphragm')) $('skin').setAttribute('d', skin(b));
+      // the gap between skin and plate
+      let g = `M176 140 `;
+      for (let y = 140; y <= 280; y += 10) { const k = 1 - ((y - 210) / 82) ** 2; g += `L${(142 + b * k).toFixed(1)} ${y} `; }
+      $('gap').setAttribute('d', g + 'L176 280 Z');
+      $('gap').style.opacity = cfg.isPlaced('diaphragm') && cfg.isPlaced('backplate') ? 1 : 0;
+
+      // voltage along the wire: follows the skin, travelling right; drawn from the voltage scene
+      const speed = 160, reach = live ? Math.max(0, (T - 17.5) * speed) : 0;
+      let v = '';
+      for (let x = 250; x <= Math.min(612, 250 + reach); x += 3) {
+        const tt = T - (x - 196) / speed;
+        v += (x === 250 ? 'M' : 'L') + `${x} ${(210 - 1.4 * bend(tt)).toFixed(1)} `;
+      }
+      $('volt').setAttribute('d', v);
+      // preamp: the same wave, much taller
+      $('big').setAttribute('opacity', live ? sm(T, 23.6, 24.4) : 0);
+      let bd = '';
+      for (let x = 716; x <= 980; x += 3) bd += (x === 716 ? 'M' : 'L') + `${x} ${(210 - 4.5 * bend(T - (x - 196) / speed)).toFixed(1)} `;
+      $('big').setAttribute('d', bd);
+
+      // ADC graph (slowed down): wave, then samples at clock ticks, levels, steps
+      $('awave').setAttribute('opacity', live ? sm(T, 26.9, 27.5) : 0);
+      $('samples').setAttribute('opacity', live ? sm(T, 27.3, 27.6) * (1 - 0.7 * sm(T, 32.2, 32.8)) : 0);
+      $('samples').setAttribute('stroke-dasharray', `${live ? sm(T, 27.4, 31.4) : 0} 1`);
+      $('slowNote').setAttribute('opacity', live && T >= 27.4 && T < 32.03 ? 1 : 0);
+      $('levels').setAttribute('opacity', live ? sm(T, 32.3, 32.9) : 0);
+      $('stairs').setAttribute('opacity', live ? sm(T, 32.5, 32.8) : 0);
+      $('stairs').setAttribute('stroke-dasharray', `${live ? sm(T, 32.6, 34.8) : 0} 1`);
+
+      // bits stream out of the chip
+      const shown = live ? Math.floor(BITS.length * sm(T, 36.2, 42.4)) : 0;
+      $('bitsOut').setAttribute('transform', 'translate(776 0)');
+      [...$('bitDigits').children].forEach((d, i) => d.style.opacity = i < shown ? 1 : 0);
+      $('bitClipR').setAttribute('width', 4 + shown * BW);
+      $('stepNote').setAttribute('opacity', live && T >= 36.73 && T < 42.6 ? 1 : 0);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

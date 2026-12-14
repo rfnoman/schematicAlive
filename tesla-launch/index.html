@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla Roadster’s Launch, Explained: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put the new Tesla Roadster's launch hardware together, press Run and watch how it could reach 0–60 mph in under a second: fans press the tyres down, two motors drive the rear wheels and air nozzles push the car ahead. Independent explainer of Tesla's claims, with the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wisp { fill: none; stroke: var(--gray-2); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 34 22; transition: stroke .3s; }
+  .f-green .wisp { stroke: var(--green); }
+  .plume { fill: var(--gray-2); stroke: none; opacity: .85; }
+  .note { font-size: 22px; font-weight: 500; }
+  .alabel { font-size: 20px; font-weight: 700; }
+  .claim { font-size: 13px; color: var(--gray-1); margin-top: 10px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Tesla Roadster's Launch, Explained",
+  "description": "0–60 mph in 0.81 s means pushing at 3.4 g, but tyres alone only grip about 1 g. Fans press the tyres down, two motors drive the rear wheels, and air nozzles push the car straight ahead. Independent explainer, not endorsed by Tesla.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT2M47S",
+  "embedUrl": "https://www.youtube.com/embed/6oDV2I1EdjM",
+  "contentUrl": "https://www.youtube.com/shorts/6oDV2I1EdjM"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Under 1 Second</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Tesla Roadster launch workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- drag strip: it slides back under the car when the camera follows it -->
+        <path class="ctx" d="M0 492 H1000"/>
+        <path class="ctx2" d="M0 540 H1000"/>
+        <path id="dashes" class="ctx2" d=""/>
+        <path id="startLine" class="ctx" style="stroke-width:6" d=""/>
+
+        <!-- the car's own drawing: floor, battery, seats, shafts to the rear wheels, air -->
+        <g id="carCtx">
+          <path class="ctx" d="M-212 -8 H212 V0 H-212 Z"/>
+          <path class="ctx2" d="M-60 -8 V-26 H110 V-8 M-30 -26 V-8 M0 -26 V-8 M30 -26 V-8 M60 -26 V-8"/>
+          <path class="ctx2" d="M-28 -26 V-46 Q-28 -54 -20 -54 H4 M-2 -54 L-14 -98 Q-16 -106 -8 -106 L0 -104 L14 -54"/>
+          <g data-f="shafts"><path class="solid fill" style="stroke-width:2" d="M-100 -36 L-150 -22 L-150 -14 L-100 -28 Z"/></g>
+          <g data-f="air" id="air" opacity="0">
+            <path class="wisp" d="M300 8 C200 7 60 11 -90 9 C-130 8 -150 4 -158 -4"/>
+            <path class="wisp" d="M300 15 C180 16 40 13 -100 15 C-140 15 -158 8 -166 -2"/>
+            <path class="wisp" d="M-196 -20 C-240 -22 -280 -17 -340 -20"/>
+            <path class="wisp" d="M-196 -30 C-236 -33 -290 -28 -350 -31"/>
+          </g>
+          <g data-f="jets"><path id="jet" class="plume fill" transform="translate(-236 -44) rotate(90)"/></g>
+        </g>
+
+        <text id="note" class="note halo" x="40" y="72" opacity="0"></text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="fans" data-f="fans">
+          <rect class="ctx2" x="-34" y="-38" width="80" height="50" rx="6"/>
+          <rect class="ctx2" x="-38" y="-34" width="80" height="50" rx="6"/>
+          <rect class="ctx2" x="-42" y="-30" width="80" height="50" rx="6"/>
+          <path class="solid fill" d="M-46 -26 H34 Q40 -26 40 -20 V6 L28 18 H-20 L-46 -2 Z"/>
+          <path class="fine" d="M-46 -20 h-8 v16 h8 M-50 -16 v8"/>
+          <ellipse class="solid" cx="0" cy="-6" rx="7" ry="20" style="stroke-width:2"/>
+          <path data-k="blades" class="fine"/>
+          <path class="fine" d="M14 -26 V18 M22 -26 V18"/>
+          <circle cx="32" cy="-20" r="1.8"/><circle cx="32" cy="0" r="1.8"/>
+        </g>
+
+        <g id="wheelA" data-f="tyres">
+          <path class="solid fill" fill-rule="evenodd" d="M-40 0 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 Z M-28 0 a28 28 0 1 1 56 0 a28 28 0 1 1 -56 0 Z"/>
+          <circle class="solid" r="28" style="stroke-width:1.5"/>
+          <path class="fine" d="M0 -26 V26 M-26 0 H26 M-18 -18 L18 18 M18 -18 L-18 18"/>
+          <circle class="solid" r="8"/>
+          <path class="fine" d="M-36 -8 a37 37 0 0 1 4 -14"/>
+        </g>
+        <g id="wheelB" data-f="tyres">
+          <path class="solid fill" fill-rule="evenodd" d="M-40 0 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 Z M-28 0 a28 28 0 1 1 56 0 a28 28 0 1 1 -56 0 Z"/>
+          <circle class="solid" r="28" style="stroke-width:1.5"/>
+          <path class="fine" d="M0 -26 V26 M-26 0 H26 M-18 -18 L18 18 M18 -18 L-18 18"/>
+          <circle class="solid" r="8"/>
+          <path class="fine" d="M-36 -8 a37 37 0 0 1 4 -14"/>
+        </g>
+
+        <g id="shell" data-f="body">
+          <path class="solid" d="M-232 -8 V-44 Q-230 -58 -212 -62 L-150 -70 Q-96 -100 -30 -104 L30 -103 Q80 -98 122 -78 L214 -60 Q234 -55 236 -36 V-8 H200 A50 50 0 0 0 100 -8 H-100 A50 50 0 0 0 -200 -8 Z" fill-opacity=".9"/>
+          <path class="fine" d="M-126 -72 Q-86 -96 -28 -98 L28 -97 Q66 -92 100 -76 Z M-34 -98 L-38 -72"/>
+          <path class="fine" d="M-40 -72 L-44 -12 M70 -78 L82 -30 Q84 -16 96 -12 M-232 -40 H-212 M214 -56 L232 -50 M200 -56 l26 6"/>
+          <path class="fine" d="M-90 -46 H-60 M-150 -40 L-120 -36 L-150 -32"/>
+        </g>
+
+        <g id="motors" data-f="motors">
+          <rect class="ctx2" x="-22" y="-30" width="52" height="44" rx="8"/>
+          <rect class="solid fill" x="-30" y="-22" width="52" height="44" rx="8"/>
+          <path class="fine" d="M-20 -22 v44 M-12 -22 v44 M-4 -22 v44 M4 -22 v44 M12 -22 v44"/>
+          <circle class="solid" cx="-4" cy="0" r="9"/>
+          <path data-k="rotor" class="fine"/>
+          <rect class="solid fill" x="22" y="-8" width="10" height="16" rx="2"/>
+          <path class="fine" d="M-22 -28 h20 v6"/>
+        </g>
+
+        <g id="nozzles" data-f="nozzles">
+          <rect class="solid fill" x="-4" y="-16" width="20" height="32" rx="3"/>
+          <path class="solid fill" d="M-4 -12 V-4 L-16 -1 V-15 Z M-4 4 V12 L-16 15 V1 Z"/>
+          <path class="fine" d="M4 -16 v32 M16 -8 h8 M16 8 h8"/>
+        </g>
+      </g>
+
+      <!-- arrows -->
+      <g id="arrows">
+        <g id="gRed" data-f="gpush" opacity="0">
+          <path class="solid fill" style="stroke-width:2" d="M200 226 H516 V212 L556 236 L516 260 V246 H200 Z"/>
+          <text class="alabel halo" x="200" y="200">3.4 g</text>
+        </g>
+        <g id="gGold" data-f="oneg" opacity="0">
+          <path class="solid fill" style="stroke-width:2" d="M200 296 H260 V282 L300 306 L260 330 V316 H200 Z"/>
+          <text class="alabel halo" x="200" y="352">1 g</text>
+        </g>
+        <g id="pressG" data-f="press" opacity="0"><path id="press" class="solid fill" style="stroke-width:2"/></g>
+        <g id="gripG" data-f="grip" opacity="0"><path id="grip" class="solid fill" style="stroke-width:2"/></g>
+        <g id="pushG" data-f="push" opacity="0"><path id="push" class="solid fill" style="stroke-width:2"/></g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/6oDV2I1EdjM" target="_blank" rel="noopener">Watch on YouTube: Tesla Roadster’s Launch, Explained</a>
+    <a class="yt-link" href="https://youtu.be/7TVRQF6-Vhg" target="_blank" rel="noopener">Full video: the Tesla Roadster’s wall, flight and launch</a>
+    <ol id="steps" class="steps"></ol>
+    <p class="claim">0.81 s was shown at the reveal; 0–100 km/h in about 0.84 s is our estimate from it. Over 1 MW is Tesla’s claim. The motors, fans and nozzles are our drawing, not Tesla’s design. Independent explainer, not endorsed by Tesla. Tesla and Roadster are trademarks of Tesla, Inc.</p>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const f1 = (v) => v.toFixed(1);
+
+  const CAPS = [[0.27, 'Tesla says this car goes from zero to'], [2.43, 'sixty miles an hour in less than one second.'], [5.1, 'At the reveal, one run took zero point eight one seconds.'], [16.27, 'Watch it in real time.'], [18.2, 'Blink, and it’s gone.'], [19.9, 'In that time, it travels only about twelve metres.'], [28.27, 'To do that, the car must speed up'], [29.93, 'three point four times harder than something falling.'], [33.03, 'Engineers call that push three point four g.'], [37.3, 'Even a fast roller coaster launch is less than two g.'], [46.27, 'Here is the problem.'], [48.17, 'Tyres can only push as hard as they are pressed onto the road.'], [51.27, 'Normal tyres manage about one g.'], [54.27, 'Any harder, and the wheels just spin.'], [56.5, 'That’s why even the quickest cars on normal'], [59.63, 'tyres need about two seconds from zero to sixty.'], [68.27, 'So the fans switch on again.'], [70.4, 'They press the car down, the tyres are squeezed harder,'], [73.93, 'and now they can grip about twice as hard.'], [85.27, 'Two strong electric motors drive the rear wheels.'], [89.33, 'Tesla says the car makes more than'], [91.17, 'one megawatt: well over a thousand horsepower.'], [95.23, 'Electric motors give their full push from the'], [97.53, 'very first moment, with no gears to change.'], [105.27, 'The rear nozzles add the rest.'], [107.8, 'They push the car straight ahead by throwing air backwards,'], [110.97, 'so this push needs no grip at all.'], [121.27, 'Here it is, eight times slower.'], [122.77, 'Fans press, tyres grip, and air pushes.'], [125.77, 'One hundred kilometres an hour in'], [128.5, 'about zero point eight four seconds.'], [144.27, 'Fans to stick, air to fly, and both to launch.'], [148.17, 'That’s how the new Tesla Roadster does it.'], [151.17, 'Tesla says production starts in 2028.'], [154.6, 'Until then, these numbers are claims,'], [156.57, 'and we’ll have to see them tested.']];
+  const NOTES = [[1.37, 16.0, 'Shown at the reveal: 0–60 mph in 0.81 s'], [88.37, 105.0, 'Tesla claim: over 1 MW'], [122.3, 124.9, 'Shown 8 times slower'], [124.93, 126.9, '30 km/h'], [126.93, 129.57, '60 km/h'], [129.6, 144.0, '100 km/h in about 0.84 s (our estimate)']];
+
+  // ---- the launch: 3.4 g, drawn at 470 px per 4.3 m car length
+  const A = 33 * 470 / 4.3;                                   // px per s² (real time)
+  const P0 = { x: 430, y: 470 };
+  // car x offset on screen (camera still) during the real-time run; it is gone in half a second
+  const carDX = (t) => (t > 16.3 && t < 26) ? 0.5 * A * Math.pow(Math.min(t - 16.3, 1.5), 2) : 0;
+  // distance the road slides back when the camera follows the car
+  function roadD(t) {
+    let d = 0;
+    const s = 122.3;                                           // 8 times slower
+    if (t > s) { const tau = Math.min((t - s) / 8, 0.84); d += 0.5 * A * tau * tau + Math.max(0, (t - s) / 8 - 0.84) * A * 0.84; }
+    if (t > 144.3) d += (t - 144.3) * 0.6 * A * 0.84;          // drives off in real time
+    return d;
+  }
+  // how far the rear wheels have turned (px of tread): the road, plus the wheelspin in GRIP
+  const spin = (t) => 900 * Math.max(0, Math.min(t, 56.4) - 54.4);
+  const fansOn = (t) => sm(t, 68.3, 69.5);
+
+  function arrowDown(x, y, len) { return `M${f1(x - 12)} ${f1(y)} H${f1(x + 12)} V${f1(y + len - 30)} H${f1(x + 26)} L${f1(x)} ${f1(y + len)} L${f1(x - 26)} ${f1(y + len - 30)} H${f1(x - 12)} Z`; }
+  function arrowRight(x, y, len) { return `M${f1(x)} ${f1(y - 9)} H${f1(x + len - 30)} V${f1(y - 22)} L${f1(x + len)} ${f1(y)} L${f1(x + len - 30)} ${f1(y + 22)} V${f1(y + 9)} H${f1(x)} Z`; }
+  function plume(len, w0, w1, t) {
+    if (len < 2) return '';
+    const n = 14, L = [], R = [];
+    for (let i = 0; i <= n; i++) {
+      const u = i / n, y = u * len, w = w0 + (w1 - w0) * u, j = 4 * u * Math.sin(t * 23 + i * 1.7) + 3 * u * Math.sin(t * 37 + i * 2.9);
+      L.push(`${f1(-w + j)} ${f1(y)}`); R.unshift(`${f1(w + j * 0.7)} ${f1(y)}`);
+    }
+    return 'M' + L.join(' L') + ' L' + R.join(' L') + ' Z';
+  }
+  function marks(el, k, ph, r, n) {
+    let d = '';
+    for (let i = 0; i < n; i++) { const a = ph + i / n * Math.PI * 2; if (Math.cos(a) > 0) { const y = r * Math.sin(a); d += `M-5 ${f1(y)} H5 `; } }
+    el.querySelector(`[data-k=${k}]`).setAttribute('d', d);
+  }
+  marks($('fans'), 'blades', 0, 18, 7);
+  marks($('motors'), 'rotor', 0, 8, 5);
+
+  const capEl = $('caption');
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 520',
+    video: { id: '6oDV2I1EdjM', start: 0.27, end: 166.3, poster: 'poster.jpg' },
+    parts: [
+      { id: 'shell',   start: [500, 880],  hint: 'The body sits on the floor, over both wheels.' },
+      { id: 'wheelA',  start: [130, 800],  hint: 'A wheel goes in each wheel arch.' },
+      { id: 'wheelB',  start: [130, 960],  hint: 'A wheel goes in each wheel arch.' },
+      { id: 'fans',    start: [870, 800],  hint: 'The fans sit at the back, under the floor, and blow out behind.' },
+      { id: 'motors',  start: [870, 950],  hint: 'The two motors sit just ahead of the rear wheels and drive them.' },
+      { id: 'nozzles', start: [700, 1020], hint: 'The rear nozzles sit at the very back, pointing backwards.' },
+    ],
+    slots: {
+      front:   { x: 580, y: 452, accepts: ['wheelA', 'wheelB'] },
+      rear:    { x: 280, y: 452, accepts: ['wheelA', 'wheelB'] },
+      shell:   { x: 430, y: 470, accepts: ['shell'] },
+      fans:    { x: 268, y: 444, accepts: ['fans'] },
+      motors:  { x: 360, y: 438, accepts: ['motors'] },
+      nozzles: { x: 210, y: 426, accepts: ['nozzles'] },
+    },
+    steps: [
+      { t: 0.27,   name: 'Under 1 second', label: 'Under 1 Second', caption: CAPS[0][1], focus: {} },
+      { t: 16.27,  name: 'Real time', label: 'Under 1 Second', caption: CAPS[3][1], focus: {} },
+      { t: 28.27,  name: '3.4 g',     label: '3.4 G',     caption: CAPS[6][1], focus: { gpush: 'red', oneg: 'gold' } },
+      { t: 46.27,  name: 'Grip',      label: 'Grip',      caption: CAPS[10][1], focus: { tyres: 'red', press: 'gold', grip: 'green' } },
+      { t: 68.27,  name: 'Fans',      label: 'Fans',      caption: CAPS[16][1], focus: { fans: 'red', press: 'gold', air: 'green' } },
+      { t: 85.27,  name: 'Motors',    label: 'Motors',    caption: CAPS[19][1], focus: { motors: 'red', shafts: 'gold' } },
+      { t: 105.27, name: 'Thrusters', label: 'Thrusters', caption: CAPS[24][1], focus: { nozzles: 'red', push: 'green' } },
+      { t: 121.27, name: 'Launch',    label: 'Launch',    caption: CAPS[27][1], focus: { jets: 'red', air: 'green' } },
+      { t: 144.27, name: 'That’s how', label: 'Launch',   caption: CAPS[31][1], focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. See the wall, the flight and the launch together in the full video!' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      // real-time run: the car shoots off; it is back on the line for the replay
+      const dx = live ? carDX(t) : 0;
+      const back = live && t >= 26 && t < 28 ? sm(t, 26, 27.5) : 1;
+      $('parts').setAttribute('transform', live ? `translate(${f1(dx)} 0)` : '');
+      $('parts').setAttribute('opacity', live && t > 17.2 && t < 26 ? 0 : back);
+      $('carCtx').setAttribute('transform', `translate(${f1(P0.x + dx)} ${P0.y})`);
+      $('carCtx').setAttribute('opacity', live && t > 17.2 && t < 26 ? 0 : back);
+
+      // road and start line slide back when the camera follows
+      const d = live ? roadD(t) : 0;
+      let p = '';
+      for (let x = -(d % 90); x < 1000; x += 90) p += `M${f1(x)} 516 h44 `;
+      $('dashes').setAttribute('d', p);
+      const lx = 676 - d;
+      $('startLine').setAttribute('d', lx > -10 ? `M${f1(lx)} 492 V540` : '');
+
+      // body lifts off to show the motors, then goes back on
+      cfg.moveSlot('shell', 0, live ? -95 * sm(t, 85.4, 87.2) * (1 - sm(t, 103.6, 105.2)) : 0);
+      const roll = live ? (d + (t > 16.3 && t < 17.5 ? carDX(t) : 0)) / 40 * 180 / Math.PI : 0;
+      cfg.moveSlot('front', 0, 0, roll);
+      cfg.moveSlot('rear', 0, 0, roll + (live ? spin(t) / 40 * 180 / Math.PI : 0));
+      const fo = live ? fansOn(t) : 0;
+      marks($('fans'), 'blades', fo > 0 ? t * 9 : 0, 18, 7);
+      marks($('motors'), 'rotor', live && t > 85.3 ? t * 4 : 0, 8, 5);
+      $('air').setAttribute('opacity', fo);
+      $('air').querySelectorAll('.wisp').forEach((w, i) => { w.style.strokeDashoffset = f1(t * (i < 2 ? 140 : 190)); });
+      const jetOn = live ? Math.max(sm(t, 107.6, 108.2) * (1 - sm(t, 113.4, 114)), sm(t, 122.3, 122.6)) : 0;
+      $('jet').setAttribute('d', plume(130 * jetOn, 6, 26, t));
+
+      // arrows
+      const on = (a, b) => (live && t >= a && t < b ? 1 : 0);
+      $('gRed').setAttribute('opacity', on(29.9, 46.1));
+      $('gGold').setAttribute('opacity', on(29.9, 46.1));
+      const pl = 60 + 70 * sm(t, 70.4, 73.5);
+      $('press').setAttribute('d', arrowDown(430 + dx, 200, pl + 70));
+      $('pressG').setAttribute('opacity', Math.max(on(48.1, 68.1), on(68.1, 85.1)));
+      const gl = 90 + 90 * sm(t, 73.9, 75.5);
+      $('grip').setAttribute('d', arrowRight(250 + dx, 512, gl));
+      $('gripG').setAttribute('opacity', Math.max(on(51.2, 54.3), on(73.9, 85.1)));
+      $('push').setAttribute('d', arrowRight(500, 300, 160));
+      $('pushG').setAttribute('opacity', on(107.8, 121.2));
+
+      const n = NOTES.find((q) => t >= q[0] && t < q[1]);
+      $('note').textContent = n ? n[2] : '';
+      $('note').setAttribute('opacity', mode === 'running' && n ? 1 : 0);
+      if (mode === 'running') {
+        let c = null; for (const q of CAPS) if (t >= q[0] - 0.05) c = q[1];
+        if (c && capEl.textContent !== c) capEl.textContent = c;
+      }
+    },
+  };
+  SchematicPlay.mount(cfg);
+  document.querySelectorAll('#steps button').forEach((b, i) => {
+    const s = cfg.steps[i].t;
+    b.lastChild.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  });
+})();
+</script>
+</body>
+</html>

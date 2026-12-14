@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Car Starts: build a starter motor, run it | Schematic Alive</title>
+<meta name="description" content="Put a car's starter system together, battery, solenoid, starter motor, pinion and flywheel, press Run and watch how turning the key spins the engine until it fires. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "What Happens When You Turn the Key",
+  "description": "An engine can't start itself. When you turn the key, the battery sends a big burst of electricity to the starter motor. A switch on the starter pushes a small gear into the teeth around the flywheel and spins the engine. Once the engine fires, the small gear pulls back.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT32S",
+  "embedUrl": "https://www.youtube.com/embed/JcnbfPOwlZU",
+  "contentUrl": "https://www.youtube.com/shorts/JcnbfPOwlZU"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Starter Motor</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Starter motor workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- engine block behind the flywheel, crankshaft end -->
+        <path class="ctx2" d="M736 110 H960 V500 H736"/>
+        <path class="ctx2" d="M780 110 V500 M830 110 V500 M880 110 V500 M930 110 V500"/>
+        <path class="ctx" d="M718 300 H960 M718 324 H960"/>
+        <text class="gauge-sub" x="848" y="530">ENGINE</text>
+        <!-- bell housing round the flywheel, and the starter's front bearing -->
+        <path class="ctx2" d="M664 70 Q650 290 664 520 M728 70 Q740 290 728 520"/>
+        <rect class="ctx" x="712" y="490" width="16" height="20" rx="3"/>
+
+        <!-- big cable: battery + to the solenoid, strap from the solenoid to the motor -->
+        <path class="pipe" d="M198 84 V66 H244 V340 H538 V376" style="stroke-width:10"/>
+        <g data-f="current"><path class="fluid-line" d="M198 84 V66 H244 V340 H538 V376" style="stroke-width:5"/></g>
+        <path id="pulse" class="pulse" d="M198 84 V66 H244 V340 H538 V376"/>
+        <path class="pipe" d="M448 376 V362 H346 V452" style="stroke-width:8"/>
+        <g data-f="current"><path class="fluid-line" d="M448 376 V362 H346 V452" style="stroke-width:4"/></g>
+        <path id="pulse2" class="pulse" d="M448 376 V362 H346 V452"/>
+        <!-- earth strap -->
+        <path class="ctx" d="M82 84 V54 H40 V250"/>
+        <path class="ctx" d="M28 250 h24 M33 257 h14 M38 264 h4"/>
+
+        <!-- inset: the flywheel seen end-on, the pinion meshing at the bottom -->
+        <g id="inset">
+          <g data-f="flywheel"><path id="ringInset" class="solid fill" style="stroke-width:1.6"/></g>
+          <circle class="fine" cx="420" cy="200" r="70"/>
+          <circle class="solid" cx="420" cy="200" r="22"/>
+          <g id="holes"></g>
+          <g id="pinInsetG" data-f="pinion"><path id="pinInset" class="solid fill" style="stroke-width:1.4"/></g>
+          <text class="gauge-sub" x="420" y="88">FLYWHEEL, END-ON</text>
+        </g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="flywheel" data-f="flywheel">
+          <rect class="solid fill" x="-14" y="-170" width="28" height="340" rx="3"/>
+          <rect class="dark" x="-14" y="-170" width="28" height="16"/>
+          <rect class="dark" x="-14" y="154" width="28" height="16"/>
+          <path id="flyMarks" class="fine"/>
+          <!-- crank flange and its bolts -->
+          <rect class="solid" x="14" y="-34" width="18" height="68" rx="3"/>
+          <circle class="fine" cx="23" cy="-22" r="3"/><circle class="fine" cx="23" cy="0" r="3"/><circle class="fine" cx="23" cy="22" r="3"/>
+        </g>
+
+        <g id="battery" data-f="battery">
+          <rect class="solid fill" x="-80" y="-48" width="160" height="104" rx="6"/>
+          <rect class="solid fill" x="-84" y="-58" width="168" height="16" rx="4"/>
+          <rect class="solid" x="-66" y="-70" width="16" height="12" rx="2"/>
+          <rect class="solid" x="50" y="-70" width="16" height="12" rx="2"/>
+          <path class="fine" d="M-58 -50 h-0 M53 -50 h10 M58 -55 v10 M-63 -50 h10"/>
+          <path class="fine" d="M-80 -20 H80 M-40 -42 V50 M0 -42 V50 M40 -42 V50"/>
+          <rect class="solid" x="-56" y="6" width="80" height="34" rx="3"/>
+          <path class="fine" d="M-48 16 h56 M-48 24 h44 M-48 32 h50"/>
+          <path class="fine" d="M34 10 v26 M38 10 v26 M43 10 v26 M46 10 v26 M51 10 v26 M54 10 v26"/>
+        </g>
+
+        <g id="motor" data-f="motor">
+          <rect class="solid fill" x="-115" y="-50" width="230" height="100" rx="8"/>
+          <rect class="solid fill" x="-128" y="-40" width="16" height="80" rx="5"/>
+          <!-- cut-away window: the armature inside -->
+          <rect x="-80" y="-34" width="150" height="68" rx="4" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <rect class="dark" x="-70" y="-28" width="110" height="56" rx="3"/>
+          <path id="armLines" class="fine" stroke="#fff"/>
+          <rect class="solid" x="42" y="-18" width="22" height="36" rx="2"/>
+          <path class="fine" d="M46 -18 v36 M51 -18 v36 M56 -18 v36 M61 -18 v36"/>
+          <!-- through-bolts and yoke seams -->
+          <path class="fine" d="M-115 -44 H115 M-115 44 H115 M-96 -50 V-34 M-96 34 V50 M96 -50 V-34 M96 34 V50"/>
+          <circle class="fine" cx="-120" cy="-28" r="2.5"/><circle class="fine" cx="-120" cy="28" r="2.5"/>
+          <!-- drive shaft out to the front bearing -->
+          <rect class="solid" x="115" y="-6" width="166" height="12" rx="2"/>
+          <path class="fine" d="M200 -6 v12 M206 -6 v12 M212 -6 v12 M218 -6 v12"/>
+        </g>
+
+        <g id="solenoid" data-f="solenoid">
+          <rect class="solid fill" x="-100" y="-26" width="190" height="52" rx="6"/>
+          <rect class="solid" x="-110" y="-20" width="12" height="40" rx="3"/>
+          <rect class="solid" x="-75" y="-37" width="14" height="11" rx="2"/>
+          <rect class="solid" x="15" y="-37" width="14" height="11" rx="2"/>
+          <!-- coil seen through a cut-away slot -->
+          <rect x="-60" y="-17" width="130" height="34" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <path class="fine" d="M-56 -17 v34 M-50 -17 v34 M-44 -17 v34 M-38 -17 v34 M-32 -17 v34 M-26 -17 v34 M-20 -17 v34 M-14 -17 v34 M-8 -17 v34 M-2 -17 v34"/>
+          <g id="plunger" data-f="plunger">
+            <rect class="solid fill" x="10" y="-11" width="96" height="22" rx="3"/>
+            <path class="fine" d="M24 -11 v22 M92 -11 v22"/>
+            <circle class="solid" cx="106" cy="0" r="6"/>
+          </g>
+          <path class="fine" d="M-100 -20 v40 M80 -26 v52"/>
+        </g>
+
+        <g id="pinion" data-f="pinion">
+          <!-- overrunning clutch and the collar the lever pushes -->
+          <rect class="solid" x="-34" y="-15" width="21" height="30" rx="3"/>
+          <path class="fine" d="M-27 -15 v30 M-20 -15 v30"/>
+          <rect class="solid" x="-42" y="-11" width="8" height="22" rx="2"/>
+          <rect class="solid fill" x="-13" y="-20" width="26" height="40" rx="2"/>
+          <path id="pinMarks" class="fine"/>
+        </g>
+      </g>
+
+      <!-- the shift lever: top end in the plunger, bottom end on the pinion collar, pivot fixed -->
+      <g id="over">
+        <path id="lever" d="M622 410 L622 500" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+        <circle class="solid" cx="622" cy="455" r="6"/>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/JcnbfPOwlZU" target="_blank" rel="noopener">Watch on YouTube: What Happens When You Turn the Key</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const TAU = 2 * Math.PI;
+
+  // inset gears share one tooth size: flywheel 48 teeth, pinion 8 teeth (6 : 1, simplified)
+  const IC = [420, 200], RF = 95, NF = 48, NP = 8, RP = RF * NP / NF;
+  function gearPath(R, N, depth) {
+    let d = '';
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * TAU, w = Math.PI / N;
+      [[R - depth, a - w * 0.55], [R + depth, a - w * 0.28], [R + depth, a + w * 0.28], [R - depth, a + w * 0.55]]
+        .forEach(([r, b], j) => { d += (i === 0 && j === 0 ? 'M' : 'L') + (r * Math.sin(b)).toFixed(1) + ' ' + (-r * Math.cos(b)).toFixed(1) + ' '; });
+    }
+    return d + 'Z';
+  }
+  $('ringInset').setAttribute('d', gearPath(RF, NF, 4));
+  $('pinInset').setAttribute('d', gearPath(RP, NP, 4));
+  $('holes').innerHTML = [0, 1, 2, 3, 4, 5].map((i) => `<circle class="fine" cx="${(48 * Math.sin(i * TAU / 6)).toFixed(1)}" cy="${(-48 * Math.cos(i * TAU / 6)).toFixed(1)}" r="9"/>`).join('');
+
+  // side view: rim marks of a turning wheel seen edge-on (front half only)
+  function rimMarks(r, n, ang, x0, x1) {
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const a = ang + i * TAU / n;
+      if (Math.cos(a) < 0.15) continue;
+      const y = (r * Math.sin(a)).toFixed(1);
+      d += `M${x0} ${y} H${x1} `;
+    }
+    return d || 'M0 0';
+  }
+
+  // speeds in turns per second (the video shows it 20 times slower)
+  const flySpeed = (t) => 0.2 * sm(t, 16.5, 17.5) + 0.4 * sm(t, 22.3, 23.3);
+  const engaged = (t) => sm(t, 12.0, 12.6) * (1 - sm(t, 25.0, 25.7));
+  const pinSpeed = (t) => engaged(t) > 0.5 ? 6 * flySpeed(t) : 6 * flySpeed(t) * (1 - sm(t, 25.3, 26.6)) * (t > 25 ? 1 : 0);
+  const motorSpeed = (t) => 1.2 * sm(t, 16.5, 17.5) * (1 - sm(t, 25.0, 26.2));
+  function turns(f, t) {               // integrate a speed from the start of cranking
+    let s = 0;
+    for (let u = 16.4; u < t; u += 0.02) s += f(u) * Math.min(0.02, t - u);
+    return s;
+  }
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 590',
+    video: { id: 'JcnbfPOwlZU', start: 4.9, end: 31.3, poster: 'poster.jpg' },
+    parts: [
+      { id: 'battery',  start: [150, 820], hint: 'The battery sits at the top left, where the thick cable starts.' },
+      { id: 'pinion',   start: [380, 800], hint: 'The small gear slides on the front of the motor shaft, just below the flywheel.' },
+      { id: 'solenoid', start: [640, 800], hint: 'The solenoid switch rides on top of the motor, where the cable ends.' },
+      { id: 'motor',    start: [300, 970], hint: 'The motor sits low, its shaft pointing at the bottom of the flywheel.' },
+      { id: 'flywheel', start: [900, 885], hint: 'The flywheel bolts to the end of the crankshaft, at the engine.' },
+    ],
+    slots: {
+      battery:  { x: 140, y: 150, accepts: ['battery'] },
+      flywheel: { x: 690, y: 312, accepts: ['flywheel'] },
+      motor:    { x: 445, y: 500, accepts: ['motor'] },
+      solenoid: { x: 516, y: 410, accepts: ['solenoid'] },
+      pinion:   { x: 660, y: 500, accepts: ['pinion'] },
+    },
+    steps: [
+      { t: 4.9,  name: 'Battery',  label: 'BATTERY',  caption: 'When you turn the key, the battery sends a big burst of electricity to the starter motor.', focus: { battery: 'red', motor: 'gold', current: 'green' } },
+      { t: 11.3, name: 'Solenoid', label: 'SOLENOID', caption: 'A switch on the starter clicks, and pushes a small gear forward.', focus: { plunger: 'red', pinion: 'gold' } },
+      { t: 16.3, name: 'Cranking', label: 'CRANKING', caption: 'The gear meshes with the teeth around the flywheel, and spins the engine.', focus: { flywheel: 'red', pinion: 'gold' } },
+      { t: 21.9, name: 'Running',  label: 'RUNNING',  caption: 'Once the engine fires, it runs on its own, and the small gear pulls back.', focus: { pinion: 'red', flywheel: 'green' } },
+      { t: 28.3, name: 'Started',  label: 'Starter Motor', caption: 'That’s how a car starts.', focus: { flywheel: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. What happens inside the engine once it runs? Find out in the full video!' },
+
+    animate(t, dt, mode) {
+      const on = mode !== 'build';
+      const e = on ? engaged(t) : 0;
+      const shift = 30 * e;                                   // plunger pulls in 30, pinion slides out 30
+      $('plunger').setAttribute('transform', `translate(${-shift} 0)`);
+      cfg.moveSlot('pinion', shift, 0);
+      // lever: top end in the plunger eye, pivot fixed at (622, 455), bottom end on the pinion collar
+      $('lever').setAttribute('d', `M${622 - shift} 410 L${622 + shift} 500`);
+
+      const fa = on ? turns(flySpeed, t) * TAU : 0;
+      const pa = on ? turns(pinSpeed, t) * TAU : 0;
+      const ma = on ? turns(motorSpeed, t) * TAU : 0;
+      $('flyMarks').setAttribute('d', rimMarks(162, 32, fa, -14, 14));
+      $('pinMarks').setAttribute('d', rimMarks(17, 10, -pa, -13, 13));
+      $('armLines').setAttribute('d', rimMarks(26, 12, -ma, -70, 40));
+
+      // inset: flywheel turns, pinion (when meshed) turns the other way 6 times as fast
+      $('ringInset').setAttribute('transform', `translate(${IC[0]} ${IC[1]}) rotate(${fa * 180 / Math.PI})`);
+      $('holes').setAttribute('transform', `translate(${IC[0]} ${IC[1]}) rotate(${fa * 180 / Math.PI})`);
+      $('pinInset').setAttribute('transform', `translate(${IC[0]} ${IC[1] + RF + RP}) rotate(${-pa * 180 / Math.PI + 180 / NP})`);
+      $('pinInsetG').setAttribute('opacity', 0.15 + 0.85 * e);
+
+      // current: a burst down the cable while the battery step plays, and into the motor while it cranks
+      const p1 = on && t >= 5.2 && t < 11.0, p2 = on && t >= 16.4 && t < 25.0;
+      $('pulse').style.opacity = p1 ? 0.85 : 0;
+      $('pulse').style.strokeDashoffset = -((t * 220) % 144);
+      $('pulse2').style.opacity = p2 ? 0.85 : 0;
+      $('pulse2').style.strokeDashoffset = -((t * 220) % 144);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Hearing Aid Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a hearing aid together, press Run and follow the sound: a tiny microphone catches it, a chip boosts it, a thin wire carries it into the ear and a tiny speaker plays it by the eardrum. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Does a Hearing Aid Help You Hear?",
+  "description": "A tiny microphone catches the sound: a thin sheet inside shakes and makes an electric signal. A chip turns it into numbers; quiet sounds get louder, loud ones stay comfortable, and the hardest pitches get the biggest boost. The louder signal races down a thin wire into the ear, where a tiny speaker plays it back right by the eardrum.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT52S",
+  "embedUrl": "https://www.youtube.com/embed/3dJTq0A_Qpo",
+  "contentUrl": "https://www.youtube.com/shorts/3dJTq0A_Qpo"
+}
+</script>
+<style>
+  .lt { fill: none; stroke: var(--gray-2); stroke-width: 4; stroke-linecap: round; transition: stroke .3s; }
+  .f-green .lt { stroke: var(--green); }
+  .sig { fill: none; stroke: var(--gray-1); stroke-linecap: round; stroke-dasharray: 18 400; transition: stroke .3s; }
+  .f-green .sig { stroke: var(--green); }
+  .wire-o { fill: none; stroke: #000; stroke-width: 14; stroke-linecap: round; }
+  .wire-i { fill: none; stroke: var(--gray-3); stroke-width: 9; stroke-linecap: round; transition: stroke .3s; }
+  .f-red .wire-i { stroke: var(--red); }
+  .f-gold .wire-i { stroke: var(--gold); }
+  .trace { fill: none; stroke: var(--gray-1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Hearing Aid</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Hearing aid workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- the body that sits behind the ear, cut open -->
+        <rect class="ctx" x="80" y="70" width="200" height="574" rx="100"/>
+        <rect class="ctx2" x="92" y="82" width="176" height="550" rx="88"/>
+        <rect class="ctx" x="280" y="200" width="8" height="40" rx="3"/>
+        <path class="ctx2" d="M150 72 v-6 M210 72 v-6"/>
+        <!-- second microphone port and the battery door seam -->
+        <circle class="ctx2" cx="240" cy="132" r="5"/>
+        <path class="ctx2" d="M96 452 H264"/>
+        <!-- circuit board with small parts and traces -->
+        <rect class="ctx" x="112" y="236" width="136" height="190" rx="4"/>
+        <rect class="ctx2" x="124" y="378" width="18" height="12"/><rect class="ctx2" x="150" y="384" width="12" height="20"/>
+        <rect class="ctx2" x="214" y="378" width="22" height="10"/><rect class="ctx2" x="214" y="396" width="14" height="14"/>
+        <rect class="ctx2" x="124" y="250" width="12" height="18"/><circle class="ctx2" cx="232" cy="256" r="6"/>
+        <path class="trace" d="M180 178 V284"/>
+        <path class="trace" d="M216 310 H244 V120 L262 90"/>
+        <path class="trace" d="M140 470 V420 M220 470 V420"/>
+        <text class="gauge-sub" x="180" y="664">THE BODY, CUT OPEN</text>
+
+        <!-- ear canal, cut open, and the eardrum -->
+        <path class="ctx" d="M560 300 Q760 286 936 300 M560 450 Q760 464 948 450"/>
+        <path class="ctx2" d="M560 312 Q760 300 930 312 M560 438 Q760 450 944 438"/>
+        <path class="ctx2" d="M600 296 l-10 -16 M660 292 l-8 -16 M720 290 l-6 -16 M600 454 l-10 16 M660 458 l-8 16 M720 460 l-6 16"/>
+        <path id="drum" class="ctx" d="M936 300 Q930 375 948 450" style="stroke-width:4"/>
+        <text class="gauge-sub" x="944" y="486">EARDRUM</text>
+        <text class="gauge-sub" x="760" y="500">EAR CANAL, CUT OPEN</text>
+        <text class="gauge-sub" x="760" y="600">SHOWN THOUSANDS OF TIMES SLOWER</text>
+
+        <!-- sound: arcs into the microphone, arcs from the speaker to the eardrum -->
+        <g data-f="sound"><path id="micSnd" class="lt"/><path id="earSnd" class="lt"/></g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts ===== -->
+      <g id="parts">
+        <g id="wire" data-f="wire"><path class="wire-o wp"/><path class="wire-i wp"/></g>
+        <g id="battery" data-f="battery">
+          <circle class="solid fill" r="72" style="stroke-width:2.5"/>
+          <circle class="fine" r="60"/>
+          <path class="fine" d="M-8 -30 h16 M0 -38 v16"/>
+          <circle class="dark" cx="0" cy="34" r="4"/>
+          <rect class="solid" x="-44" y="-82" width="16" height="12" rx="2" style="stroke-width:1.5"/>
+          <rect class="solid" x="28" y="-82" width="16" height="12" rx="2" style="stroke-width:1.5"/>
+        </g>
+        <g id="chip" data-f="chip">
+          <path class="fine" d="M-44 -26 h8 M-44 -12 h8 M-44 2 h8 M-44 16 h8 M36 -26 h8 M36 -12 h8 M36 2 h8 M36 16 h8 M-26 -44 v8 M-12 -44 v8 M2 -44 v8 M16 -44 v8 M-26 36 v8 M-12 36 v8 M2 36 v8 M16 36 v8"/>
+          <rect class="solid fill" x="-36" y="-36" width="72" height="72" rx="3" style="stroke-width:2.5"/>
+          <circle class="fine" cx="-26" cy="-26" r="3"/>
+        </g>
+        <g id="mic">
+          <rect class="solid" x="-6" y="-44" width="12" height="20" style="stroke-width:2"/>
+          <rect class="solid" x="-40" y="-26" width="80" height="52" rx="5" style="stroke-width:2.5"/>
+          <rect x="-32" y="-18" width="64" height="30" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <g id="dia" data-f="diaphragm"><rect class="solid fill" x="-30" y="-12" width="60" height="5" style="stroke-width:1.3"/></g>
+          <path class="fine" d="M-30 4 H30 M-22 4 v4 M-8 4 v4 M8 4 v4 M22 4 v4"/>
+          <path class="fine" d="M-20 26 v8 M20 26 v8"/>
+        </g>
+        <g id="receiver" data-f="receiver">
+          <rect class="solid fill" x="-62" y="-38" width="124" height="76" rx="6" style="stroke-width:2.5"/>
+          <rect x="-56" y="-32" width="112" height="64" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <rect class="solid" x="62" y="-30" width="22" height="16" style="stroke-width:2"/>
+          <path class="solid" d="M84 -50 Q124 -22 84 6 Z" style="stroke-width:2"/>
+          <rect class="solid" x="-54" y="-16" width="38" height="32" rx="2" style="stroke-width:1.5"/>
+          <path class="fine" d="M-50 -16 v32 M-45 -16 v32 M-40 -16 v32 M-35 -16 v32 M-30 -16 v32 M-25 -16 v32 M-20 -16 v32"/>
+          <g data-f="magnets">
+            <rect class="solid fill" x="2" y="-26" width="34" height="16" style="stroke-width:1.5"/>
+            <rect class="solid fill" x="2" y="10" width="34" height="16" style="stroke-width:1.5"/>
+          </g>
+          <g id="arm" data-f="armature"><rect class="solid fill" x="-58" y="-2.5" width="104" height="5" style="stroke-width:1.3"/></g>
+          <line id="pin" x1="44" y1="0" x2="44" y2="-30" stroke="#000" stroke-width="2"/>
+          <path id="rdia" class="fine" d="M-40 -30 Q8 -30 56 -30" style="stroke-width:2"/>
+          <path class="fine" d="M-62 0 h-6"/>
+        </g>
+      </g>
+
+      <!-- electric signals: short pulses sliding along the wires -->
+      <g id="over" data-f="pulses">
+        <path id="p1" class="sig" d="M180 178 V284" style="stroke-width:4"/>
+        <path id="p2" class="sig" d="M216 310 H244 V120 L262 90" style="stroke-width:7"/>
+        <path id="p3" class="sig wp" style="stroke-width:7"/>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/3dJTq0A_Qpo" target="_blank" rel="noopener">Watch on YouTube: How Does a Hearing Aid Help You Hear?</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const f1 = (v) => v.toFixed(1);
+
+  // the thin wire runs from the top of the body, over the ear, into the canal to the speaker
+  const WO = [450, 200];
+  const WIRE = [[262, 84], [300, 10], [500, 0], [560, 120], [620, 240], [600, 368], [636, 372]];
+  const wd = (ox, oy) => { const p = WIRE.map(([x, y]) => `${x - ox} ${y - oy}`); return `M${p[0]} C${p[1]} ${p[2]} ${p[3]} S${p[5]} ${p[6]}`; };
+  $('wire').querySelectorAll('.wp').forEach((n) => n.setAttribute('d', wd(WO[0], WO[1])));
+  $('p3').setAttribute('d', wd(0, 0));
+  const L = {}; ['p1', 'p2', 'p3'].forEach((id) => { L[id] = $(id).getTotalLength(); });
+
+  // arcs: pieces of circles around a centre, between two angles
+  function arcs(cx, cy, radii, a0, a1) {
+    let d = '';
+    radii.forEach((r) => {
+      if (r <= 2) return;
+      const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0), x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      d += `M${f1(x0)} ${f1(y0)} A${f1(r)} ${f1(r)} 0 0 1 ${f1(x1)} ${f1(y1)} `;
+    });
+    return d;
+  }
+  const frac = (x) => x - Math.floor(x);
+  function pulse(id, t, speed, on) {
+    const n = $(id);
+    n.style.opacity = on ? 1 : 0;
+    n.style.strokeDasharray = `18 ${f1(L[id] / 2)}`;
+    n.style.strokeDashoffset = f1(-frac(t * speed) * (L[id] / 2 + 18) + 18);
+  }
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 4 1000 676',
+    video: { id: '3dJTq0A_Qpo', start: 11.3, end: 51.3, poster: 'poster.jpg' },
+    parts: [
+      { id: 'mic',      start: [110, 790], hint: 'The microphone sits at the top of the body, under its sound port.' },
+      { id: 'receiver', start: [440, 800], hint: 'The speaker goes deep in the ear canal, near the eardrum.' },
+      { id: 'chip',     start: [110, 970], hint: 'The chip sits in the middle of the circuit board.' },
+      { id: 'battery',  start: [290, 960], hint: 'The button battery goes at the bottom of the body.' },
+      { id: 'wire',     start: [760, 868], hint: 'The thin wire runs from the top of the body, over the ear, to the speaker.' },
+    ],
+    slots: {
+      mic:      { x: 180, y: 150, accepts: ['mic'] },
+      chip:     { x: 180, y: 320, accepts: ['chip'] },
+      battery:  { x: 180, y: 540, accepts: ['battery'] },
+      wire:     { x: WO[0], y: WO[1], accepts: ['wire'] },
+      receiver: { x: 700, y: 384, accepts: ['receiver'] },
+    },
+    steps: [
+      { t: 11.33, name: 'Microphone', label: 'Mic',     caption: 'A tiny microphone catches the sound.', focus: { diaphragm: 'red', sound: 'green' } },
+      { t: 14.47, name: 'Signal',     label: 'Mic',     caption: 'A thin sheet inside shakes and makes an electric signal.', focus: { diaphragm: 'red', pulses: 'green' } },
+      { t: 19.53, name: 'Chip',       label: 'Chip',    caption: 'Here’s the clever part! A chip turns it into numbers.', focus: { chip: 'red', battery: 'gold', pulses: 'green' } },
+      { t: 23.6,  name: 'Boost',      label: 'Chip',    caption: 'Quiet sounds get louder, loud ones stay comfortable, and the hardest pitches get the biggest boost.', focus: { chip: 'red', battery: 'gold', pulses: 'green' } },
+      { t: 30.23, name: 'Wire',       label: 'Wire',    caption: 'The louder signal races down a thin wire into the ear.', focus: { wire: 'red', receiver: 'gold', pulses: 'green' } },
+      { t: 35.57, name: 'Speaker',    label: 'Speaker', caption: 'There, a tiny speaker plays it back!', focus: { armature: 'red', magnets: 'gold', sound: 'green' } },
+      { t: 38.6,  name: 'Metal arm',  label: 'Speaker', caption: 'The current wiggles a thin metal arm between two magnets, and it shakes the air right by the eardrum.', focus: { armature: 'red', magnets: 'gold', sound: 'green' } },
+      { t: 45.67, name: 'Hearing',    label: 'Hearing aid', caption: 'Catch it, boost it, play it into the ear! That’s how a hearing aid works.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to follow the sound from the microphone to the eardrum.' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      const T = live ? t : 0;
+      const outro = T > 45.6;
+      // sound comes in to the microphone port, the thin sheet shakes
+      const micOn = (T > 11.4 && T < 19.4) || outro;
+      $('micSnd').setAttribute('d', micOn ? arcs(180, 70, [0, 1, 2].map((i) => 12 + 60 * (1 - frac(T / 1.5 + i / 3))), Math.PI * 1.2, Math.PI * 1.8) : '');
+      $('dia').setAttribute('transform', micOn ? `translate(0 ${f1(2.2 * Math.sin(T * 2 * Math.PI * 2))})` : '');
+      // signals: small into the chip, bigger out of it, down the wire
+      pulse('p1', T, 0.9, live && ((T > 14.6 && T < 30.2) || outro));
+      pulse('p2', T, 0.9, live && ((T > 20.9 && T < 35.5) || outro));
+      pulse('p3', T, 0.6, live && ((T > 30.3 && T < 38.6) || outro));
+      // the speaker: the arm wiggles between the magnets, a pin moves the thin sheet, the air shakes by the eardrum
+      const spk = (T > 35.6 && T < 45.5) || outro;
+      const a = spk ? 3.2 * Math.sin(T * 2 * Math.PI * 1.2) : 0;
+      $('arm').setAttribute('transform', `rotate(${f1(a)} -58 0)`);
+      const tip = 102 * Math.sin(a * Math.PI / 180);
+      $('pin').setAttribute('y1', f1(tip)); $('pin').setAttribute('y2', f1(-30));
+      $('rdia').setAttribute('d', `M-40 -30 Q8 ${f1(-30 + tip * 1.2)} 56 -30`);
+      $('earSnd').setAttribute('d', T > 36.4 && spk ? arcs(826, 362, [0, 1, 2].map((i) => 10 + 110 * frac(T / 1.5 + i / 3)), -0.6, 0.6) : '');
+      $('drum').setAttribute('d', `M936 300 Q${f1(930 + (spk && T > 37 ? 4 * Math.sin(T * 2 * Math.PI / 1.5) : 0))} 375 948 450`);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

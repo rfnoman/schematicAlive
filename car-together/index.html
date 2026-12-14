@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Car Works, All Together: build it, run it | Schematic Alive</title>
+<meta name="description" content="Drop a car's six systems into place: engine, gearbox, differential, brakes, steering and suspension. Press Run, the body lands on top and the car drives away. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .coil-out { fill: none; stroke: #000; stroke-width: 7; stroke-linecap: round; }
+  .coil { fill: none; stroke: var(--gray-3); stroke-width: 4; stroke-linecap: round; transition: stroke .3s; }
+  .f-red .coil { stroke: var(--red); } .f-gold .coil { stroke: var(--gold); } .f-green .coil { stroke: var(--green); }
+  .shell { fill: #fff; fill-opacity: .82; stroke: #000; stroke-width: 3; stroke-linejoin: round; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Put These Parts Together and You Get a Car",
+  "description": "Six systems, each with its own job: engine, gearbox, differential, brakes, steering and suspension. Put them all together, and you get a car, ready to go.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT31S",
+  "embedUrl": "https://www.youtube.com/embed/RuxpD23HR1I",
+  "contentUrl": "https://www.youtube.com/shorts/RuxpD23HR1I"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">All Together</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Car workbench: drag the six systems into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: a see-through car, side view, front on the right ===== -->
+      <g id="context">
+        <path class="ctx" d="M0 600 H1000"/>
+        <path id="dashes" class="ctx2" d=""/>
+        <g id="car">
+          <!-- see-through body lines -->
+          <path class="ctx2" d="M118 535 V470 Q120 440 160 432 L310 412 Q370 335 440 322 L610 320 Q665 325 715 395 L860 420 Q902 430 904 470 V535 H835 A75 75 0 0 0 685 535 H325 A75 75 0 0 0 175 535 Z"/>
+          <path class="ctx2" d="M330 410 Q380 345 440 334 H520 V410 Z M535 410 V334 H605 Q650 340 690 400 Z"/>
+          <!-- floor, seats, dashboard -->
+          <path class="ctx2" d="M325 525 H685"/>
+          <path class="ctx2" d="M400 520 V470 Q400 455 415 455 H450 M440 455 L425 380 Q423 368 435 368 L445 370 L462 455"/>
+          <path class="ctx2" d="M540 520 V470 Q540 455 555 455 H585 M578 455 L565 385 Q563 373 575 373 L585 375 L600 455"/>
+          <path class="ctx2" d="M620 398 L655 392 L668 420 L640 428 Z"/>
+          <!-- rear suspension and rear brake (same jobs as the front ones) -->
+          <g data-f="susp">
+            <path class="coil-out" d="M240 470 Q258 474 276 478 M240 486 Q258 490 276 494 M240 502 Q258 506 276 510"/>
+            <path class="coil" d="M240 470 Q258 474 276 478 M240 486 Q258 490 276 494 M240 502 Q258 506 276 510"/>
+          </g>
+          <path class="ctx" d="M236 462 h44 M236 518 h44"/>
+          <!-- wheels (they roll when the car drives) -->
+          <g id="wheelR">
+            <path class="solid" fill-rule="evenodd" d="M185 535 a65 65 0 1 0 130 0 a65 65 0 1 0 -130 0 Z M207 535 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0 Z"/>
+            <path class="fine" d="M250 492 V578 M207 535 H293 M220 505 L280 565 M280 505 L220 565"/>
+          </g>
+          <g data-f="brakes"><circle class="solid fill" cx="250" cy="535" r="40" style="stroke-width:2"/><circle class="fine" cx="250" cy="535" r="34"/></g>
+          <g id="wheelF">
+            <path class="solid" fill-rule="evenodd" d="M695 535 a65 65 0 1 0 130 0 a65 65 0 1 0 -130 0 Z M717 535 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0 Z"/>
+            <path class="fine" d="M760 492 V578 M717 535 H803 M730 505 L790 565 M790 505 L730 565"/>
+          </g>
+        </g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== the six systems, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="engine" data-f="engine">
+          <rect class="solid fill" x="-57" y="-34" width="114" height="82" rx="4"/>
+          <rect class="solid fill" x="-53" y="-52" width="106" height="18" rx="2"/>
+          <rect class="solid fill" x="-49" y="-64" width="98" height="12" rx="5"/>
+          <path class="solid fill" d="M-45 48 H45 L40 64 H-40 Z"/>
+          <path class="fine" d="M-57 -14 H57 M-57 6 H57 M-29 -34 V48 M0 -34 V48 M29 -34 V48"/>
+          <circle class="fine" cx="-42" cy="-58" r="2"/><circle class="fine" cx="-14" cy="-58" r="2"/><circle class="fine" cx="14" cy="-58" r="2"/><circle class="fine" cx="42" cy="-58" r="2"/>
+          <!-- front pulley, alternator and belt -->
+          <path class="fine" d="M66 36 L64 -32 M48 36 L56 -32"/>
+          <circle class="solid fill" cx="57" cy="36" r="13"/><circle class="fine" cx="57" cy="36" r="5"/>
+          <circle class="solid fill" cx="60" cy="-32" r="9"/>
+          <path class="fine" d="M-57 26 h-10 v-20 h10"/>
+        </g>
+
+        <g id="gearbox" data-f="gearbox">
+          <path class="solid fill" d="M68 -45 L68 45 L20 28 L20 -26 Z"/>
+          <rect class="solid fill" x="-60" y="-27" width="80" height="52" rx="5"/>
+          <rect class="solid fill" x="-90" y="-10" width="30" height="20" rx="3"/>
+          <path class="fine" d="M-40 -27 v52 M-20 -27 v52 M0 -27 v52 M28 -40 L28 40 M44 -42 L44 42"/>
+          <circle class="fine" cx="58" cy="-30" r="2.5"/><circle class="fine" cx="58" cy="30" r="2.5"/><circle class="fine" cx="58" cy="0" r="2.5"/>
+          <path class="solid" style="stroke-width:2" d="M-10 -27 l-6 -14 h8 l4 14"/>
+        </g>
+
+        <g id="diff" data-f="diff">
+          <!-- propshaft forward to the gearbox -->
+          <path class="solid fill" d="M32 -10 L218 -60 L222 -46 L36 4 Z"/>
+          <circle class="solid fill" cx="32" cy="-3" r="9"/><circle class="solid fill" cx="221" cy="-53" r="9"/>
+          <path class="fine" d="M120 -36 l3 12 M128 -38 l3 12"/>
+          <!-- axle housing and the round differential case -->
+          <circle class="solid fill" r="30"/>
+          <circle class="fine" r="21"/>
+          <circle cx="0" cy="-25" r="2"/><circle cx="25" cy="0" r="2"/><circle cx="0" cy="25" r="2"/><circle cx="-25" cy="0" r="2"/>
+          <circle cx="17.7" cy="-17.7" r="2"/><circle cx="17.7" cy="17.7" r="2"/><circle cx="-17.7" cy="17.7" r="2"/><circle cx="-17.7" cy="-17.7" r="2"/>
+        </g>
+
+        <g id="brake" data-f="brakes">
+          <circle class="solid fill" r="40" style="stroke-width:2.5"/>
+          <circle class="fine" r="30"/>
+          <circle class="solid" r="16"/>
+          <circle cx="0" cy="-9" r="2.2"/><circle cx="8.6" cy="-2.8" r="2.2"/><circle cx="5.3" cy="7.3" r="2.2"/><circle cx="-5.3" cy="7.3" r="2.2"/><circle cx="-8.6" cy="-2.8" r="2.2"/>
+          <path class="solid fill" d="M-30 -42 A50 50 0 0 1 22 -46 L18 -30 A34 34 0 0 0 -22 -26 Z"/>
+          <path class="fine" d="M-12 -38 v-8"/>
+        </g>
+
+        <g id="steering" data-f="steering">
+          <!-- column from the wheel down to the rack -->
+          <path class="solid fill" d="M-4 -5 L142 141 L134 149 L-12 3 Z"/>
+          <path class="fine" d="M70 65 l-8 8 M78 73 l-8 8"/>
+          <rect class="solid fill" x="128" y="138" width="26" height="22" rx="3"/>
+          <circle class="fine" cx="141" cy="149" r="5"/>
+          <!-- the steering wheel, seen from the side -->
+          <ellipse class="solid fill" cx="-6" cy="2" rx="40" ry="9" transform="rotate(-62 -6 2)"/>
+          <circle class="solid" cx="-4" cy="0" r="6"/>
+        </g>
+
+        <g id="strut" data-f="susp">
+          <rect class="solid" x="-5" y="-114" width="10" height="40" style="stroke-width:2"/>
+          <rect class="solid fill" x="-9" y="-76" width="18" height="64" rx="2"/>
+          <path class="coil-out" d="M-17 -96 Q0 -91 17 -86 M-17 -80 Q0 -75 17 -70 M-17 -64 Q0 -59 17 -54 M-17 -48 Q0 -43 17 -38 M-17 -32 Q0 -27 17 -22"/>
+          <path class="coil" d="M-17 -96 Q0 -91 17 -86 M-17 -80 Q0 -75 17 -70 M-17 -64 Q0 -59 17 -54 M-17 -48 Q0 -43 17 -38 M-17 -32 Q0 -27 17 -22"/>
+          <rect class="solid" x="-22" y="-104" width="44" height="7" rx="2"/>
+          <rect class="solid" x="-22" y="-20" width="44" height="7" rx="2"/>
+          <rect class="solid fill" x="-24" y="-122" width="48" height="8" rx="2"/>
+          <path class="solid fill" d="M-8 -12 H8 L6 0 H-6 Z"/>
+        </g>
+      </g>
+
+      <!-- the car body lands on top -->
+      <g id="over">
+        <g id="shell" opacity="0">
+          <path class="shell" d="M118 535 V470 Q120 440 160 432 L310 412 Q370 335 440 322 L610 320 Q665 325 715 395 L860 420 Q902 430 904 470 V535 H835 A75 75 0 0 0 685 535 H325 A75 75 0 0 0 175 535 Z"/>
+          <path class="fine" d="M330 410 Q380 345 440 334 H520 V410 Z M535 410 V334 H605 Q650 340 690 400 Z"/>
+          <path class="fine" d="M325 470 H685 M528 412 V530 M480 448 h22 M590 448 h22 M880 445 h18 M122 452 h14"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/RuxpD23HR1I" target="_blank" rel="noopener">Watch on YouTube: Put These Parts Together and You Get a Car</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const f1 = (v) => v.toFixed(1);
+
+  const CAPS = [[0.27, 'Six systems, each with its own job!'], [3.87, 'So what happens when you put them all together?'], [6.97, 'Engine!'], [7.77, 'Gearbox!'], [8.7, 'Differential!'], [9.7, 'Brakes!'], [10.2, 'Steering and suspension!'], [12.3, 'Put them all together...'], [14.63, 'and you get a car, ready to go!'], [20.3, 'That’s how a car works!'], [22.33, 'But what really happens inside the engine?'], [25.83, 'Find out more in the full video!']];
+
+  // each system lifts out, then drops back in as it is named
+  const DROP = { engine: 6.97, gearbox: 7.77, diff: 8.7, brake: 9.7, steering: 10.2, strut: 10.5 };
+  const LIFT = 170;
+  function drop(t, tn) {
+    const up = sm(t, 4.0, 5.8);
+    if (t < tn) return -LIFT * up;
+    const u = Math.min(1, (t - tn) / 0.4);
+    if (u < 1) return -LIFT * (1 - u * u);                       // falls, speeding up
+    const k = t - tn - 0.4;
+    return -7 * Math.exp(-k * 7) * Math.abs(Math.sin(k * 14));   // small settle
+  }
+  // the car drives off: speed ramps up, the road slides back under it
+  const VMAX = 420;
+  function dist(t) {
+    const a = 14.8, b = 17.8;
+    if (t <= a) return 0;
+    if (t <= b) return VMAX * (t - a) * (t - a) / (2 * (b - a));
+    return VMAX * (b - a) / 2 + VMAX * (t - b);
+  }
+
+  const capEl = $('caption');
+  const cfg = {
+    svg,
+    builtViewBox: '0 150 1000 480',
+    video: { id: 'RuxpD23HR1I', start: 0.27, end: 30.3, poster: 'poster.jpg' },
+    parts: [
+      { id: 'engine',   start: [150, 820],  hint: 'The engine goes at the front, between the front wheels.' },
+      { id: 'gearbox',  start: [370, 800],  hint: 'The gearbox bolts to the back of the engine.' },
+      { id: 'diff',     start: [560, 860],  hint: 'The differential sits on the rear axle; its driveshaft runs forward to the gearbox.' },
+      { id: 'brake',    start: [880, 790],  hint: 'The brake disc sits on the front wheel hub.' },
+      { id: 'steering', start: [290, 890],  hint: 'The steering wheel is in front of the driver; its column runs down to the front axle.' },
+      { id: 'strut',    start: [880, 1050], hint: 'The spring and shock absorber stand above the front wheel.' },
+    ],
+    slots: {
+      engine:   { x: 685, y: 452, accepts: ['engine'] },
+      gearbox:  { x: 560, y: 465, accepts: ['gearbox'] },
+      diff:     { x: 250, y: 528, accepts: ['diff'] },
+      brake:    { x: 760, y: 535, accepts: ['brake'] },
+      steering: { x: 560, y: 360, accepts: ['steering'] },
+      strut:    { x: 768, y: 522, accepts: ['strut'] },
+    },
+    steps: [
+      { t: 0.27,  name: 'Six systems',  label: 'All Together', caption: 'Six systems, each with its own job! So what happens when you put them all together?', focus: {} },
+      { t: 6.97,  name: 'Engine',       label: 'All Together', caption: 'Engine!', focus: { engine: 'red' } },
+      { t: 7.77,  name: 'Gearbox',      label: 'All Together', caption: 'Gearbox!', focus: { gearbox: 'red' } },
+      { t: 8.7,   name: 'Differential', label: 'All Together', caption: 'Differential!', focus: { diff: 'red' } },
+      { t: 9.7,   name: 'Brakes',       label: 'All Together', caption: 'Brakes!', focus: { brakes: 'red' } },
+      { t: 10.2,  name: 'Steering and suspension', label: 'All Together', caption: 'Steering and suspension!', focus: { steering: 'red', susp: 'gold' } },
+      { t: 12.3,  name: 'Together',     label: 'All Together', caption: 'Put them all together... and you get a car, ready to go!', focus: {} },
+      { t: 20.3,  name: 'A car',        label: 'All Together', caption: 'That’s how a car works!', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. But what really happens inside the engine? Find out more in the full video!' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      for (const [id, tn] of Object.entries(DROP)) cfg.moveSlot(id, 0, live ? drop(t, tn) : 0);
+      // the body drops on and the springs squash a little as it lands
+      const fall = t < 12.3 ? -320 : (t < 13.0 ? -320 * (1 - Math.pow((t - 12.3) / 0.7, 2)) : 4 * Math.exp(-(t - 13) * 5) * Math.sin((t - 13) * 16));
+      $('shell').setAttribute('opacity', live && t >= 12.3 ? Math.min(1, (t - 12.3) * 3) : 0);
+      $('shell').setAttribute('transform', `translate(0 ${f1(fall)})`);
+      // driving away: wheels roll and the road slides back under the car
+      const d = live ? dist(t) : 0;
+      const rot = d / 65 * 180 / Math.PI;
+      $('wheelR').setAttribute('transform', `rotate(${f1(rot)} 250 535)`);
+      $('wheelF').setAttribute('transform', `rotate(${f1(rot)} 760 535)`);
+      let p = '';
+      for (let x = -(d % 90); x < 1000; x += 90) p += `M${f1(x)} 614 h44 `;
+      $('dashes').setAttribute('d', p);
+      if (mode === 'running') {
+        let c = null; for (const q of CAPS) if (t >= q[0] - 0.05) c = q[1];
+        if (c && capEl.textContent !== c) capEl.textContent = c;
+      }
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

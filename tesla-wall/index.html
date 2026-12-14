@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Tesla Roadster Climbs a Wall: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put the new Tesla Roadster's fan system together, press Run and watch how it could drive up a wall and hang upside down: four fans suck the air from under the floor, skirts seal it, and the outside air presses the car on. Independent explainer of Tesla's claims, with the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wisp { fill: none; stroke: var(--gray-2); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 34 22; transition: stroke .3s; }
+  .f-green .wisp { stroke: var(--green); }
+  .note { font-size: 22px; font-weight: 500; }
+  .claim { font-size: 13px; color: var(--gray-1); margin-top: 10px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How the Roadster Climbs a Wall",
+  "description": "How can a car drive up a wall and hang upside down? Four fans suck the air from under the sealed floor, and the outside air presses the car onto the road. Tesla claims over 4,000 lb of downforce; the 4 % is our estimate. Independent explainer, not endorsed by Tesla.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT2M41S",
+  "embedUrl": "https://www.youtube.com/embed/H_QLf-KiFqI",
+  "contentUrl": "https://www.youtube.com/shorts/H_QLf-KiFqI"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Tesla Roadster</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Tesla Roadster fan car workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- the test ramp, small, top right: road, half-loop, upside-down deck -->
+        <g id="ramp">
+          <path class="ctx" d="M700 245 H875 A80 80 0 0 0 875 85 H735"/>
+          <path class="ctx2" d="M700 255 H875 A90 90 0 0 0 875 75 H735"/>
+          <path class="ctx2" d="M760 85 V245 M800 85 V245 M840 85 V245 M760 85 L800 245 M800 85 L760 245 M800 85 L840 245 M840 85 L800 245"/>
+          <path id="rampPath" class="motion" d="M720 238 H875 A73 73 0 0 0 875 92 H745" opacity="0"/>
+          <g id="mini">
+            <path class="solid" style="stroke-width:1.5" d="M-20 -3 V-9 L-12 -11 L-4 -15 H6 L14 -10 L20 -8 V-3 Z"/>
+            <circle class="solid" style="stroke-width:1.2" cx="-12" cy="-3" r="4"/><circle class="solid" style="stroke-width:1.2" cx="12" cy="-3" r="4"/>
+          </g>
+        </g>
+
+        <!-- the car's own frame: the surface under it turns with it (road, wall, ceiling) -->
+        <g id="carCtx">
+          <path class="ctx" d="M-330 22 H330"/>
+          <path class="ctx2" d="M-320 22 l-10 14 M-280 22 l-10 14 M-240 22 l-10 14 M-200 22 l-10 14 M-160 22 l-10 14 M-120 22 l-10 14 M-80 22 l-10 14 M-40 22 l-10 14 M0 22 l-10 14 M40 22 l-10 14 M80 22 l-10 14 M120 22 l-10 14 M160 22 l-10 14 M200 22 l-10 14 M240 22 l-10 14 M280 22 l-10 14 M320 22 l-10 14"/>
+          <!-- floor pan, battery, seats: a drawing only -->
+          <path class="ctx" d="M-212 -8 H212 V0 H-212 Z"/>
+          <path class="ctx2" d="M-90 -8 V-26 H90 V-8 M-60 -26 V-8 M-30 -26 V-8 M0 -26 V-8 M30 -26 V-8 M60 -26 V-8"/>
+          <path class="ctx2" d="M-62 -26 V-46 Q-62 -54 -54 -54 H-30 M-36 -54 L-48 -98 Q-50 -106 -42 -106 L-34 -104 L-20 -54"/>
+          <path class="ctx2" d="M8 -26 V-44 Q8 -52 16 -52 H38 M32 -52 L22 -94 Q20 -102 28 -102 L36 -100 L48 -52"/>
+          <!-- air under the floor, sucked into the fans and blown out behind -->
+          <g data-f="air" id="air" opacity="0">
+            <path class="wisp" d="M300 8 C200 7 60 11 -90 9 C-130 8 -150 4 -158 -4"/>
+            <path class="wisp" d="M300 15 C180 16 40 13 -100 15 C-140 15 -158 8 -166 -2"/>
+            <path class="wisp" d="M-196 -20 C-240 -22 -280 -17 -340 -20"/>
+            <path class="wisp" d="M-196 -30 C-236 -33 -290 -28 -350 -31"/>
+          </g>
+        </g>
+
+        <text id="note" class="note halo" x="40" y="72" opacity="0"></text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="skirt" data-f="skirts">
+          <path class="solid fill" d="M-206 -9 H206 L204 9 H-204 Z" style="stroke-width:2"/>
+          <path class="fine" d="M-180 -9 v18 M-140 -9 v18 M-100 -9 v18 M-60 -9 v18 M-20 -9 v18 M20 -9 v18 M60 -9 v18 M100 -9 v18 M140 -9 v18 M180 -9 v18 M-206 -3 H206"/>
+        </g>
+
+        <g id="fans" data-f="fans">
+          <rect class="ctx2" x="-34" y="-38" width="80" height="50" rx="6"/>
+          <rect class="ctx2" x="-38" y="-34" width="80" height="50" rx="6"/>
+          <rect class="ctx2" x="-42" y="-30" width="80" height="50" rx="6"/>
+          <path class="solid fill" d="M-46 -26 H34 Q40 -26 40 -20 V6 L28 18 H-20 L-46 -2 Z"/>
+          <path class="fine" d="M-46 -20 h-8 v16 h8 M-50 -16 v8"/>
+          <ellipse class="solid" cx="0" cy="-6" rx="7" ry="20" style="stroke-width:2"/>
+          <path data-k="blades" class="fine"/>
+          <path class="fine" d="M14 -26 V18 M22 -26 V18"/>
+          <circle cx="32" cy="-20" r="1.8"/><circle cx="32" cy="0" r="1.8"/>
+          <path class="fine" d="M-20 18 h48"/>
+        </g>
+
+        <g id="wheelA" data-f="tyres">
+          <path class="solid fill" fill-rule="evenodd" d="M-40 0 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 Z M-28 0 a28 28 0 1 1 56 0 a28 28 0 1 1 -56 0 Z"/>
+          <circle class="solid" r="28" style="stroke-width:1.5"/>
+          <path class="fine" d="M0 -26 V26 M-26 0 H26 M-18 -18 L18 18 M18 -18 L-18 18"/>
+          <circle class="solid" r="8"/>
+          <path class="fine" d="M-36 -8 a37 37 0 0 1 4 -14"/>
+        </g>
+        <g id="wheelB" data-f="tyres">
+          <path class="solid fill" fill-rule="evenodd" d="M-40 0 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 Z M-28 0 a28 28 0 1 1 56 0 a28 28 0 1 1 -56 0 Z"/>
+          <circle class="solid" r="28" style="stroke-width:1.5"/>
+          <path class="fine" d="M0 -26 V26 M-26 0 H26 M-18 -18 L18 18 M18 -18 L-18 18"/>
+          <circle class="solid" r="8"/>
+          <path class="fine" d="M-36 -8 a37 37 0 0 1 4 -14"/>
+        </g>
+
+        <g id="shell" data-f="body">
+          <path class="solid" d="M-232 -8 V-44 Q-230 -58 -212 -62 L-150 -70 Q-96 -100 -30 -104 L30 -103 Q80 -98 122 -78 L214 -60 Q234 -55 236 -36 V-8 H200 A50 50 0 0 0 100 -8 H-100 A50 50 0 0 0 -200 -8 Z" fill-opacity=".9"/>
+          <path class="fine" d="M-126 -72 Q-86 -96 -28 -98 L28 -97 Q66 -92 100 -76 Z M-34 -98 L-38 -72"/>
+          <path class="fine" d="M-40 -72 L-44 -12 M70 -78 L82 -30 Q84 -16 96 -12 M-232 -40 H-212 M214 -56 L232 -50 M200 -56 l26 6"/>
+          <path class="fine" d="M-226 -54 H-200 M-90 -46 H-60 M-150 -40 L-120 -36 L-150 -32"/>
+          <path class="fine" d="M-230 -30 H-206 M-230 -24 H-206 M-230 -18 H-206"/>
+        </g>
+      </g>
+
+      <!-- the press of the outside air (turns with the car) and the grip along the wall -->
+      <g id="over">
+        <g id="pressG" opacity="0" data-f="press"><path class="solid fill" style="stroke-width:2" d="M-14 -258 H14 V-176 H30 L0 -138 L-30 -176 H-14 Z"/></g>
+        <g id="fricG" opacity="0" data-f="friction"><path class="solid fill" style="stroke-width:2" d="M-110 42 H74 V30 L112 50 L74 70 V58 H-110 Z"/></g>
+      </g>
+      <!-- weight always points straight down -->
+      <g id="weightG" opacity="0" data-f="weight">
+        <path id="weight" class="solid fill" style="stroke-width:2"/>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/H_QLf-KiFqI" target="_blank" rel="noopener">Watch on YouTube: How the Roadster Climbs a Wall</a>
+    <a class="yt-link" href="https://youtu.be/7TVRQF6-Vhg" target="_blank" rel="noopener">Full video: the Tesla Roadster’s wall, flight and launch</a>
+    <ol id="steps" class="steps"></ol>
+    <p class="claim">Tesla claims over 4,000 lb of downforce; the 4 % is our estimate. The ramp is drawn as a plain half-loop. Independent explainer, not endorsed by Tesla. Tesla and Roadster are trademarks of Tesla, Inc.</p>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const f1 = (v) => v.toFixed(1);
+  const D2R = Math.PI / 180;
+
+  const CAPS = [[0.27, 'This car can drive up a wall,'], [2.2, 'hang upside down, and fly over other cars.'], [5.4, 'Let’s see how.'], [9.27, 'At its reveal, the new Tesla'], [11.1, 'Roadster drove into this giant curved ramp.'], [14.4, 'Up the side, straight up, and then upside down.'], [17.8, 'Nobody was inside.'], [28.27, 'A normal car could never do this.'], [30.9, 'Its tyres grip only because gravity'], [33.1, 'presses them onto the road.'], [35.3, 'On a wall, gravity pulls the car down the wall.'], [39.0, 'Upside down, it pulls the car right off.'], [45.27, 'So the Roadster brings its own press.'], [48.07, 'At the back sit four electric fans.'], [50.73, 'They suck air from under the car and blow it out behind.'], [54.47, 'Each one uses about twenty kilowatts of power.'], [61.27, 'Around the floor, soft skirts nearly touch the road.'], [65.17, 'They stop new air from rushing in underneath.'], [68.17, 'Without them, air would leak in from the'], [70.4, 'sides as fast as the fans pull it out.'], [76.27, 'Now there is less air under the car than around it.'], [79.77, 'The outside air pushes harder,'], [81.7, 'and presses the whole car onto the road.'], [84.8, 'It works like a suction cup on a window,'], [87.37, 'even when the car stands still.'], [92.27, 'Tesla says the fans press down with over four thousand pounds.'], [95.83, 'That is about one point eight tonnes,'], [99.57, 'a little more than the whole car weighs.'], [105.27, 'On the wall, that press squeezes the tyres'], [107.67, 'into the surface, and friction holds the car up.'], [111.4, 'The press needs to be about as big as'], [113.37, 'the car’s weight, and the claim just covers it.'], [116.67, 'It’s like pressing a book against a wall with your'], [119.17, 'hand: press hard enough, and it won’t slide down.'], [126.27, 'Upside down, the press must beat the full weight of the car.'], [130.03, 'That takes only a small pressure difference: about four'], [133.4, 'percent of normal air pressure, spread over the floor.'], [137.3, 'Air pressure is huge.'], [139.37, 'On every square metre it presses'], [141.07, 'with the weight of about ten tonnes.'], [142.9, 'Take away a tiny slice of it under the car,'], [146.2, 'and the car hangs on.'], [150.27, 'As long as the fans spin, it stays stuck.'], [153.4, 'But at the end of the ramp, the road runs out.']];
+  const NOTES = [[9.7, 28.0, 'Shown at the reveal'], [93.03, 105.0, 'Tesla claim: over 4,000 lb'], [137.37, 150.0, 'Our estimate: about 4 %']];
+
+  // ---- where the car is: flat on the road, up the wall, upside down under the deck
+  const wallK = (t) => sm(t, 105.4, 108.4), ceilK = (t) => sm(t, 126.4, 129.4);
+  function carPose(t) {
+    const w = wallK(t), c = ceilK(t);
+    const ang = -90 * w - 90 * c;
+    const x = 430 + 50 * w - 50 * c, y = 470 - 70 * w - 70 * c;
+    return { ang, x, y };
+  }
+  // ---- the little car on the ramp map: u 0..1 road, 1..2 half-loop, 2..3 deck
+  function miniAt(u) {
+    let x, y, a;
+    if (u <= 1) { x = 735 + 140 * u; y = 245; a = 0; }
+    else if (u <= 2) { const p = (90 - 180 * (u - 1)) * D2R; x = 875 + 80 * Math.cos(p); y = 165 + 80 * Math.sin(p); a = -180 * (u - 1); }
+    else { x = 875 - 130 * (u - 2); y = 85; a = -180; }
+    return { x, y, a };
+  }
+  function miniU(t) {
+    if (t < 19) return 0.3 + 2.3 * sm(t, 14.4, 18.2);                 // the reveal run
+    return 0.95 + 0.55 * wallK(t) + 0.62 * ceilK(t) + 0.75 * sm(t, 150.4, 158.5);
+  }
+  // ---- how far the wheels have rolled (px), for turning them
+  const rollAt = (t) => 260 * wallK(t) + 260 * ceilK(t) + 300 * sm(t, 150.4, 158.5);
+
+  function fanBlades(el, ph) {
+    let d = '';
+    for (let i = 0; i < 7; i++) {
+      const a = ph + i / 7 * Math.PI * 2;
+      if (Math.cos(a) > 0) { const y = -6 + 18 * Math.sin(a); d += `M-5 ${f1(y)} H5 `; }
+    }
+    el.querySelector('[data-k=blades]').setAttribute('d', d);
+  }
+  fanBlades($('fans'), 0);
+
+  const capEl = $('caption');
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 630',
+    video: { id: 'H_QLf-KiFqI', start: 0.27, end: 160.3, poster: 'poster.jpg' },
+    parts: [
+      { id: 'shell',  start: [500, 870], hint: 'The body sits on the floor, over both wheels.' },
+      { id: 'wheelA', start: [130, 800], hint: 'A wheel goes in each wheel arch.' },
+      { id: 'wheelB', start: [130, 960], hint: 'A wheel goes in each wheel arch.' },
+      { id: 'fans',   start: [870, 800], hint: 'The fans sit at the back, under the floor, and blow out behind.' },
+      { id: 'skirt',  start: [500, 1010], hint: 'The skirts run round the floor, just above the road.' },
+    ],
+    slots: {
+      shell: { x: 430, y: 470, accepts: ['shell'] },
+      front: { x: 580, y: 452, accepts: ['wheelA', 'wheelB'] },
+      rear:  { x: 280, y: 452, accepts: ['wheelA', 'wheelB'] },
+      fans:  { x: 268, y: 444, accepts: ['fans'] },
+      skirt: { x: 430, y: 479, accepts: ['skirt'] },
+    },
+    steps: [
+      { t: 0.27,   name: 'Tesla Roadster', label: 'Tesla Roadster', caption: CAPS[0][1], focus: {} },
+      { t: 9.27,   name: 'Ramp',      label: 'Ramp',      caption: CAPS[3][1], focus: {} },
+      { t: 28.27,  name: 'Gravity',   label: 'Gravity',   caption: CAPS[7][1], focus: { tyres: 'red', weight: 'gold' } },
+      { t: 45.27,  name: 'Fans',      label: 'Fans',      caption: CAPS[12][1], focus: { fans: 'red', air: 'green' } },
+      { t: 61.27,  name: 'Skirts',    label: 'Skirts',    caption: CAPS[16][1], focus: { skirts: 'red', air: 'green' } },
+      { t: 76.27,  name: 'Suction',   label: 'Suction',   caption: CAPS[20][1], focus: { press: 'red', air: 'green' } },
+      { t: 92.27,  name: 'Downforce', label: 'Downforce', caption: CAPS[25][1], focus: { press: 'red', weight: 'gold' } },
+      { t: 105.27, name: 'Wall',      label: 'Wall',      caption: CAPS[28][1], focus: { tyres: 'red', press: 'gold', friction: 'green' } },
+      { t: 126.27, name: 'Ceiling',   label: 'Ceiling',   caption: CAPS[34][1], focus: { press: 'red', weight: 'gold' } },
+      { t: 150.27, name: 'To the end', label: 'Ceiling',  caption: CAPS[42][1], focus: { tyres: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. At the end of the ramp the road runs out: see what happens next in the full video!' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      const P = live ? carPose(t) : { ang: 0, x: 430, y: 470 };
+      // the whole car turns about its floor centre; the parts layer follows it once built
+      const tf = `translate(${f1(P.x - 430)} ${f1(P.y - 470)}) rotate(${f1(P.ang)} 430 470)`;
+      $('parts').setAttribute('transform', live ? tf : '');
+      $('carCtx').setAttribute('transform', `translate(${f1(P.x)} ${f1(P.y)}) rotate(${f1(P.ang)})`);
+      $('over').setAttribute('transform', `translate(${f1(P.x)} ${f1(P.y)}) rotate(${f1(P.ang)})`);
+
+      // body lifts straight off to show the fans and skirts, then goes back on
+      const lift = live ? 95 * sm(t, 45.4, 47.2) * (1 - sm(t, 90.6, 92.4)) : 0;
+      cfg.moveSlot('shell', 0, -lift);
+      const roll = live ? rollAt(t) / 40 / D2R : 0;
+      cfg.moveSlot('front', 0, 0, roll); cfg.moveSlot('rear', 0, 0, roll);
+      const fansOn = live ? sm(t, 45.3, 46.5) : 0;
+      fanBlades($('fans'), fansOn ? t * 9 : 0);
+
+      $('air').setAttribute('opacity', fansOn);
+      $('air').querySelectorAll('.wisp').forEach((w, i) => { w.style.strokeDashoffset = f1(t * (i < 2 ? 140 : 190)); });
+
+      // arrows: weight (world down), press (towards the surface), friction (along the wall)
+      const on = (a, b) => (live && t >= a && t < b ? 1 : 0);
+      const wOn = Math.max(on(28.2, 45.1), on(92.2, 160));
+      const pOn = on(76.2, 160), fOn = on(105.2, 126.2) * sm(t, 107.6, 108.4);
+      const cx = P.x + 60 * Math.sin(P.ang * D2R), cy = P.y - 60 * Math.cos(P.ang * D2R);
+      const wl = 110;
+      $('weight').setAttribute('d', `M${f1(cx - 12)} ${f1(cy)} H${f1(cx + 12)} V${f1(cy + wl - 32)} H${f1(cx + 26)} L${f1(cx)} ${f1(cy + wl)} L${f1(cx - 26)} ${f1(cy + wl - 32)} H${f1(cx - 12)} Z`);
+      $('weightG').setAttribute('opacity', wOn);
+      $('weightG').setAttribute('transform', t >= 92.2 && !(t >= 105.2 && t < 126.2) ? 'translate(-70 0)' : '');
+      $('pressG').setAttribute('opacity', pOn);
+      $('fricG').setAttribute('opacity', fOn);
+
+      // ramp map
+      $('rampPath').setAttribute('opacity', live && t >= 9.2 && t < 28 ? 1 : 0);
+      const L = 520, rp = sm(t, 11.1, 18.2);
+      $('rampPath').setAttribute('stroke-dasharray', `${f1(L * rp)} ${L}`);
+      const m = miniAt(live ? miniU(t) : 0.3);
+      $('mini').setAttribute('transform', `translate(${f1(m.x)} ${f1(m.y)}) rotate(${f1(m.a)})`);
+      $('mini').setAttribute('opacity', live && t > 18.6 && t < 20 ? 0 : 1);
+
+      const n = NOTES.find((q) => t >= q[0] && t < q[1]);
+      $('note').textContent = n ? n[2] : '';
+      $('note').setAttribute('opacity', mode === 'running' && n ? 1 : 0);
+      if (mode === 'running') {
+        let c = null; for (const q of CAPS) if (t >= q[0] - 0.05) c = q[1];
+        if (c && capEl.textContent !== c) capEl.textContent = c;
+      }
+    },
+  };
+  SchematicPlay.mount(cfg);
+  // step times past a minute read m:ss
+  document.querySelectorAll('#steps button').forEach((b, i) => {
+    const s = cfg.steps[i].t;
+    b.lastChild.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  });
+})();
+</script>
+</body>
+</html>

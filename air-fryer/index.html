@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an Air Fryer Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put an air fryer together, press Run and watch how hot, fast, dry air makes fries crispy: heating coil, fan, star-shaped pan, mesh basket, thermostat and vent. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wisp { fill: none; stroke: var(--gray-2); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 46 22; transition: stroke .3s; }
+  .f-green .wisp { stroke: var(--green); }
+  .f-red .wisp { stroke: var(--red); }
+  .wire { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-gold .wire { stroke: var(--gold); }
+  .sig { fill: none; stroke: var(--green); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 22 110; }
+  .crustline { fill: none; stroke: var(--gray-1); transition: stroke .3s; }
+  .f-red .crustline { stroke: var(--red); }
+  .note { font-size: 20px; font-weight: 500; text-anchor: middle; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Does an Air Fryer Make Fries Crispy?",
+  "description": "A coiled wire gets very hot, a fast fan pulls air through it, and the hot air races down the sides and back up through the basket. The fast air dries each fry, so its surface gets hotter than 100 °C and browns into a crispy crust. A thermostat holds 200 °C and steam escapes out the back.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT54S",
+  "embedUrl": "https://www.youtube.com/embed/LcvqI1PM55Y",
+  "contentUrl": "https://www.youtube.com/shorts/LcvqI1PM55Y"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Air Fryer</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Air fryer workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: the housing, cut through the middle (front of the fryer on the right) ===== -->
+      <g id="context">
+        <!-- outer shell and inner wall -->
+        <path class="ctx" d="M760 232 V120 Q760 60 700 60 H310 Q250 60 250 120 V600 Q250 630 280 630 H730 Q760 630 760 600 V612"/>
+        <path class="ctx2" d="M742 232 V124 Q742 78 696 78 H314 Q268 78 268 124 V600 Q268 612 280 612 H742"/>
+        <path class="ctx2" d="M268 300 H250 M268 470 H250 M742 150 h18"/>
+        <circle class="ctx2" cx="259" cy="330" r="4"/><circle class="ctx2" cx="259" cy="560" r="4"/>
+        <!-- feet -->
+        <rect class="ctx" x="290" y="630" width="44" height="14" rx="4"/>
+        <rect class="ctx" x="676" y="630" width="44" height="14" rx="4"/>
+        <!-- motor plate and the top chamber walls -->
+        <path class="ctx" d="M276 140 H490 M510 140 H734"/>
+        <path class="ctx2" d="M288 140 V262 M722 140 V262"/>
+        <path class="ctx2" d="M420 140 v-8 h-10 M590 140 v-8 h10"/>
+        <!-- control panel on the front -->
+        <rect class="ctx" x="760" y="92" width="30" height="136" rx="6"/>
+        <rect class="ctx" x="766" y="104" width="18" height="28" rx="2"/>
+        <path class="ctx2" d="M769 112 h12 M769 118 h12 M769 124 h8"/>
+        <circle class="ctx" cx="775" cy="160" r="10"/>
+        <path class="ctx2" d="M775 152 v6"/>
+        <circle class="ctx2" cx="775" cy="190" r="4"/><circle class="ctx2" cx="775" cy="206" r="4"/>
+        <!-- control board behind the panel -->
+        <rect class="ctx2" x="728" y="92" width="10" height="120"/>
+        <!-- back vent (louvres) -->
+        <g data-f="vent">
+          <path class="solid fill" d="M232 96 h24 l-6 10 h-24 Z M232 118 h24 l-6 10 h-24 Z M232 140 h24 l-6 10 h-24 Z" style="stroke-width:2"/>
+        </g>
+        <!-- power cord with strain relief -->
+        <path class="ctx" d="M250 560 h-14 v20 h14"/>
+        <path class="ctx2" d="M236 570 C200 570 200 620 170 640"/>
+
+        <!-- wires from the control board to the heating coil -->
+        <g data-f="wires">
+          <path class="wire" d="M728 120 H712 V200 H656"/>
+          <path class="wire" d="M728 128 H718 V210 H656"/>
+        </g>
+        <path id="sigA" class="sig" d="M728 120 H712 V200 H656" opacity="0"/>
+        <path id="sigB" class="sig" d="M728 128 H718 V210 H656" opacity="0"/>
+
+        <!-- hot air loop: up through the coil, out, down the sides, up through the basket -->
+        <g id="air" data-f="air" opacity="0">
+          <path class="wisp" d="M470 300 C466 240 462 196 432 188 C380 180 330 186 326 236 L326 560 C326 592 360 596 396 584 C430 572 446 540 452 480 L462 360 C465 330 468 315 470 300"/>
+          <path class="wisp" d="M470 300 C466 240 462 196 432 188 C380 180 330 186 326 236 L326 560 C326 592 360 596 396 584 C430 572 446 540 452 480 L462 360 C465 330 468 315 470 300" transform="translate(1000 0) scale(-1 1)"/>
+        </g>
+        <!-- steam out of the back vent -->
+        <g id="steamOut" data-f="steamOut" opacity="0">
+          <path class="wisp" d="M300 150 C270 140 250 124 224 118 C200 112 186 96 170 78" style="stroke-dasharray:30 18"/>
+          <path class="wisp" d="M300 178 C268 160 252 144 226 140 C200 136 184 122 160 112" style="stroke-dasharray:30 18"/>
+        </g>
+
+        <!-- one fry, close up (drying and crust) -->
+        <g id="inset" opacity="0">
+          <rect class="ctx2" x="806" y="250" width="184" height="250" rx="10"/>
+          <text class="gauge-sub" x="898" y="276">ONE FRY</text>
+          <g data-f="sweep">
+            <path id="sweepA" class="wisp" d="M814 318 H982"/>
+            <path id="sweepB" class="wisp" d="M814 444 H982"/>
+          </g>
+          <g data-f="fry"><rect class="solid fill" x="858" y="346" width="80" height="80" rx="8"/></g>
+          <g data-f="crust"><rect id="crust" class="crustline" x="858" y="346" width="80" height="80" rx="8" stroke-width="0"/></g>
+          <g id="fsteam" data-f="fsteam">
+            <path class="wisp" d="M874 342 c-6 -6 6 -10 0 -18" style="stroke-width:4;stroke-dasharray:none"/>
+            <path class="wisp" d="M898 342 c-6 -6 6 -10 0 -18" style="stroke-width:4;stroke-dasharray:none"/>
+            <path class="wisp" d="M922 342 c-6 -6 6 -10 0 -18" style="stroke-width:4;stroke-dasharray:none"/>
+          </g>
+          <g id="heatArrows" data-f="heat" opacity="0">
+            <path class="motion" d="M898 290 v40 m-7 -10 l7 10 l7 -10"/>
+            <path class="motion" d="M898 478 v-40 m-7 10 l7 -10 l7 10"/>
+            <path class="motion" d="M822 386 h24 m-10 -7 l10 7 l-10 7"/>
+            <path class="motion" d="M974 386 h-24 m10 -7 l-10 7 l10 7"/>
+          </g>
+          <text id="fryTemp" class="note halo" x="898" y="490"></text>
+        </g>
+        <!-- thermostat readout -->
+        <g id="thermoBox" opacity="0">
+          <rect class="ctx2" x="806" y="250" width="184" height="110" rx="10"/>
+          <text class="gauge-sub" x="898" y="276">THERMOSTAT</text>
+          <text id="thermoText" class="gauge-text halo" x="898" y="322"></text>
+          <text id="thermoState" class="gauge-sub" x="898" y="346"></text>
+        </g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="drawer" data-f="pan">
+          <!-- pan walls and floor (section) -->
+          <path class="solid fill" d="M-200 -150 H-188 V128 H188 V-150 H200 V140 H-200 Z"/>
+          <!-- star-shaped ridges on the pan floor -->
+          <path id="ridges" class="solid fill" style="stroke-width:2"/>
+          <!-- drawer front and handle -->
+          <rect class="solid" x="200" y="-160" width="40" height="300" rx="8"/>
+          <path class="fine" d="M212 -146 V126 M228 -146 V126"/>
+          <path class="solid" d="M240 -70 H284 Q294 -70 294 -60 V10 Q294 20 284 20 H240 Z"/>
+          <path class="fine" d="M262 -60 v70 M272 -60 v70 M282 -60 v70"/>
+          <rect class="dark" x="250" y="-86" width="24" height="10" rx="3"/>
+          <circle class="fine" cx="220" cy="-120" r="4"/><circle class="fine" cx="220" cy="100" r="4"/>
+        </g>
+
+        <g id="basket" data-f="basket">
+          <!-- wire mesh in the back wall -->
+          <path id="mesh" class="fine nog" style="stroke:#6E6E6E;stroke-width:1"/>
+          <!-- frame: side walls, floor, rim -->
+          <path class="solid fill" d="M-160 -120 H-150 V110 H150 V-120 H160 V120 H-160 Z" style="stroke-width:2.5"/>
+          <rect class="solid fill" x="-168" y="-128" width="336" height="10" rx="3" style="stroke-width:2"/>
+          <path class="fine" d="M-150 114 H150"/>
+          <!-- fries -->
+          <g id="fries" class="nog">
+            <rect class="solid" x="-130" y="82" width="120" height="22" rx="7" style="stroke-width:2"/>
+            <rect class="solid" x="0" y="84" width="128" height="20" rx="7" style="stroke-width:2"/>
+            <rect class="solid" x="-110" y="50" width="110" height="22" rx="7" transform="rotate(-8 -55 61)" style="stroke-width:2"/>
+            <rect class="solid" x="10" y="54" width="104" height="22" rx="7" transform="rotate(10 62 65)" style="stroke-width:2"/>
+            <rect class="solid" x="-60" y="24" width="120" height="20" rx="7" transform="rotate(4 0 34)" style="stroke-width:2"/>
+            <rect class="solid" x="-140" y="30" width="60" height="20" rx="7" transform="rotate(-30 -110 40)" style="stroke-width:2"/>
+            <path class="fine" d="M-120 93 h12 M40 94 h14 M-80 61 h10 M60 65 h12 M-20 34 h10"/>
+          </g>
+        </g>
+
+        <g id="motor" data-f="motor">
+          <rect class="solid fill" x="-4" y="26" width="8" height="40"/>
+          <rect class="solid fill" x="-60" y="-28" width="120" height="56" rx="10"/>
+          <path class="fine" d="M-44 -28 v56 M-32 -28 v56 M-20 -28 v56 M20 -28 v56 M32 -28 v56 M44 -28 v56"/>
+          <rect class="solid" x="-12" y="-36" width="24" height="10" rx="3" style="stroke-width:2"/>
+          <path class="solid" d="M-72 22 H-56 V30 H-72 Z M56 22 H72 V30 H56 Z" style="stroke-width:2"/>
+          <circle class="fine" cx="-64" cy="26" r="2.5"/><circle class="fine" cx="64" cy="26" r="2.5"/>
+        </g>
+
+        <g id="fan" data-f="fan">
+          <g id="blades"></g>
+          <rect class="solid fill" x="-16" y="-12" width="32" height="24" rx="4"/>
+          <path class="fine" d="M-16 -2 h32 M-16 4 h32"/>
+          <rect class="dark" x="-7" y="-20" width="14" height="8" rx="1"/>
+        </g>
+
+        <g id="element" data-f="element">
+          <path class="fine" d="M120 -2 L140 -24 M132 2 L150 -18" style="stroke-width:3"/>
+          <rect class="solid" x="134" y="-30" width="22" height="14" rx="3" style="stroke-width:2"/>
+          <path id="coil" class="solid fill" style="stroke-width:2"/>
+          <path class="fine" d="M-124 -12 v24 M124 -12 v24"/>
+        </g>
+
+        <g id="sensor" data-f="sensor">
+          <rect class="solid" x="-14" y="-52" width="28" height="12" rx="3" style="stroke-width:2"/>
+          <circle class="fine" cx="-7" cy="-46" r="2"/><circle class="fine" cx="7" cy="-46" r="2"/>
+          <rect class="solid fill" x="-5" y="-40" width="10" height="72" rx="2" style="stroke-width:2"/>
+          <rect class="solid fill" x="-7" y="30" width="14" height="16" rx="6" style="stroke-width:2"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/LcvqI1PM55Y" target="_blank" rel="noopener">Watch on YouTube: How Does an Air Fryer Make Fries Crispy?</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // ---- generated detail (drawn before the engine copies the outlines)
+  (function draw() {
+    // star-shaped ridges on the pan floor
+    let d = '';
+    for (let x = -176; x < 176; x += 32) d += `M${x} 128 L${x + 16} 104 L${x + 32} 128 Z `;
+    $('ridges').setAttribute('d', d);
+    // basket mesh
+    let m = '';
+    for (let x = -140; x <= 140; x += 14) m += `M${x} -118 V110 `;
+    for (let y = -110; y <= 104; y += 14) m += `M-150 ${y} H150 `;
+    $('mesh').setAttribute('d', m);
+    // heating spiral seen edge on: a row of tube sections joined by the coil
+    let c = '';
+    for (let i = 0; i < 9; i++) {
+      const x = -124 + i * 31;
+      c += `M${x - 8} 0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 Z `;
+    }
+    $('coil').setAttribute('d', c);
+    // fan blades
+    for (let i = 0; i < 6; i++) {
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('class', 'solid fill'); r.setAttribute('rx', 3);
+      r.style.strokeWidth = 2;
+      $('blades').appendChild(r);
+    }
+    setBlades(0.3);
+  })();
+
+  function setBlades(phase) {
+    [...$('blades').children].forEach((r, i) => {
+      const a = phase + i * Math.PI / 3, s = Math.sin(a), c = Math.cos(a);
+      const x1 = 18 * s, x2 = 112 * s;
+      r.setAttribute('x', Math.min(x1, x2)); r.setAttribute('width', Math.max(1, Math.abs(x2 - x1)));
+      r.setAttribute('y', -7 + 3 * c); r.setAttribute('height', 14);
+      r.style.opacity = c < 0 ? 0.35 : 1;
+    });
+  }
+
+  // readouts from the video's own notes
+  const FRY = [[24.83, 100], [32.83, 105], [33.07, 110], [33.27, 115], [33.4, 120], [33.57, 125], [33.7, 130], [33.83, 135], [33.97, 140], [34.13, 145], [34.27, 150], [34.47, 155], [34.7, 160]];
+  const TH = [[38.5,'199 °C off'],[38.6,'198 °C off'],[38.73,'197 °C off'],[38.87,'196 °C off'],[39.0,'195 °C off'],[39.13,'194 °C off'],[39.27,'193 °C off'],[39.4,'192 °C off'],[39.53,'192 °C heating'],[39.7,'193 °C heating'],[39.97,'194 °C heating'],[40.23,'195 °C heating'],[40.5,'196 °C heating'],[40.77,'197 °C heating'],[41.03,'198 °C heating'],[41.3,'199 °C heating'],[41.57,'200 °C heating'],[41.73,'200 °C off'],[41.8,'199 °C off'],[41.93,'198 °C off'],[42.07,'197 °C off'],[42.2,'196 °C off'],[42.33,'195 °C off'],[42.47,'194 °C off'],[42.6,'193 °C off'],[42.77,'192 °C off'],[42.87,'192 °C heating'],[43.03,'193 °C heating'],[43.27,'194 °C heating'],[43.53,'195 °C heating'],[43.8,'196 °C heating'],[44.07,'197 °C heating']];
+  const last = (arr, t) => { let v = null; for (const e of arr) if (t >= e[0]) v = e[1]; return v; };
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 620',
+    video: { id: 'LcvqI1PM55Y', start: 9.0, end: 53.2, poster: 'poster.jpg' },
+    parts: [
+      { id: 'drawer',  start: [260, 900], hint: 'The drawer slides into the bottom of the fryer, handle at the front.' },
+      { id: 'motor',   start: [615, 752], hint: 'The motor sits at the very top, above the fan.' },
+      { id: 'fan',     start: [850, 732], hint: 'The fan sits right above the heating coil, on the motor shaft.' },
+      { id: 'element', start: [812, 792], hint: 'The heating coil sits at the top of the cooking chamber, just above the basket.' },
+      { id: 'basket',  start: [800, 945], hint: 'The mesh basket with the fries sits inside the drawer.' },
+      { id: 'sensor',  start: [600, 1000], hint: 'The thermostat probe hangs into the hot air, beside the coil.' },
+    ],
+    slots: {
+      drawer:  { x: 500, y: 450, accepts: ['drawer'] },
+      basket:  { x: 500, y: 440, accepts: ['basket'] },
+      motor:   { x: 500, y: 105, accepts: ['motor'] },
+      fan:     { x: 500, y: 178, accepts: ['fan'] },
+      element: { x: 500, y: 228, accepts: ['element'] },
+      sensor:  { x: 680, y: 212, accepts: ['sensor'] },
+    },
+    steps: [
+      { t: 9.0,  name: 'Element',    label: 'Element',    caption: 'At the top, electric current heats a coiled wire until it’s very hot.', focus: { element: 'red', wires: 'gold' } },
+      { t: 13.9, name: 'Fan',        label: 'Fan',        caption: 'Right above it, a fast fan pulls air through the hot coil.', focus: { fan: 'red', motor: 'gold', air: 'green' } },
+      { t: 18.2, name: 'Airflow',    label: 'Airflow',    caption: 'The hot air races down the sides and back up through the basket, all around the fries.', focus: { pan: 'red', basket: 'gold', air: 'green' } },
+      { t: 24.3, name: 'Drying',     label: 'Drying',     caption: 'The fast air carries water away from each fry.', focus: { fsteam: 'red', fry: 'gold', sweep: 'green' } },
+      { t: 27.83, name: '100 °C', label: 'Drying',   caption: 'While the surface is wet, it stays at 100 °C.', focus: { fsteam: 'red', fry: 'gold', sweep: 'green' } },
+      { t: 32.3, name: 'Crust',      label: 'Crust',      caption: 'Once it’s dry, it gets hotter, and the outside browns into a crispy crust.', focus: { crust: 'red', fry: 'gold', heat: 'green' } },
+      { t: 37.9, name: 'Thermostat', label: 'Thermostat', caption: 'A thermostat switches the heat off at 200 °C, and on again when it cools a little.', focus: { sensor: 'red' } },
+      { t: 44.33, name: 'Vent',      label: 'Vent',       caption: 'Steam escapes out the back, so the air stays dry.', focus: { vent: 'red', steamOut: 'green' } },
+      { t: 48.2, name: 'Crispy',     label: 'Air fryer',  caption: 'Hot, fast, dry air. That’s how an air fryer makes crispy fries.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to jump straight to it.' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      // heating: on from the element scene; the thermostat cycles it between 38.5 and 44.1 s
+      const th = last(TH, t);
+      const heating = live && t >= 9.1 && !(t >= 38.5 && t < 44.2 && th && th.endsWith('off'));
+      const showCurrent = heating && ((t < 13.9) || (t >= 37.9 && t < 44.33));
+      ['sigA', 'sigB'].forEach((id) => {
+        $(id).setAttribute('opacity', showCurrent ? 0.9 : 0);
+        $(id).style.strokeDashoffset = -((t * 260) % 132);
+      });
+
+      // fan: spins from the fan scene to the end
+      const spinning = live && t >= 14.0;
+      setBlades(0.3 + (spinning ? 14 * (t - 14.0) : 0));
+      const airOn = live ? sm(t, 14.3, 15.3) * (1 - sm(t, 49, 50)) : 0;
+      $('air').setAttribute('opacity', airOn * (t >= 24.3 && t < 37.9 ? 0.35 : 1));
+      $('air').querySelectorAll('.wisp').forEach((p) => p.style.strokeDashoffset = -(t * 150) % 68);
+
+      // one fry close-up while drying and browning
+      const inset = live ? sm(t, 24.0, 24.6) * (1 - sm(t, 37.6, 38.0)) : 0;
+      $('inset').setAttribute('opacity', inset);
+      ['sweepA', 'sweepB'].forEach((id) => $(id).style.strokeDashoffset = -(t * 220) % 68);
+      $('fsteam').setAttribute('opacity', sm(t, 24.8, 25.4) * (1 - sm(t, 31.8, 32.6)));
+      $('fsteam').setAttribute('transform', `translate(0 ${-((t * 14) % 10)})`);
+      $('heatArrows').setAttribute('opacity', sm(t, 32.4, 33.0));
+      $('crust').setAttribute('stroke-width', 14 * sm(t, 32.8, 36.5));
+      const ft = last(FRY, t);
+      $('fryTemp').textContent = ft ? `fry surface ${ft} °C` : '';
+
+      // thermostat readout
+      $('thermoBox').setAttribute('opacity', live ? sm(t, 38.0, 38.4) * (1 - sm(t, 44.2, 44.5)) : 0);
+      const v = th || '200 °C heating';
+      $('thermoText').textContent = v.split(' ').slice(0, 2).join(' ');
+      $('thermoState').textContent = v.endsWith('off') ? 'HEAT OFF' : 'HEATING';
+
+      // steam out of the back vent
+      $('steamOut').setAttribute('opacity', live ? sm(t, 44.4, 45.0) * (1 - sm(t, 48.0, 48.6)) : 0);
+      $('steamOut').querySelectorAll('.wisp').forEach((p) => p.style.strokeDashoffset = (t * 90) % 48);
+
+      // outro: the drawer slides out with the crispy fries
+      const out = live ? 130 * sm(t, 50.0, 51.6) : 0;
+      cfg.moveSlot('drawer', out, 0);
+      cfg.moveSlot('basket', out, 0);
+    },
+  };
+  SchematicPlay.mount(cfg);
+  svg.querySelectorAll('#ghosts .nog').forEach((n) => n.remove());
+})();
+</script>
+</body>
+</html>

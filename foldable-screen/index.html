@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Foldable Screen Bends: build it, run it | Schematic Alive</title>
+<meta name="description" content="Stack the layers of a foldable phone screen, fit the hinge, press Run and watch why it bends without cracking: thin plastic, ultra-thin glass, the middle layer that doesn't stretch, and the teardrop hinge. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How a Foldable Screen Bends Without Cracking",
+  "description": "Bent glass stretches on the outside and snaps. A foldable screen puts its pixels on thin plastic, under glass just 30 micrometers thick. When it bends, the top stretches and the bottom squeezes, but the middle does neither, and that's where the pixels sit. The hinge never folds it flat: the screen curls into a soft teardrop.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT58S",
+  "embedUrl": "https://www.youtube.com/embed/dtzlHWxQyWI",
+  "contentUrl": "https://www.youtube.com/shorts/dtzlHWxQyWI"
+}
+</script>
+<style>
+  .sf { fill: none; stroke: var(--gray-1); stroke-width: 2.5; stroke-linecap: round; }
+  .f-green .sf { stroke: var(--green); }
+  .scr-o { fill: none; stroke: #000; stroke-width: 12; stroke-linecap: butt; stroke-linejoin: round; }
+  .scr { fill: none; stroke: var(--gray-2); stroke-width: 7; stroke-linecap: butt; stroke-linejoin: round; transition: stroke .3s; }
+  .f-red .scr { stroke: var(--red); }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Foldable Screen</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Foldable screen workbench: drag the layers and the hinge into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- 1: a plain glass slab (drawn 200 times bigger) that bends and snaps -->
+        <text class="gauge-sub" x="250" y="62">PLAIN GLASS, DRAWN 200 TIMES BIGGER</text>
+        <g id="glassDemo">
+          <g id="gL"><path id="gLb" class="solid" style="stroke-width:2.5"/><g data-f="skin"><path id="gLs" class="solid fill" style="stroke-width:1.3"/></g><g data-f="gmarks"><path id="gLm" class="sf"/></g></g>
+          <g id="gR"><path id="gRb" class="solid" style="stroke-width:2.5"/><g data-f="skin"><path id="gRs" class="solid fill" style="stroke-width:1.3"/></g><g data-f="gmarks"><path id="gRm" class="sf"/></g></g>
+          <path id="crack" d="" fill="none" stroke="#000" stroke-width="2" opacity="0"/>
+        </g>
+
+        <!-- 2: the screen stack, layers drawn much thicker -->
+        <text class="gauge-sub" x="715" y="150">SCREEN LAYERS, DRAWN MUCH THICKER</text>
+        <path id="topfilm" class="solid" style="stroke-width:1.5;fill:#fff"/>
+        <path id="support" class="solid" style="stroke-width:1.5"/>
+        <path id="supportFine" class="fine"/>
+        <g data-f="smarks" id="smarksG" opacity="0"><path id="smarks" class="sf"/></g>
+        <!-- normal cover glass, 18 times thicker, for scale -->
+        <g id="normal" data-f="normal" opacity="0">
+          <rect class="solid fill" x="950" y="167" width="26" height="216" rx="2" style="stroke-width:2"/>
+          <path class="fine" d="M956 175 V375"/>
+          <text class="gauge-sub" x="963" y="402">NORMAL</text>
+        </g>
+
+        <!-- 3: the hinge, seen from the side (screen drawn thicker) -->
+        <text class="gauge-sub" x="330" y="650">THE HINGE FROM THE SIDE, SCREEN DRAWN THICKER</text>
+        <g id="leftHalf">
+          <rect class="ctx" x="60" y="566" width="240" height="36" rx="5"/>
+          <rect class="ctx2" x="86" y="573" width="110" height="22" rx="3"/>
+          <path class="ctx2" d="M96 580 h50 M96 587 h34"/>
+          <rect class="ctx2" x="206" y="575" width="56" height="18" rx="2"/>
+          <rect class="ctx2" x="214" y="579" width="14" height="10"/>
+          <rect class="ctx2" x="234" y="579" width="20" height="10"/>
+          <circle class="ctx2" cx="72" cy="584" r="3"/>
+          <circle class="ctx2" cx="274" cy="584" r="3"/>
+          <path class="ctx" d="M60 610 h240" stroke-dasharray="2 6"/>
+        </g>
+        <g id="plateL" data-f="plates"><rect class="solid fill" x="240" y="564" width="58" height="7" rx="2" style="stroke-width:1.5"/></g>
+        <g id="rightHalf">
+          <rect class="ctx" x="360" y="566" width="240" height="36" rx="5"/>
+          <rect class="ctx2" x="464" y="573" width="110" height="22" rx="3"/>
+          <path class="ctx2" d="M474 580 h50 M474 587 h34"/>
+          <rect class="ctx2" x="398" y="575" width="56" height="18" rx="2"/>
+          <circle class="ctx2" cx="414" cy="584" r="5"/><circle class="ctx2" cx="436" cy="584" r="5"/>
+          <circle class="ctx2" cx="386" cy="584" r="3"/>
+          <circle class="ctx2" cx="588" cy="584" r="3"/>
+          <g id="plateR" data-f="plates"><rect class="solid fill" x="362" y="564" width="58" height="7" rx="2" style="stroke-width:1.5"/></g>
+        </g>
+
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts (layer shapes are computed by the script) ===== -->
+      <g id="parts">
+        <g id="plastic" data-f="plastic"><path class="solid fill b" style="stroke-width:2"/><path class="fine d"/></g>
+        <g id="tft" data-f="tft"><path class="solid fill b" style="stroke-width:2"/><path class="dark d"/></g>
+        <g id="pixels" data-f="pixels"><path class="solid fill b" style="stroke-width:2"/><path class="fine d"/></g>
+        <g id="seal" data-f="seal"><path class="solid fill b" style="stroke-width:2"/><path class="fine d"/></g>
+        <g id="cover" data-f="cover"><path class="solid fill b" style="stroke-width:2"/><path class="fine d"/></g>
+        <g id="hinge" data-f="hinge">
+          <path class="solid" d="M-70 26 A70 70 0 0 0 70 26 Z" style="stroke-width:2.5"/>
+          <path class="fine" d="M-60 26 A60 60 0 0 0 60 26"/>
+          <g id="hg1" transform="translate(-8 62)"><path class="solid" style="stroke-width:1.5"/></g>
+          <g id="hg2" transform="translate(8 62)"><path class="solid" style="stroke-width:1.5"/></g>
+          <circle class="dark" cx="-8" cy="62" r="2"/><circle class="dark" cx="8" cy="62" r="3"/>
+          <circle class="fine" cx="-48" cy="36" r="3"/><circle class="fine" cx="48" cy="36" r="3"/>
+        </g>
+      </g>
+
+      <g id="over">
+        <g data-f="screen">
+          <path id="scrO" class="scr-o"/>
+          <path id="scr" class="scr"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/dtzlHWxQyWI" target="_blank" rel="noopener">Watch on YouTube: How a Foldable Screen Bends Without Cracking</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const bump = (t, a) => sm(t, a, a + 0.35) - sm(t, a + 0.45, a + 0.9);
+
+  // bend a flat strip into an arc about its neutral line: s = distance along it, d = height above it
+  function bendPt(cx, cy, k, s, d) {
+    const a = k * s;
+    const sx = Math.abs(k) < 1e-7 ? s : Math.sin(a) / k;
+    const sy = Math.abs(k) < 1e-7 ? 0 : 2 * Math.sin(a / 2) ** 2 / k;
+    return [cx + sx + d * Math.sin(a), cy + sy - d * Math.cos(a)];
+  }
+  // a band between heights d0..d1 from s0 to s1, relative to (ox, oy)
+  function band(cx, cy, k, s0, s1, d0, d1, ox = 0, oy = 0) {
+    const n = Math.max(2, Math.ceil(Math.abs(s1 - s0) / 12));
+    let p = '';
+    for (let i = 0; i <= n; i++) { const q = bendPt(cx, cy, k, s0 + (s1 - s0) * i / n, d1); p += (i ? 'L' : 'M') + (q[0] - ox).toFixed(1) + ' ' + (q[1] - oy).toFixed(1); }
+    for (let i = n; i >= 0; i--) { const q = bendPt(cx, cy, k, s0 + (s1 - s0) * i / n, d0); p += 'L' + (q[0] - ox).toFixed(1) + ' ' + (q[1] - oy).toFixed(1); }
+    return p + 'Z';
+  }
+  function line(cx, cy, k, s0, s1, d, ox = 0, oy = 0) {
+    const n = Math.max(2, Math.ceil(Math.abs(s1 - s0) / 12));
+    let p = '';
+    for (let i = 0; i <= n; i++) { const q = bendPt(cx, cy, k, s0 + (s1 - s0) * i / n, d); p += (i ? 'L' : 'M') + (q[0] - ox).toFixed(1) + ' ' + (q[1] - oy).toFixed(1); }
+    return p;
+  }
+  function tick(cx, cy, k, s, d0, d1, ox = 0, oy = 0) {
+    const a = bendPt(cx, cy, k, s, d0), b = bendPt(cx, cy, k, s, d1);
+    return `M${(a[0] - ox).toFixed(1)} ${(a[1] - oy).toFixed(1)}L${(b[0] - ox).toFixed(1)} ${(b[1] - oy).toFixed(1)}`;
+  }
+
+  // ---- the screen stack: pixel layer is the neutral line (y 230), drawn 400 wide
+  const SX = 715, SY = 230, H = 200;
+  const LAYERS = {      // d range (up = +) and what is drawn inside
+    cover:   [27, 39],
+    seal:    [11, 27],
+    pixels:  [-11, 11],
+    tft:     [-33, -11],
+    plastic: [-59, -33],
+  };
+  const slotY = (id) => SY - (LAYERS[id][0] + LAYERS[id][1]) / 2;
+  function drawStack(k) {
+    for (const id in LAYERS) {
+      const [d0, d1] = LAYERS[id], oy = slotY(id), g = $(id);
+      g.querySelector('.b').setAttribute('d', band(SX, SY, k, -H, H, d0, d1, SX, oy));
+      let det = '';
+      if (id === 'tft') for (let s = -188; s < H; s += 25) det += band(SX, SY, k, s, s + 11, d0 + 4, d0 + 13, SX, oy);
+      if (id === 'pixels') for (let s = -180; s < H; s += 20) det += tick(SX, SY, k, s, d0, d1, SX, oy);
+      if (id === 'seal') det = line(SX, SY, k, -H + 4, H - 4, (d0 + d1) / 2, SX, oy);
+      if (id === 'cover') det = line(SX, SY, k, -H + 6, H - 6, d1 - 3, SX, oy);
+      if (id === 'plastic') det = line(SX, SY, k, -H + 4, H - 4, (d0 + d1) / 2, SX, oy);
+      g.querySelector('.d').setAttribute('d', det);
+    }
+    $('topfilm').setAttribute('d', band(SX, SY, k, -H, H, 39, 51));
+    $('support').setAttribute('d', band(SX, SY, k, -H, H, -79, -59));
+    $('supportFine').setAttribute('d', line(SX, SY, k, -H + 4, H - 4, -69));
+    let m = '';
+    for (let s = -190; s <= 190; s += 19) { m += tick(SX, SY, k, s, 51, 61) + tick(SX, SY, k, s, -79, -89); }
+    $('smarks').setAttribute('d', m);
+  }
+
+  // ---- the plain glass slab
+  function drawGlass(k, T, broken) {
+    const cx = 250, cy = 128, L = 180, gap = broken ? 1.5 : 0;
+    $('gR').style.display = broken ? '' : 'none';
+    for (const [id, s0, s1] of [['gL', -L, broken ? -gap : L], ['gR', gap, L]]) {
+      $(id + 'b').setAttribute('d', band(cx, cy, k, s0, s1, -T / 2, T / 2));
+      $(id + 's').setAttribute('d', band(cx, cy, k, s0, s1, T / 2 - 7, T / 2));
+      let m = '';
+      for (let s = -171; s <= 171; s += 19) if (s >= s0 && s <= s1) m += tick(cx, cy, k, s, T / 2, T / 2 + 10);
+      $(id + 'm').setAttribute('d', m);
+    }
+    const a = bendPt(cx, cy, k, 0, T / 2), b = bendPt(cx, cy, k, 0, -T / 2);
+    $('crack').setAttribute('d', `M${a[0]} ${a[1]} l-4 ${T * 0.3} l7 ${T * 0.2} l-5 ${T * 0.25} L${b[0]} ${b[1]}`);
+  }
+
+  // ---- hinge gears
+  (function () {
+    const gear = (n, r) => { let d = ''; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, w = Math.PI / n; [[r - 3, a - w * .55], [r + 3, a - w * .3], [r + 3, a + w * .3], [r - 3, a + w * .55]].forEach(([q, b], j) => { d += (i + j ? 'L' : 'M') + (q * Math.sin(b)).toFixed(1) + ' ' + (-q * Math.cos(b)).toFixed(1); }); } return d + 'Z'; };
+    $('hg1').querySelector('path').setAttribute('d', gear(8, 8));
+    $('hg2').querySelector('path').setAttribute('d', gear(8, 8));
+  })();
+
+  // ---- hinge: right half turns about P, the spine turns half as far, the screen curls between them
+  const P = [330, 542];
+  const rot = (x, y, deg) => { const a = deg * Math.PI / 180, dx = x - P[0], dy = y - P[1]; return [P[0] + dx * Math.cos(a) - dy * Math.sin(a), P[1] + dx * Math.sin(a) + dy * Math.cos(a)]; };
+  function drawHinge(phi) {
+    const s = Math.sin(phi * Math.PI / 360);
+    $('rightHalf').setAttribute('transform', `rotate(${-phi} ${P[0]} ${P[1]})`);
+    $('plateL').setAttribute('transform', `rotate(${16 * s} 240 567)`);
+    $('plateR').setAttribute('transform', `rotate(${-16 * s} 420 567)`);
+    // teardrop when shut: neck near the halves, round bulb inside the spine (blended from flat as it closes)
+    const w = s ** 6;
+    const FL = [[300,560],[310,560],[314,553],[322,551],[332,549],[336,568],[352,568],[366,568],[378,556],[378,542]];
+    const FR = [[378,528],[366,516],[352,516],[336,516],[332,535],[322,533],[314,531],[310,524],[300,524]];
+    const flatX = (i) => 300 + i * 60 / 18;
+    const pts = FL.map((q, i) => [flatX(i) * (1 - w) + q[0] * w, 560 * (1 - w) + q[1] * w]);
+    FR.forEach((q, j) => {
+      const i = j + 10, loc = rot(q[0], q[1], 180);            // folded point in the right half's own frame
+      const lx = flatX(i) * (1 - w) + loc[0] * w, ly = 560 * (1 - w) + loc[1] * w;
+      pts.push(rot(lx, ly, -phi));
+    });
+    const R1 = rot(600, 560, -phi), f = (q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1);
+    let d = `M60 560 L${f(pts[0])}`;
+    for (let i = 1; i + 2 < pts.length; i += 3) d += ` C${f(pts[i])} ${f(pts[i + 1])} ${f(pts[i + 2])}`;
+    d += ` L${f(R1)}`;
+    $('scr').setAttribute('d', d); $('scrO').setAttribute('d', d);
+  }
+
+  drawStack(0); drawGlass(0, 36, false); drawHinge(0);
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 34 1000 630',
+    video: { id: 'dtzlHWxQyWI', start: 10.3, end: 57.2, poster: 'poster.jpg' },
+    parts: [
+      { id: 'plastic', start: [250, 770], hint: 'The plastic is the bottom layer of the screen, on the support film.' },
+      { id: 'seal',    start: [740, 770], hint: 'The sealed film goes over the pixels, to keep out air and water.' },
+      { id: 'tft',     start: [250, 860], hint: 'The transistors sit on the plastic, just under the pixels.' },
+      { id: 'cover',   start: [740, 860], hint: 'The ultra-thin glass goes on top, under the top film.' },
+      { id: 'pixels',  start: [250, 950], hint: 'The pixels go in the middle of the stack.' },
+      { id: 'hinge',   start: [740, 940], hint: 'The hinge sits under the fold, between the two phone halves.' },
+    ],
+    slots: {
+      plastic: { x: SX, y: slotY('plastic'), accepts: ['plastic'] },
+      tft:     { x: SX, y: slotY('tft'), accepts: ['tft'] },
+      pixels:  { x: SX, y: slotY('pixels'), accepts: ['pixels'] },
+      seal:    { x: SX, y: slotY('seal'), accepts: ['seal'] },
+      cover:   { x: SX, y: slotY('cover'), accepts: ['cover'] },
+      hinge:   { x: P[0], y: P[1], accepts: ['hinge'] },
+    },
+    steps: [
+      { t: 10.33, name: 'Glass',       label: 'Glass',  caption: 'Bend glass, and its outside stretches.', focus: { skin: 'red', gmarks: 'green' } },
+      { t: 13.37, name: 'Snap',        label: 'Glass',  caption: 'The thicker it is, the more it stretches. Bent this tight? It would snap!', focus: { skin: 'red', gmarks: 'green' } },
+      { t: 19.67, name: 'Plastic',     label: 'Layers', caption: 'So the pixels sit on thin plastic.', focus: { plastic: 'red' } },
+      { t: 22.8,  name: 'Transistors', label: 'Layers', caption: 'Tiny transistors switch them,', focus: { tft: 'red', pixels: 'gold' } },
+      { t: 24.23, name: 'Sealed film', label: 'Layers', caption: 'and a sealed film keeps out air and water.', focus: { seal: 'red' } },
+      { t: 27.77, name: 'Cover glass', label: 'Cover',  caption: 'On top goes glass, just 30 micrometers thick.', focus: { cover: 'red' } },
+      { t: 31.9,  name: '18× thinner', label: 'Cover', caption: '18 times thinner than normal!', focus: { cover: 'red', normal: 'gold' } },
+      { t: 34.7,  name: 'Bend',        label: 'Middle', caption: 'And here’s the clever part! Bend it: the top stretches, the bottom squeezes.', focus: { smarks: 'green' } },
+      { t: 40.63, name: 'Middle',      label: 'Middle', caption: 'But the middle does neither, and that’s where the pixels sit!', focus: { pixels: 'red', smarks: 'green' } },
+      { t: 44.67, name: 'Hinge',       label: 'Hinge',  caption: 'And the hinge never folds it flat. The screen curls into a soft teardrop!', focus: { screen: 'red', plates: 'gold' } },
+      { t: 51.07, name: 'Folded',      label: 'Foldable screen', caption: 'No crack, just a gentle curve! That’s how a foldable screen bends.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to bend the glass, the layers and the hinge again.' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      const T = live ? t : 0;
+      // 1. plain glass: bends, gets thicker, bends tighter, snaps
+      const broken = T >= 17.7 && T < 57.5;
+      const sn = sm(T, 17.7, 18.1);
+      let k = 0.0034 * sm(T, 10.5, 12.3) + 0.0034 * sm(T, 16.3, 17.6);
+      k *= 1 - 0.45 * sn;
+      const thick = 34 + 16 * sm(T, 13.5, 14.8);
+      drawGlass(k, thick, broken);
+      $('gL').setAttribute('transform', broken ? `translate(${-9 * sn} ${5 * sn}) rotate(${-5 * sn} 250 128)` : '');
+      $('gR').setAttribute('transform', broken ? `translate(${9 * sn} ${5 * sn}) rotate(${5 * sn} 250 128)` : '');
+      $('crack').setAttribute('opacity', 0);
+      $('glassDemo').setAttribute('opacity', 1 - 0.65 * sm(T, 19.3, 19.9));
+
+      // 2. layers lift and settle as each is named; the normal glass block appears for scale
+      cfg.moveSlot('plastic', 0, -26 * bump(T, 19.7));
+      cfg.moveSlot('tft', 0, -26 * bump(T, 22.8));
+      cfg.moveSlot('pixels', 0, -26 * bump(T, 22.9));
+      cfg.moveSlot('seal', 0, -26 * bump(T, 24.3));
+      cfg.moveSlot('cover', 0, -26 * bump(T, 27.8));
+      $('normal').setAttribute('opacity', sm(T, 31.9, 32.4) * (1 - sm(T, 34.4, 34.9)));
+
+      // 3. the stack bends about the pixel layer, then lies flat again
+      const kS = 0.0055 * sm(T, 36.6, 38.6) * (1 - sm(T, 44.2, 45));
+      drawStack(kS);
+      $('smarksG').setAttribute('opacity', sm(T, 34.8, 35.4) * (1 - sm(T, 44.2, 44.8)));
+
+      // 4. hinge: the phone shuts, the screen curls into a teardrop, then it opens again
+      const phi = 180 * sm(T, 45.4, 48.2) * (1 - sm(T, 52.3, 55));
+      drawHinge(phi);
+      cfg.moveSlot('hinge', 0, 0, -phi / 2);
+      $('hg1').setAttribute('transform', `translate(-8 62) rotate(${phi * 1.6})`);
+      $('hg2').setAttribute('transform', `translate(8 62) rotate(${-phi * 1.6})`);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

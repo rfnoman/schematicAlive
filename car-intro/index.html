@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Car Works: build the drivetrain, run it | Schematic Alive</title>
+<meta name="description" content="Put a car's main systems together, engine, gearbox, propshaft, differential and wheels, press Run and follow the power from the engine to the road. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Taking a Car Apart, System by System",
+  "description": "A car has about thirty thousand parts. But just a few clever ideas make it go. Let's take one apart, system by system, and follow the power from the engine to the road.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT15S",
+  "embedUrl": "https://www.youtube.com/embed/esHnp5aKzXU",
+  "contentUrl": "https://www.youtube.com/shorts/esHnp5aKzXU"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">How a Car Works</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Car workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: the car around the drivetrain (see-through line drawing, side view, front at the right) ===== -->
+      <g id="context">
+        <!-- ground, with a few marks that slide by when the car drives -->
+        <path class="ctx2" d="M30 600 H970"/>
+        <path id="road" class="ctx2" d="M40 616 h40 M160 616 h40 M280 616 h40 M400 616 h40 M520 616 h40 M640 616 h40 M760 616 h40 M880 616 h40" stroke-dasharray="none"/>
+
+        <!-- body shell -->
+        <path class="ctx" d="M60 515 L58 420 Q60 395 95 390 L190 380 L320 262 Q340 250 370 250 L585 250 Q610 252 625 265 L735 370 L900 392 Q950 400 958 440 L962 515 L862 515 A74 74 0 0 0 718 515 L302 515 A74 74 0 0 0 158 515 Z"/>
+        <!-- windows, doors, pillars -->
+        <path class="ctx2" d="M330 272 L232 372 H462 V268 H372 Q345 268 330 272 Z M478 268 V372 H690 L612 280 Q600 268 580 268 Z"/>
+        <path class="ctx2" d="M470 262 V515 M700 372 L704 515 M300 380 V500"/>
+        <path class="ctx2" d="M405 398 h28 M640 398 h28"/>
+        <!-- bumpers and lights -->
+        <path class="ctx2" d="M58 470 h-10 v34 h12 M962 470 h10 v34 h-12"/>
+        <path class="ctx2" d="M940 410 q14 4 16 22 h-18 Z M64 408 h18 v20 h-20"/>
+        <!-- seats and steering wheel -->
+        <path class="ctx2" d="M330 470 L318 360 Q316 340 334 342 L348 346 L356 450 H420 Q432 450 432 462 V478 H340 Z"/>
+        <path class="ctx2" d="M540 470 L528 360 Q526 340 544 342 L558 346 L566 450 H630 Q642 450 642 462 V478 H550 Z"/>
+        <path class="ctx2" d="M660 400 L700 350 M688 336 L712 366"/>
+        <!-- radiator at the front -->
+        <rect class="ctx" x="910" y="404" width="22" height="96" rx="3"/>
+        <path class="ctx2" d="M914 414 h14 M914 426 h14 M914 438 h14 M914 450 h14 M914 462 h14 M914 474 h14 M914 486 h14"/>
+        <path class="ctx2" d="M910 430 Q890 420 872 424 M910 480 Q895 492 872 488"/>
+        <!-- fuel tank under the back seat, exhaust pipe -->
+        <rect class="ctx2" x="150" y="470" width="110" height="34" rx="6"/>
+        <path class="ctx2" d="M720 505 Q700 520 640 522 H120 Q90 522 80 512"/>
+        <rect class="ctx2" x="96" y="512" width="60" height="18" rx="8"/>
+        <!-- springs over the wheels -->
+        <path class="ctx2" d="M230 470 l-12 6 l24 6 l-24 6 l24 6 l-24 6 l12 6 M790 470 l-12 6 l24 6 l-24 6 l24 6 l-24 6 l12 6"/>
+        <!-- brake discs behind the wheels -->
+        <circle class="ctx2" cx="230" cy="538" r="48"/>
+        <circle class="ctx2" cx="790" cy="538" r="48"/>
+
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <!-- wheels in their own layer so they always sit behind the differential -->
+        <g id="wheelLayer">
+          <g id="wheelA" data-f="wheels">
+            <circle class="solid fill" r="62"/>
+            <circle class="fine" r="52"/>
+            <path class="fine" d="M0 -62 v8 M0 62 v-8 M-62 0 h8 M62 0 h-8 M43.8 -43.8 l-5.7 5.7 M-43.8 43.8 l5.7 -5.7 M43.8 43.8 l-5.7 -5.7 M-43.8 -43.8 l5.7 5.7"/>
+            <circle class="solid" r="38"/>
+            <path class="solid" d="M-5 -36 L5 -36 L4 -12 L-4 -12 Z" transform="rotate(0)"/>
+            <path class="solid" d="M-5 -36 L5 -36 L4 -12 L-4 -12 Z" transform="rotate(72)"/>
+            <path class="solid" d="M-5 -36 L5 -36 L4 -12 L-4 -12 Z" transform="rotate(144)"/>
+            <path class="solid" d="M-5 -36 L5 -36 L4 -12 L-4 -12 Z" transform="rotate(216)"/>
+            <path class="solid" d="M-5 -36 L5 -36 L4 -12 L-4 -12 Z" transform="rotate(288)"/>
+            <circle class="solid" r="12"/>
+            <circle cx="0" cy="-6" r="1.8"/><circle cx="5.7" cy="-1.9" r="1.8"/><circle cx="3.5" cy="4.9" r="1.8"/><circle cx="-3.5" cy="4.9" r="1.8"/><circle cx="-5.7" cy="-1.9" r="1.8"/>
+          </g>
+          <g id="wheelB" data-f="wheels">
+            <circle class="solid fill" r="62"/>
+            <circle class="fine" r="52"/>
+            <path class="fine" d="M0 -62 v8 M0 62 v-8 M-62 0 h8 M62 0 h-8 M43.8 -43.8 l-5.7 5.7 M-43.8 43.8 l5.7 -5.7 M43.8 43.8 l-5.7 -5.7 M-43.8 -43.8 l5.7 5.7"/>
+            <circle class="solid" r="38"/>
+            <path class="solid" d="M-5 -36 L5 -36 L4 -12 L-4 -12 Z" transform="rotate(0)"/>
+            <path class="solid" d="M-5 -36 L5 -36 L4 -12 L-4 -12 Z" transform="rotate(72)"/>
+            <path class="solid" d="M-5 -36 L5 -36 L4 -12 L-4 -12 Z" transform="rotate(144)"/>
+            <path class="solid" d="M-5 -36 L5 -36 L4 -12 L-4 -12 Z" transform="rotate(216)"/>
+            <path class="solid" d="M-5 -36 L5 -36 L4 -12 L-4 -12 Z" transform="rotate(288)"/>
+            <circle class="solid" r="12"/>
+            <circle cx="0" cy="-6" r="1.8"/><circle cx="5.7" cy="-1.9" r="1.8"/><circle cx="3.5" cy="4.9" r="1.8"/><circle cx="-3.5" cy="4.9" r="1.8"/><circle cx="-5.7" cy="-1.9" r="1.8"/>
+          </g>
+        </g>
+
+        <g id="engine" data-f="engine">
+          <!-- oil pan, block, head, cam cover -->
+          <path class="solid fill" d="M-62 44 H62 L54 62 H-54 Z"/>
+          <rect class="solid fill" x="-70" y="-18" width="140" height="64" rx="4"/>
+          <rect class="solid fill" x="-66" y="-42" width="132" height="26" rx="3"/>
+          <path class="solid fill" d="M-60 -42 V-52 Q-60 -60 -50 -60 H50 Q60 -60 60 -52 V-42 Z"/>
+          <!-- coil packs on top of the plugs -->
+          <rect class="solid" x="-50" y="-68" width="12" height="10" rx="2"/>
+          <rect class="solid" x="-20" y="-68" width="12" height="10" rx="2"/>
+          <rect class="solid" x="10" y="-68" width="12" height="10" rx="2"/>
+          <rect class="solid" x="40" y="-68" width="12" height="10" rx="2"/>
+          <!-- ribs, gasket line, bolts -->
+          <path class="fine" d="M-70 -18 H70 M-40 -10 V40 M-10 -10 V40 M20 -10 V40 M50 -10 V40 M-62 52 H62"/>
+          <circle class="fine" cx="-58" cy="-30" r="2.5"/><circle class="fine" cx="-28" cy="-30" r="2.5"/><circle class="fine" cx="2" cy="-30" r="2.5"/><circle class="fine" cx="32" cy="-30" r="2.5"/><circle class="fine" cx="58" cy="-30" r="2.5"/>
+          <!-- crank pulley, alternator and its belt at the front -->
+          <path class="fine" d="M80 9 L92 -33 M96 33 L104 -20"/>
+          <circle class="solid" cx="88" cy="22" r="16"/>
+          <circle class="fine" cx="88" cy="22" r="6"/>
+          <circle class="solid" cx="94" cy="-26" r="10"/>
+          <circle class="fine" cx="94" cy="-26" r="3"/>
+        </g>
+
+        <g id="gearbox" data-f="gearbox">
+          <path class="solid fill" d="M58 -40 V36 L22 28 L-50 18 L-62 14 V-8 L-50 -12 L22 -30 Z"/>
+          <path class="fine" d="M50 -38 V34 M22 -30 V28 M-4 -24 V24 M-30 -18 V21 M-50 -12 V18"/>
+          <circle class="fine" cx="53" cy="-30" r="2.5"/><circle class="fine" cx="53" cy="-6" r="2.5"/><circle class="fine" cx="53" cy="18" r="2.5"/>
+          <rect class="solid" x="-72" y="-3" width="12" height="10" rx="2"/>
+          <!-- gear lever -->
+          <path d="M-8 -26 L-22 -84" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+          <circle class="solid" cx="-23" cy="-88" r="8"/>
+        </g>
+
+        <g id="propshaft" data-f="propshaft">
+          <g transform="rotate(-10.24)">
+            <rect class="solid fill" x="-146" y="-6" width="292" height="12" rx="3"/>
+            <path class="fine" d="M-120 -6 v12 M120 -6 v12 M-10 -6 v12 M10 -6 v12"/>
+            <!-- universal joints at each end -->
+            <rect class="solid fill" x="-160" y="-10" width="14" height="20" rx="3"/>
+            <rect class="solid fill" x="146" y="-10" width="14" height="20" rx="3"/>
+            <path class="fine" d="M-153 -10 v20 M153 -10 v20"/>
+          </g>
+        </g>
+
+        <g id="diff" data-f="diff">
+          <rect class="solid fill" x="22" y="-9" width="16" height="18" rx="3"/>
+          <circle class="solid fill" r="28"/>
+          <circle class="fine" r="21"/>
+          <circle class="fine" cx="0" cy="-21" r="2"/><circle class="fine" cx="14.8" cy="-14.8" r="2"/><circle class="fine" cx="21" cy="0" r="2"/><circle class="fine" cx="14.8" cy="14.8" r="2"/><circle class="fine" cx="0" cy="21" r="2"/><circle class="fine" cx="-14.8" cy="14.8" r="2"/><circle class="fine" cx="-21" cy="0" r="2"/><circle class="fine" cx="-14.8" cy="-14.8" r="2"/>
+          <circle class="solid" r="8"/>
+        </g>
+      </g>
+      <!-- power path drawn over the parts: engine > gearbox > propshaft > differential > rear wheel > road -->
+      <g id="over">
+        <path id="power" class="motion" d="M760 470 L580 474 L262 530 L230 538 L230 598" stroke-dasharray="14 12" stroke-width="5" opacity="0"/>
+        <path id="powerHead" class="motion" d="M218 582 L230 598 L242 582" stroke-width="5" opacity="0"/>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/esHnp5aKzXU" target="_blank" rel="noopener">Watch on YouTube: Taking a Car Apart, System by System</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 200 1000 440',
+    video: { id: 'esHnp5aKzXU', start: 0.3, end: 15.0, poster: 'poster.jpg' },
+    parts: [
+      { id: 'engine',    start: [150, 830],  hint: 'The engine sits at the front, under the bonnet, behind the radiator.' },
+      { id: 'wheelA',    start: [380, 820],  hint: 'A wheel goes under each wheel arch.' },
+      { id: 'gearbox',   start: [600, 840],  hint: 'The gearbox bolts onto the back of the engine.' },
+      { id: 'diff',      start: [860, 820],  hint: 'The differential sits between the rear wheels, at the back axle.' },
+      { id: 'propshaft', start: [240, 990],  hint: 'The propshaft runs from the gearbox back to the differential.' },
+      { id: 'wheelB',    start: [700, 990],  hint: 'A wheel goes under each wheel arch.' },
+    ],
+    slots: {
+      wheelR:    { x: 230, y: 538, accepts: ['wheelA', 'wheelB'] },
+      wheelF:    { x: 790, y: 538, accepts: ['wheelA', 'wheelB'] },
+      engine:    { x: 775, y: 458, accepts: ['engine'] },
+      gearbox:   { x: 647, y: 470, accepts: ['gearbox'] },
+      propshaft: { x: 419, y: 502, accepts: ['propshaft'] },
+      diff:      { x: 230, y: 538, accepts: ['diff'] },
+    },
+    steps: [
+      { t: 0.3,  name: 'Parts',        label: 'How a Car Works', caption: 'A car has about thirty thousand parts.', focus: {} },
+      { t: 3.2,  name: 'Clever ideas', label: 'How a Car Works', caption: 'But just a few clever ideas make it go.', focus: {} },
+      { t: 8.3,  name: 'Take it apart', label: 'How a Car Works', caption: 'Let’s take one apart, system by system,', focus: {} },
+      { t: 11.2, name: 'Power',        label: 'How a Car Works', caption: 'and follow the power from the engine to the road.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. Next: what happens when you turn the key? Every system is in the full video!' },
+
+    animate(t, dt, mode) {
+      // take it apart one system at a time, then put it back together
+      const back = sm(t, 11.2, 12.2);
+      const out = (a) => sm(t, a, a + 0.8) * (1 - back);
+      const run = mode === 'build' ? 0 : 1;
+      cfg.moveSlot('engine', 0, -120 * out(8.4) * run);
+      cfg.moveSlot('gearbox', 0, -95 * out(8.9) * run);
+      cfg.moveSlot('propshaft', 0, -80 * out(9.4) * run);
+      cfg.moveSlot('diff', 0, -70 * out(9.9) * run);
+
+      // power reaches the road: the wheels turn and the road slides by
+      const drive = run * sm(t, 12.2, 13.2);
+      const dist = mode === 'build' ? 0 : Math.max(0, t - 12.2) * 90 * Math.min(1, Math.max(0, (t - 12.2) / 1));
+      const rot = dist / 62 * 180 / Math.PI;                 // rolling wheel: angle = distance / radius
+      cfg.moveSlot('wheelR', -20 * out(10.4) * run, 0, rot);
+      cfg.moveSlot('wheelF', 20 * out(10.4) * run, 0, rot);
+      $('road').setAttribute('transform', `translate(${-(dist % 120)} 0)`);
+      $('power').setAttribute('opacity', run * sm(t, 11.9, 12.4));
+      $('powerHead').setAttribute('opacity', run * sm(t, 11.9, 12.4));
+      $('power').style.strokeDashoffset = -(t * 60 % 26);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

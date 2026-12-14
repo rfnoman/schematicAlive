@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an Air Cooler Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put an evaporative air cooler together, press Run and watch water and a fan cool the air: tank, pump, tray, honeycomb cooling pad, fan and louvres. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wisp { fill: none; stroke: var(--gray-2); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 46 20; transition: stroke .3s; }
+  .f-green .wisp { stroke: var(--green); }
+  .f-red .wisp { stroke: var(--red); }
+  .waterline { fill: none; stroke: var(--gray-2); stroke-width: 8; stroke-linecap: butt; transition: stroke .3s; }
+  .rivulet { fill: none; stroke: var(--gray-1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-green .waterline, .f-green .rivulet { stroke: var(--green); }
+  .note { font-size: 20px; font-weight: 500; text-anchor: middle; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How an Air Cooler Really Works",
+  "description": "A small pump pushes water from the tank up to a tray, which drips it onto honeycomb cooling pads. A fan pulls hot air through the wet pads; some of the water evaporates, which soaks up heat, so the air comes out cooler.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT41S",
+  "embedUrl": "https://www.youtube.com/embed/bb9Uu0xazXI",
+  "contentUrl": "https://www.youtube.com/shorts/bb9Uu0xazXI"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Air Cooler</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Air cooler workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: the cooler cut through the middle (back pad on the left, front louvres on the right) ===== -->
+      <g id="context">
+        <!-- body -->
+        <path class="ctx" d="M300 82 H700 V618 Q700 626 692 626 H308 Q300 626 300 618 Z"/>
+        <path class="ctx2" d="M310 92 H690 V612 H310 Z"/>
+        <!-- top lid with filler hatch -->
+        <path class="ctx" d="M292 82 V64 Q292 56 300 56 H700 Q708 56 708 64 V82"/>
+        <rect class="ctx2" x="560" y="62" width="70" height="14" rx="3"/>
+        <!-- castors -->
+        <g class="ctx">
+          <path d="M330 626 v8 h20 v-8 M650 626 v8 h20 v-8"/>
+          <circle cx="340" cy="642" r="9"/><circle cx="660" cy="642" r="9"/>
+        </g>
+        <!-- tank wall and the water in it -->
+        <path class="ctx" d="M312 470 H688"/>
+        <path class="ctx2" d="M312 478 H420 M440 478 H688"/>
+        <g data-f="tank"><path id="tankWater" class="fluid"/></g>
+        <!-- water level gauge on the front -->
+        <rect class="ctx" x="700" y="500" width="14" height="96" rx="6"/>
+        <rect id="gauge" class="fluid" x="703" y="540" width="8" height="54" rx="3"/>
+        <!-- knobs on the front -->
+        <circle class="ctx" cx="712" cy="460" r="10"/><path class="ctx2" d="M712 452 v6"/>
+        <circle class="ctx" cx="712" cy="430" r="10"/><path class="ctx2" d="M712 422 v6"/>
+        <!-- back grille in front of the pad -->
+        <path class="ctx2" d="M300 130 h-8 M300 170 h-8 M300 210 h-8 M300 250 h-8 M300 290 h-8 M300 330 h-8 M300 370 h-8 M300 410 h-8 M300 440 h-8"/>
+        <path class="ctx" d="M292 126 V446"/>
+        <!-- pad frame -->
+        <path class="ctx2" d="M314 444 H392 V452"/>
+        <!-- fan bulkhead and round shroud -->
+        <path class="ctx" d="M590 100 V160 M590 420 V468"/>
+        <path class="ctx" d="M582 160 Q560 290 582 420 M598 160 Q620 290 598 420"/>
+        <!-- motor bracket -->
+        <path class="ctx2" d="M500 236 L590 200 M500 344 L590 380"/>
+        <!-- control board and wire -->
+        <rect class="ctx2" x="630" y="440" width="50" height="22" rx="2"/>
+        <path class="ctx2" d="M630 450 H470 V340"/>
+        <!-- pipe up from the pump to the tray -->
+        <path class="ctx" d="M412 524 V92 H362 V106 M428 524 V108 H378 V106" style="stroke-linejoin:round"/>
+        <!-- air: hot air in at the back, cooler air out of the louvres -->
+        <g id="hot" data-f="hotair" opacity="0">
+          <path class="wisp" d="M120 170 H290"/>
+          <path class="wisp" d="M120 240 H290"/>
+          <path class="wisp" d="M120 310 H290"/>
+          <path class="wisp" d="M120 380 H290"/>
+        </g>
+        <g id="cool" data-f="coolair" opacity="0">
+          <path class="wisp" d="M392 170 C470 170 520 200 590 210 C640 216 680 190 880 190"/>
+          <path class="wisp" d="M392 240 C470 240 520 250 590 256 C640 260 680 250 880 250"/>
+          <path class="wisp" d="M392 310 C470 310 520 316 590 320 C640 324 680 320 880 320"/>
+          <path class="wisp" d="M392 380 C470 380 520 370 590 368 C640 366 680 382 880 382"/>
+        </g>
+        <text id="tIn" class="note halo" x="190" y="140" opacity="0">40 °C in</text>
+        <text id="tOut" class="note halo" x="800" y="150" opacity="0">about 27 °C out</text>
+        <text id="faster" class="gauge-sub" x="350" y="40" opacity="0">SHOWN FASTER</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts ===== -->
+      <g id="parts">
+        <g id="pad" data-f="pad">
+          <rect class="solid fill" x="-30" y="-155" width="60" height="310" rx="3"/>
+          <path id="padLines" class="fine" style="stroke-width:1"/>
+          <path class="fine" d="M-30 -146 H30 M-30 146 H30"/>
+        </g>
+
+        <g id="ttray" data-f="ttray">
+          <path class="solid fill" d="M-42 -12 H-34 V4 H34 V-12 H42 V12 H-42 Z"/>
+          <path class="fine" d="M-26 12 v4 M-10 12 v4 M6 12 v4 M22 12 v4"/>
+        </g>
+
+        <g id="pump">
+          <g data-f="pmotor">
+            <rect class="solid fill" x="-24" y="-48" width="48" height="40" rx="6"/>
+            <path class="fine" d="M-24 -38 h48 M-24 -28 h48 M-24 -18 h48"/>
+            <rect class="solid" x="10" y="-56" width="12" height="10" rx="2" style="stroke-width:2"/>
+          </g>
+          <rect class="solid" x="-30" y="-8" width="60" height="34" rx="4"/>
+          <g data-f="impeller">
+            <g id="impBlades"></g>
+            <rect class="solid fill" x="-4" y="-8" width="8" height="30" style="stroke-width:1.5"/>
+          </g>
+          <path class="fine" d="M-30 26 h60 M-22 26 v6 M-8 26 v6 M8 26 v6 M22 26 v6"/>
+        </g>
+
+        <g id="fan">
+          <!-- motor behind the fan -->
+          <rect class="solid" x="-90" y="-34" width="64" height="68" rx="8"/>
+          <path class="fine" d="M-80 -34 v68 M-70 -34 v68 M-60 -34 v68 M-50 -34 v68 M-40 -34 v68"/>
+          <rect class="solid" x="-26" y="-5" width="26" height="10" style="stroke-width:2"/>
+          <g data-f="fan">
+            <g id="fanBlades"></g>
+            <rect class="solid fill" x="-6" y="-22" width="22" height="44" rx="6"/>
+            <circle class="fine" cx="5" cy="0" r="5"/>
+          </g>
+        </g>
+
+        <g id="louvres">
+          <rect class="solid" x="-6" y="-152" width="12" height="304" rx="3"/>
+          <path id="slats" class="solid" style="stroke-width:2"/>
+        </g>
+      </g>
+
+      <!-- water drawn over the parts: it runs over the pad and into the tray -->
+      <g id="over">
+        <g data-f="water">
+          <path id="column" class="waterline" d="M420 524 V100 H370 V112" pathLength="1" stroke-dasharray="0 1"/>
+          <!-- rivulets running down the slanted channels of the pad -->
+          <g id="rivulets"></g>
+          <!-- leftover water dripping back into the tank -->
+          <path id="drip" class="rivulet" d="M330 452 V500 M352 452 V500 M374 452 V500" stroke-dasharray="10 14" opacity="0"/>
+        </g>
+
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/bb9Uu0xazXI" target="_blank" rel="noopener">Watch on YouTube: How an Air Cooler Really Works</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // ---- generated detail
+  (function draw() {
+    // cross-fluted pad: channels at 45 degrees one way and the other
+    let d = '';
+    for (let y = -215; y < 155; y += 16) {
+      const a = Math.max(-155, y), b = Math.min(155, y + 60);
+      if (b > a) d += `M${-30 + (a - y)} ${a} L${-30 + (b - y)} ${b} `;
+    }
+    for (let y = -215; y < 155; y += 32) {
+      const a = Math.max(-155, y), b = Math.min(155, y + 60);
+      if (b > a) d += `M${30 - (a - y)} ${a} L${30 - (b - y)} ${b} `;
+    }
+    $('padLines').setAttribute('d', d);
+    // louvre slats
+    let s = '';
+    for (let y = -140; y <= 136; y += 23) s += `M6 ${y} L24 ${y + 8} L24 ${y + 13} L6 ${y + 5} Z `;
+    $('slats').setAttribute('d', s);
+    // rivulets: zigzag down the 45 degree channels, absolute coordinates of the built pad (x 320-380, y 130-440)
+    [332, 352, 368].forEach((x0, i) => {
+      let p = `M${x0} 128 `, x = x0, dir = i % 2 ? -1 : 1;
+      for (let y = 128; y < 438;) {
+        const room = dir > 0 ? 376 - x : x - 324;
+        const step = Math.max(6, Math.min(room, 438 - y));
+        x += dir * step; y += step; p += `L${x} ${y} `; dir = -dir;
+      }
+      const r = document.createElementNS(NS, 'path');
+      r.setAttribute('class', 'rivulet'); r.setAttribute('d', p); r.setAttribute('pathLength', 1);
+      $('rivulets').appendChild(r);
+    });
+    // blades (side views of the pump impeller and the axial fan)
+    for (let i = 0; i < 6; i++) {
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('class', 'solid fill'); r.setAttribute('rx', 1.5); r.style.strokeWidth = 1.5;
+      $('impBlades').appendChild(r);
+    }
+    for (let i = 0; i < 5; i++) {
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('class', 'solid fill'); r.setAttribute('rx', 4); r.style.strokeWidth = 2;
+      $('fanBlades').appendChild(r);
+    }
+    blades(0, 0);
+  })();
+
+  function blades(pa, fa) {
+    [...$('impBlades').children].forEach((r, i) => {
+      const a = pa + i * Math.PI / 3, s = Math.sin(a), c = Math.cos(a);
+      const x1 = 4 * s, x2 = 25 * s;
+      r.setAttribute('x', Math.min(x1, x2)); r.setAttribute('width', Math.max(1, Math.abs(x2 - x1)));
+      r.setAttribute('y', 2); r.setAttribute('height', 20);
+      r.style.opacity = c < 0 ? 0.35 : 1;
+    });
+    [...$('fanBlades').children].forEach((r, i) => {
+      const a = fa + i * 2 * Math.PI / 5, s = Math.sin(a), c = Math.cos(a);
+      const y1 = 20 * s, y2 = 118 * s;
+      r.setAttribute('y', Math.min(y1, y2)); r.setAttribute('height', Math.max(1, Math.abs(y2 - y1)));
+      r.setAttribute('x', -2 + 4 * c); r.setAttribute('width', 18);
+      r.style.opacity = c < 0 ? 0.35 : 1;
+    });
+  }
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 20 1000 640',
+    video: { id: 'bb9Uu0xazXI', start: 8.8, end: 40.4, poster: 'poster.jpg' },
+    parts: [
+      { id: 'pad',     start: [110, 892], hint: 'The cooling pad sits at the back, right behind the back grille.' },
+      { id: 'louvres', start: [210, 890], hint: 'The louvres are the slats on the front, where the cool air comes out.' },
+      { id: 'pump',    start: [380, 870], hint: 'The pump sits on the floor of the water tank, at the bottom.' },
+      { id: 'ttray',   start: [380, 1000], hint: 'The tray sits on top of the pad, where the pipe ends.' },
+      { id: 'fan',     start: [640, 890], hint: 'The fan sits in the round shroud in the middle, its motor on the pad side.' },
+    ],
+    slots: {
+      pad:     { x: 350, y: 286, accepts: ['pad'] },
+      ttray:   { x: 352, y: 116, accepts: ['ttray'] },
+      pump:    { x: 420, y: 578, accepts: ['pump'] },
+      fan:     { x: 590, y: 290, accepts: ['fan'] },
+      louvres: { x: 694, y: 290, accepts: ['louvres'] },
+    },
+    steps: [
+      { t: 8.8,   name: 'Pump',    label: 'Pump',    caption: 'At the bottom is a tank of water. A small pump spins and pushes the water up a pipe to the top.', focus: { impeller: 'red', pmotor: 'gold', water: 'green' } },
+      { t: 15.63, name: 'Tray',    label: 'Pads',    caption: 'The water drips out of a tray and soaks the cooling pads.', focus: { pad: 'red', ttray: 'gold', water: 'green' } },
+      { t: 19.47, name: 'Pads',    label: 'Pads',    caption: 'They are full of slanted channels, so the water spreads out as it runs down.', focus: { pad: 'red', ttray: 'gold', water: 'green' } },
+      { t: 24.97, name: 'Fan',     label: 'Cooling', caption: 'A fan pulls hot air through the wet pads.', focus: { hotair: 'red', fan: 'gold', coolair: 'green' } },
+      { t: 28.33, name: 'Cooling', label: 'Cooling', caption: 'Some of the water evaporates, and that soaks up heat, so the air comes out cooler.', focus: { hotair: 'red', fan: 'gold', coolair: 'green' } },
+      { t: 33.8,  name: 'Round again', label: 'Air cooler', caption: 'Leftover water drips back into the tank to go round again.', focus: { water: 'green' } },
+      { t: 37.83, name: 'Cool',    label: 'Air cooler', caption: 'That’s how an air cooler works.', focus: { coolair: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to jump straight to it.' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      const T = live ? t : 0;
+      // pump starts with a click at the pump scene, fan in the cooling scene; slowed so the blades can be seen
+      const pa = live && T > 11.3 ? 9 * (T - 11.3) : 0;
+      const fa = live && T > 25.1 ? 5 * (T - 25.1) : 0;
+      blades(pa, fa);
+
+      // water up the pipe, into the tray, down the pad, back into the tank
+      const rise = live ? sm(T, 11.6, 15.2) : 0;
+      $('column').setAttribute('stroke-dasharray', `${rise} 1`);
+      const soak = live ? sm(T, 15.9, 24.2) : 0;
+      [...$('rivulets').children].forEach((r, i) => {
+        const p = Math.max(0, Math.min(1, soak * 1.25 - i * 0.12));
+        r.setAttribute('stroke-dasharray', `${p} 1`);
+      });
+      const drip = live ? sm(T, 23.5, 24.5) : 0;
+      $('drip').setAttribute('opacity', drip);
+      $('drip').style.strokeDashoffset = -(T * 60) % 24;
+      $('faster').setAttribute('opacity', live && T >= 16.23 && T < 24.83 ? 1 : 0);
+
+      // tank water: smooth surface, a little lower once water is up in the pipe and pad
+      const lvl = 500 + 6 * rise + 4 * soak - 10 * drip * 0;
+      let w = `M314 600 V${lvl} `;
+      for (let x = 314; x <= 686; x += 31) w += `L${x} ${(lvl + 2 * Math.sin(x / 23 + T * 2.2)).toFixed(1)} `;
+      $('tankWater').setAttribute('d', w + 'L686 600 Z');
+      $('gauge').setAttribute('y', lvl + 40); $('gauge').setAttribute('height', 594 - lvl - 40);
+
+      // air through the pad once the fan runs
+      const air = live ? sm(T, 25.4, 26.4) : 0;
+      $('hot').setAttribute('opacity', air);
+      $('cool').setAttribute('opacity', air);
+      $('hot').querySelectorAll('.wisp').forEach((p) => p.style.strokeDashoffset = -(T * 90) % 66);
+      $('cool').querySelectorAll('.wisp').forEach((p) => p.style.strokeDashoffset = -(T * 110) % 66);
+      const temps = live && T >= 26.63 && T < 33.67 ? 1 : 0;
+      $('tIn').setAttribute('opacity', temps); $('tOut').setAttribute('opacity', temps);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

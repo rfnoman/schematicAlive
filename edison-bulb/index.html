@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an Edison Bulb Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put an Edison light bulb together, flip the switch and watch how a thin tungsten wire makes light: the circuit, the filament, shaking atoms, the gas that stops it burning, and why most of the power becomes heat. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wire { fill: none; stroke: var(--gray-1); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-gold .wire { stroke: var(--gold); }
+  .coil { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .sfill { fill: none; stroke: var(--gray-3); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .lead { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .f-red .sfill { stroke: var(--red); }
+  .f-gold .sfill { stroke: var(--gold); }
+  .glass-o { fill: none; stroke: var(--ink); stroke-width: 10; }
+  .glass-i { fill: none; stroke: var(--gray-3); stroke-width: 6; transition: stroke .3s; }
+  .f-gold .glass-i { stroke: var(--gold); }
+  .sig { fill: none; stroke: var(--green); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 12 30; }
+  .ray { fill: none; stroke: var(--gray-2); stroke-width: 4; stroke-linecap: round; transition: stroke .3s; }
+  .f-green .ray { stroke: var(--green); }
+  .f-red .ray { stroke: var(--red); }
+  .wisp { fill: var(--gray-2); fill-opacity: .45; stroke: none; transition: fill .3s; }
+  .f-red .wisp { fill: var(--red); }
+  .atom { fill: var(--gray-3); stroke: var(--ink); stroke-width: 2; transition: fill .3s; }
+  .f-red .atom { fill: var(--red); }
+  .elec { fill: none; stroke: var(--green); stroke-width: 5; stroke-linecap: round; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Can a Piece of Wire Make Light?",
+  "description": "Flip the switch and electricity races through one tungsten wire, thinner than a hair. Electrons crash into the tungsten atoms and make them shake: that shaking is heat. Past 2,000 °C the wire glows white, and the gas inside has no oxygen, so nothing can burn.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT58S",
+  "embedUrl": "https://www.youtube.com/embed/DTzMLEpZgF8",
+  "contentUrl": "https://www.youtube.com/shorts/DTzMLEpZgF8"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Edison Bulb</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Edison bulb workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: lamp holder, switch box and the wires ===== -->
+      <g id="context">
+        <!-- lamp holder (socket), cut open -->
+        <path class="ctx" d="M445 425 V560 H555 V425 M452 425 V553 H548 V425"/>
+        <path class="ctx2" d="M445 440 h110 M445 455 h110"/>
+        <path class="ctx" d="M478 560 V592 M522 560 V592"/>
+        <rect class="ctx" x="390" y="592" width="220" height="18" rx="4"/>
+        <circle class="ctx2" cx="410" cy="601" r="4"/><circle class="ctx2" cx="590" cy="601" r="4"/>
+        <!-- switch box -->
+        <rect class="ctx" x="575" y="470" width="100" height="60" rx="6"/>
+        <circle class="ctx2" cx="585" cy="480" r="3"/><circle class="ctx2" cx="665" cy="520" r="3"/>
+        <text class="gauge-sub" x="625" y="548">SWITCH</text>
+
+        <!-- wires -->
+        <g data-f="wires">
+          <path class="wire" d="M40 625 H700 V500 H650"/>
+          <path class="wire" d="M595 500 H570 V545 H500 V526"/>
+          <path class="wire" d="M40 645 H430 V470 H452"/>
+        </g>
+        <path class="ctx2" d="M40 615 V655"/>
+        <text class="gauge-sub" x="92" y="610">FROM THE WALL</text>
+        <circle class="solid" cx="595" cy="500" r="6"/>
+        <circle class="solid" cx="650" cy="500" r="6"/>
+
+        <!-- light leaving the bulb -->
+        <g id="rays" data-f="light" opacity="0"></g>
+        <g id="waste" opacity="0"><g id="heatArrows" data-f="heat"></g><g id="lightArrow" data-f="light"></g></g>
+
+        <!-- magnified view of the filament: atoms and electrons -->
+        <g id="inset" opacity="0">
+          <path class="ctx2" d="M565 205 L738 200 M565 225 L750 300"/>
+          <clipPath id="insetClip"><circle cx="840" cy="250" r="102"/></clipPath>
+          <circle cx="840" cy="250" r="105" fill="#fff" stroke="#000" stroke-width="3"/>
+          <g clip-path="url(#insetClip)">
+            <g id="atoms" data-f="atoms"></g>
+            <g id="electrons" data-f="electrons"></g>
+          </g>
+          <text class="gauge-sub" x="840" y="378">ATOMS, HUGELY ENLARGED</text>
+        </g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts (each drawn in place, then shifted to its own origin) ===== -->
+      <g id="parts">
+        <g id="base">
+          <g transform="translate(-500 -470)">
+            <g data-f="shell"><path id="shellPath" class="solid fill"/></g>
+            <path class="fine" d="M470 436 h60"/>
+            <rect class="dark" x="475" y="500" width="50" height="16" rx="3"/>
+            <g data-f="contact"><rect class="solid fill" x="490" y="514" width="20" height="12" rx="5" style="stroke-width:2"/></g>
+          </g>
+        </g>
+
+        <g id="stem" data-f="leads">
+          <g transform="translate(-500 -370)">
+            <path class="solid" d="M478 430 L486 330 V316 H514 V330 L522 430 Z" style="stroke-width:2"/>
+            <path class="fine" d="M486 330 H514 M482 380 H518"/>
+            <path class="lead" d="M492 430 V330 L440 210 M508 430 V330 L560 210"/>
+            <path class="sfill" d="M492 430 V330 L440 210 M508 430 V330 L560 210"/>
+            <path class="fine" d="M500 316 V172 M500 176 L467 150 M500 176 L533 150" style="stroke-width:2"/>
+            <circle class="solid" cx="500" cy="316" r="6" style="stroke-width:2"/>
+          </g>
+        </g>
+
+        <g id="filament" data-f="filament">
+          <g transform="translate(-500 -180)">
+            <path id="coilA" class="coil"/>
+            <path id="coilB" class="sfill"/>
+            <circle cx="440" cy="210" r="3.5" fill="#000"/><circle cx="560" cy="210" r="3.5" fill="#000"/>
+          </g>
+        </g>
+
+        <g id="glass" data-f="glass">
+          <g transform="translate(-500 -280)">
+            <path class="glass-o" d="M472 430 V382 C472 362 372 342 372 230 A128 128 0 1 1 628 230 C628 342 528 362 528 382 V430"/>
+            <path class="glass-i" d="M472 430 V382 C472 362 372 342 372 230 A128 128 0 1 1 628 230 C628 342 528 362 528 382 V430"/>
+            <path class="fine" d="M496 102 L500 94 L504 102"/>
+            <path class="fine" d="M400 180 Q420 140 455 125" style="stroke:#BFBFBF;stroke-width:3"/>
+          </g>
+        </g>
+
+        <g id="lever" data-f="lever">
+          <rect class="solid fill" x="-4" y="-5" width="60" height="10" rx="4" style="stroke-width:2"/>
+          <rect class="solid fill" x="40" y="-30" width="10" height="26" rx="3" style="stroke-width:2"/>
+          <circle class="solid fill" cx="45" cy="-34" r="8" style="stroke-width:2"/>
+          <path class="fine" d="M41 -37 h8 M41 -32 h8"/>
+          <circle cx="0" cy="0" r="3" fill="#000"/>
+        </g>
+      </g>
+
+      <!-- over the parts: the gas wisps and the current pulse -->
+      <g id="over">
+        <g id="gas" data-f="gas" opacity="0"></g>
+        <path id="pulse" class="sig" opacity="0" d="M40 625 H700 V500 H650 L595 500 H570 V545 H500 V522 L492 430 L492 330 L440 210 L465 145 L500 200 L535 145 L560 210 L508 330 L508 430 L530 452 L458 470 H430 V645 H40"/>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/DTzMLEpZgF8" target="_blank" rel="noopener">Watch on YouTube: How Can a Piece of Wire Make Light?</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const CX = 500, CY = 230;
+
+  // ---- coiled filament along a W, threads on the screw base, rays, arrows, atoms
+  (function draw() {
+    const W = [[440, 210], [465, 145], [500, 200], [535, 145], [560, 210]];
+    let d = '';
+    for (let s = 0; s < W.length - 1; s++) {
+      const [x1, y1] = W[s], [x2, y2] = W[s + 1], len = Math.hypot(x2 - x1, y2 - y1);
+      const nx = -(y2 - y1) / len, ny = (x2 - x1) / len;
+      for (let u = 0; u <= len; u += 1.2) {
+        const k = Math.sin(u / 7 * 2 * Math.PI) * 5 * Math.min(1, u / 6, (len - u) / 6);
+        const x = x1 + (x2 - x1) * u / len + nx * k, y = y1 + (y2 - y1) * u / len + ny * k;
+        d += (d ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+    }
+    $('coilA').setAttribute('d', d); $('coilB').setAttribute('d', d);
+
+    let sh = 'M465 430 H535';
+    for (let y = 430; y < 500; y += 14) sh += ` Q543 ${y + 7} 535 ${y + 14}`;
+    sh += ' H465';
+    for (let y = 500; y > 430; y -= 14) sh += ` Q457 ${y - 7} 465 ${y - 14}`;
+    $('shellPath').setAttribute('d', sh + ' Z');
+
+    for (let i = 0; i < 14; i++) {
+      const a = (-180 + i * 180 / 13 - 0) * Math.PI / 180;
+      const a2 = i % 2 ? a : a;
+      el($('rays'), 'path', { class: 'ray', d: `M${CX + 150 * Math.cos(a2)} ${CY + 150 * Math.sin(a2)} L${CX + 172 * Math.cos(a2)} ${CY + 172 * Math.sin(a2)}` });
+    }
+    for (let i = 0; i < 20; i++) {
+      const deg = -195 + i * 210 / 19;
+      const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+      const x1 = CX + 142 * c, y1 = CY + 142 * s, x2 = CX + 178 * c, y2 = CY + 178 * s;
+      const head = `M${x2} ${y2} L${x2 - 10 * c + 6 * s} ${y2 - 10 * s - 6 * c} M${x2} ${y2} L${x2 - 10 * c - 6 * s} ${y2 - 10 * s + 6 * c}`;
+      el(i === 10 ? $('lightArrow') : $('heatArrows'), 'path', { class: 'ray', d: `M${x1} ${y1} L${x2} ${y2} ${head}` });
+    }
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) {
+      el($('atoms'), 'circle', { class: 'atom', r: 11, cx: 750 + c * 30 + (r % 2) * 15, cy: 170 + r * 32, 'data-x': 750 + c * 30 + (r % 2) * 15, 'data-y': 170 + r * 32 });
+    }
+    for (let i = 0; i < 7; i++) el($('electrons'), 'path', { class: 'elec' });
+    for (let i = 0; i < 3; i++) el($('gas'), 'path', { class: 'wisp', d: 'M0 -100 C40 -98 76 -70 88 -30 C70 -60 40 -80 0 -84 Z' });
+  })();
+  const atoms = [...$('atoms').children], elecs = [...$('electrons').children], wisps = [...$('gas').children];
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 620',
+    video: { id: 'DTzMLEpZgF8', start: 11.4, end: 57.5, poster: 'poster.jpg' },
+    parts: [
+      { id: 'glass',    start: [210, 885], hint: 'The glass bulb goes over the filament, its neck in the socket.' },
+      { id: 'filament', start: [700, 765], hint: 'The thin coiled filament hangs at the top, between the two lead wires.' },
+      { id: 'stem',     start: [450, 905], hint: 'The glass stem with the lead wires stands in the neck of the bulb.' },
+      { id: 'base',     start: [620, 930], hint: 'The screw base sits in the lamp socket.' },
+      { id: 'lever',    start: [850, 930], hint: 'The switch lever goes in the switch box, beside the socket.' },
+    ],
+    slots: {
+      glass:    { x: 500, y: 280, accepts: ['glass'] },
+      filament: { x: 500, y: 180, accepts: ['filament'] },
+      stem:     { x: 500, y: 370, accepts: ['stem'] },
+      base:     { x: 500, y: 470, accepts: ['base'] },
+      lever:    { x: 595, y: 500, accepts: ['lever'] },
+    },
+    steps: [
+      { t: 11.4, name: 'Switch',   label: 'Switch',   caption: 'Flip the switch. The lever closes the gap, and the loop is complete.', focus: { lever: 'red', wires: 'gold', current: 'green' } },
+      { t: 16.5, name: 'Circuit',  label: 'Circuit',  caption: 'Electricity races in at the tip of the bulb and out through the screw base.', focus: { contact: 'red', shell: 'gold', current: 'green' } },
+      { t: 21.6, name: 'Filament', label: 'Filament', caption: 'But on the way, it must squeeze through one tungsten wire, thinner than a hair.', focus: { filament: 'red', leads: 'gold', current: 'green' } },
+      { t: 27.1, name: 'Secret',   label: 'Heat',     caption: 'Here’s the secret. Electrons crash into the tungsten atoms and make them shake.', focus: { atoms: 'red', electrons: 'green' } },
+      { t: 33.3, name: 'Heat',     label: 'Heat',     caption: 'That shaking is heat.', focus: { atoms: 'red', electrons: 'green' } },
+      { t: 35.2, name: 'Glow',     label: 'Glow',     caption: 'Past 2,000 °C, the wire gets so hot it glows white.', focus: { filament: 'red', light: 'green' } },
+      { t: 40.3, name: 'Shield',   label: 'Shield',   caption: 'So why doesn’t it burn up? The gas inside has no oxygen, so nothing can burn.', focus: { gas: 'red', glass: 'gold' } },
+      { t: 46.8, name: 'Waste',    label: 'Waste',    caption: 'Only about 5% becomes light. The rest is just heat.', focus: { heat: 'red', light: 'green' } },
+      { t: 51.9, name: 'Light',    label: 'Edison bulb', caption: 'No flame. Just a very hot wire. That’s how an Edison bulb makes light.', focus: { light: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to follow the electricity once more.' },
+
+    animate(t, dt, mode) {
+      const built = mode !== 'build';
+      const close = built ? sm(t, 12.3, 12.9) : 1;
+      cfg.moveSlot('lever', 0, 0, -35 * (1 - close));
+
+      const on = built && t >= 12.9 && t < 27.1;
+      $('pulse').setAttribute('opacity', on ? 0.95 : 0);
+      $('pulse').style.strokeDashoffset = -((t - 12.9) * 90) % 42;
+
+      // magnified wire: electrons drift through, atoms shake harder and harder
+      const ins = built ? sm(t, 27.1, 27.7) * (1 - sm(t, 35.0, 35.5)) : 0;
+      $('inset').setAttribute('opacity', ins);
+      if (ins > 0) {
+        const amp = 1 + 4 * sm(t, 29.5, 33.5);
+        atoms.forEach((a, i) => {
+          a.setAttribute('cx', +a.dataset.x + amp * Math.sin(t * 23 + i * 1.7));
+          a.setAttribute('cy', +a.dataset.y + amp * Math.cos(t * 19 + i * 2.3));
+        });
+        elecs.forEach((e, i) => {
+          const x = 725 + ((t * 45 + i * 37) % 230), y = 186 + i * 25 + 6 * Math.sin(t * 3 + i);
+          e.setAttribute('d', `M${x} ${y} h14`);
+        });
+      }
+
+      const lit = built ? sm(t, 35.3, 36.5) : 0;
+      $('rays').setAttribute('opacity', lit * (1 - sm(t, 46.6, 47.0)) + (built ? sm(t, 51.9, 52.5) : 0));
+      $('waste').setAttribute('opacity', built ? sm(t, 46.9, 47.6) * (1 - sm(t, 51.6, 51.9)) : 0);
+      const ga = built ? sm(t, 40.4, 41.2) * (1 - sm(t, 46.4, 46.9)) : 0;
+      $('gas').setAttribute('opacity', ga);
+      wisps.forEach((w, i) => w.setAttribute('transform', `translate(${CX} ${CY - 8}) rotate(${i * 120 + t * 40}) scale(${0.85 + 0.15 * Math.sin(t + i)})`));
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

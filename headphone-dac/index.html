@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Headphone DAC Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put the inside of a pair of headphones together, press Run and watch numbers turn into sound: bits, the DAC chip, voltage steps, the filter, the amplifier and the speaker's coil, magnet and cone. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .trace { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-red .trace { stroke: var(--red); }
+  .f-gold .trace { stroke: var(--gold); }
+  .f-green .trace { stroke: var(--green); }
+  .lever { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; transition: stroke .3s; }
+  .f-red .lever { stroke: var(--red); }
+  .arc { fill: none; stroke: var(--gray-2); stroke-width: 5; stroke-linecap: round; transition: stroke .3s; }
+  .f-green .arc { stroke: var(--green); }
+  .sig { fill: none; stroke: var(--green); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 20 160; }
+  .digit { font-size: 18px; font-weight: 700; text-anchor: middle; }
+  .note { font-size: 20px; font-weight: 500; text-anchor: middle; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Do Headphones Turn Numbers Into Sound?",
+  "description": "Music arrives as ones and zeros and flows into a chip called a DAC. Each 1 switches on its share, 8, 4, 2 or 1, building a voltage out of tiny steps 44,100 times a second. A filter smooths the steps, an amplifier makes the wave strong, and a coil inside a magnet pushes the cone, which pushes the air.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT53S",
+  "embedUrl": "https://www.youtube.com/embed/52zkXxgZg5w",
+  "contentUrl": "https://www.youtube.com/shorts/52zkXxgZg5w"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Headphone DAC</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Headphone DAC workbench: drag the parts into place">
+      <defs>
+        <clipPath id="bitClip"><rect x="20" y="80" width="162" height="120"/></clipPath>
+      </defs>
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: the signal path, left to right ===== -->
+      <g id="context">
+        <!-- signal wire through the chain -->
+        <path class="ctx" d="M20 165 H182 M282 150 H292 M520 150 H545 M615 150 H760 M836 150 H985 V280 H548 V400"/>
+        <path class="ctx2" d="M548 400 V420 M560 280 v-6"/>
+        <path id="sigOut" class="sig" d="M836 150 H985 V280 H548 V400" opacity="0"/>
+
+        <!-- bits arriving: a square wave with its digits -->
+        <g clip-path="url(#bitClip)">
+          <g id="bitstream" data-f="bits">
+            <path id="bitWave" class="trace"/>
+            <g id="bitDigits"></g>
+          </g>
+        </g>
+
+        <!-- staircase graph (output of the DAC) -->
+        <path class="ctx" d="M296 70 V236 H522"/>
+        <path id="ticks" class="ctx2"/>
+        <g data-f="stairs"><path id="stairs" class="trace" pathLength="1" stroke-dasharray="0 1"/></g>
+
+        <!-- smooth wave after the filter, bigger wave after the amp -->
+        <g data-f="wave"><path id="wave1" class="trace" opacity="0"/></g>
+        <g data-f="wave2"><path id="wave2" class="trace" opacity="0"/></g>
+
+        <!-- inside the DAC: four switches weighted 8, 4, 2, 1 -->
+        <path class="ctx2" d="M192 192 L40 290 M272 192 L470 290" stroke-dasharray="6 6"/>
+        <rect class="ctx2" x="40" y="290" width="430" height="360" rx="12"/>
+        <text class="gauge-sub" x="426" y="314">INSIDE THE DAC</text>
+        <path class="ctx" d="M60 336 H360"/>
+        <g id="switches"></g>
+        <path class="ctx" d="M404 610 H448 M404 610 V450 M448 610 V450"/>
+        <path id="colTicks" class="ctx2"/>
+        <g data-f="column"><rect id="colFill" class="solid fill" x="405" y="610" width="42" height="0" style="stroke-width:1.5"/></g>
+        <g id="blocks" data-f="blocks"></g>
+        <text id="sumNote" class="note halo" x="230" y="430" opacity="0">8 + 2 + 1 = 11</text>
+
+        <!-- speaker: basket, spider, terminals -->
+        <path class="ctx" d="M610 392 L790 336 M610 548 L790 604"/>
+        <path class="ctx" d="M790 330 v12 h10 v-12 Z M790 598 v12 h10 v-12 Z"/>
+        <path class="ctx2" d="M690 368 L700 398 M720 358 L730 390 M690 572 L700 542 M720 582 L730 550"/>
+        <path class="ctx2" d="M640 450 l8 -8 l8 8 l8 -8 l8 8 l8 -8 M640 490 l8 8 l8 -8 l8 8 l8 -8 l8 8"/>
+        <rect class="ctx" x="540" y="398" width="16" height="10" rx="2"/>
+        <!-- sound waves leaving the cone -->
+        <g id="sound" data-f="sound"></g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts ===== -->
+      <g id="parts">
+        <g id="dac" data-f="dac">
+          <path id="dacPins" class="fine" style="stroke-width:2.5"/>
+          <rect class="solid fill" x="-40" y="-40" width="80" height="80" rx="4"/>
+          <circle class="fine" cx="-28" cy="-28" r="4"/>
+          <path class="fine" d="M-24 8 H24 M-24 18 H10"/>
+          <text class="gauge-sub" x="0" y="-4" style="fill:#000">DAC</text>
+        </g>
+
+        <g id="filter" data-f="filter">
+          <rect class="solid fill" x="-34" y="-20" width="58" height="20" rx="8" style="stroke-width:2.5"/>
+          <path class="fine" d="M-24 -20 v20 M-14 -20 v20 M4 -20 v20"/>
+          <path class="fine" d="M-46 -10 H-34 M24 -10 H45 M30 -10 V30" style="stroke-width:2.5"/>
+          <rect class="solid fill" x="16" y="30" width="28" height="7" rx="1" style="stroke-width:2"/>
+          <rect class="solid fill" x="16" y="42" width="28" height="7" rx="1" style="stroke-width:2"/>
+          <path class="fine" d="M30 49 V58 M18 58 h24 M22 63 h16 M26 68 h8" style="stroke-width:2.5"/>
+        </g>
+
+        <g id="amp" data-f="amp">
+          <path class="solid fill" d="M-26 -30 L30 0 L-26 30 Z"/>
+          <path class="fine" d="M-38 -12 H-26 M-38 12 H-26 M30 0 H40 M2 -15 V-28 M2 15 V28" style="stroke-width:2.5"/>
+          <path class="fine" d="M-20 -12 h8 M-16 -16 v8 M-20 12 h8"/>
+        </g>
+
+        <g id="magnet">
+          <path class="solid" d="M-60 -80 H-45 V-12 H35 V12 H-45 V80 H-60 Z"/>
+          <g data-f="magnet">
+            <rect class="solid fill" x="-45" y="-80" width="40" height="50" rx="2"/>
+            <rect class="solid fill" x="-45" y="30" width="40" height="50" rx="2"/>
+          </g>
+          <rect class="solid" x="-5" y="-80" width="15" height="62" rx="1"/>
+          <rect class="solid" x="-5" y="18" width="15" height="62" rx="1"/>
+          <path class="fine" d="M-30 -72 v34 M-20 -72 v34 M-30 38 v34 M-20 38 v34"/>
+          <circle class="fine" cx="-52" cy="-60" r="3"/><circle class="fine" cx="-52" cy="60" r="3"/>
+        </g>
+
+        <g id="coil">
+          <path class="solid" d="M-22 -17 H30 V-13 H-22 Z M-22 13 H30 V17 H-22 Z" style="stroke-width:1.5"/>
+          <g data-f="coil">
+            <rect class="solid fill" x="-14" y="-19" width="22" height="8" rx="1" style="stroke-width:1.5"/>
+            <rect class="solid fill" x="-14" y="11" width="22" height="8" rx="1" style="stroke-width:1.5"/>
+          </g>
+          <path class="fine" d="M-9 -19 v8 M-4 -19 v8 M1 -19 v8 M-9 11 v8 M-4 11 v8 M1 11 v8"/>
+        </g>
+
+        <g id="cone" data-f="cone">
+          <path class="solid fill" d="M0 -17 L140 -128 L146 -124 L6 -13 Z M0 17 L140 128 L146 124 L6 13 Z" style="stroke-width:2.5"/>
+          <path class="solid" d="M140 -128 Q156 -144 146 -124 M140 128 Q156 144 146 124" style="stroke-width:2.5;fill:none"/>
+          <path class="solid" d="M0 -17 Q28 0 0 17 Z" style="stroke-width:2"/>
+          <path class="fine" d="M50 -56 L56 -52 M95 -92 L101 -88 M50 56 L56 52 M95 92 L101 88"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/52zkXxgZg5w" target="_blank" rel="noopener">Watch on YouTube: How Do Headphones Turn Numbers Into Sound?</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+
+  // ---- bits: a square wave of a few 4-bit numbers (1011 first)
+  const BITS = '10110010111010011011'.split('').map(Number), BW = 18;
+  (function () {
+    let d = '', x = 0;
+    BITS.forEach((b, i) => { const y = b ? 135 : 165; d += (i ? 'L' : 'M') + `${x} ${y} L${x + BW} ${y} `; x += BW; });
+    $('bitWave').setAttribute('d', d);
+    BITS.forEach((b, i) => { const t = el('text', { class: 'digit', x: i * BW + BW / 2, y: 118 }, $('bitDigits')); t.textContent = b; });
+  })();
+
+  // ---- DAC chip pins
+  (function () {
+    let d = '';
+    for (let i = -30; i <= 30; i += 12) d += `M-50 ${i} H-40 M40 ${i} H50 M${i} -50 V-40 M${i} 40 V50 `;
+    $('dacPins').setAttribute('d', d);
+  })();
+
+  // ---- staircase: a sine sampled 24 times and rounded to 16 levels (4 bits)
+  const NS_ = 24, SX = 296, SW = 222 / NS_;
+  const lvl = (i) => Math.round(7.5 + 7 * Math.sin(2 * Math.PI * i / 16));
+  (function () {
+    let d = `M${SX} ${230 - lvl(0) * 10} `, tk = '';
+    for (let i = 0; i < NS_; i++) {
+      const y = 230 - lvl(i) * 10;
+      d += `L${SX + i * SW} ${y} L${SX + (i + 1) * SW} ${y} `;
+      tk += `M${SX + i * SW} 236 v6 `;
+    }
+    $('stairs').setAttribute('d', d);
+    $('ticks').setAttribute('d', tk);
+  })();
+  function wave(x0, x1, yc, amp, cycles, phase) {
+    let d = '';
+    for (let x = x0; x <= x1; x += 3) d += (x === x0 ? 'M' : 'L') + `${x} ${(yc - amp * Math.sin(2 * Math.PI * cycles * (x - x0) / (x1 - x0) + phase)).toFixed(1)} `;
+    return d;
+  }
+
+  // ---- the DAC's four switches and weight blocks (the video's 4-bit model)
+  const W = [8, 4, 2, 1], COLS = [100, 170, 240, 310], ON = [1, 0, 1, 1];
+  const levers = [], blocks = [];
+  (function () {
+    const sw = $('switches');
+    COLS.forEach((x, i) => {
+      const d = el('text', { class: 'digit', x, y: 322 }, sw); d.textContent = ON[i];
+      el('path', { class: 'ctx', d: `M${x} 336 V350` }, sw);
+      el('circle', { class: 'solid', cx: x, cy: 352, r: 4, style: 'stroke-width:2' }, sw);
+      el('circle', { class: 'solid', cx: x + 26, cy: 352, r: 4, style: 'stroke-width:2' }, sw);
+      const g = el('g', { 'data-f': 'switches' }, sw);
+      levers.push(el('path', { class: 'lever', d: '' }, g));
+      el('path', { class: 'ctx', d: `M${x + 26} 356 V${610 - W[i] * 10}` }, sw);
+      const lab = el('text', { class: 'gauge-sub', x: x + 26, y: 630 }, sw); lab.textContent = W[i];
+      el('path', { class: 'ctx2', d: `M${x + 2} 610 H${x + 50}` }, sw);
+      blocks.push(el('rect', { class: 'solid fill', x: x + 4, y: 610 - W[i] * 10, width: 44, height: W[i] * 10, rx: 2, style: 'stroke-width:2' }, $('blocks')));
+    });
+    let tk = '';
+    for (let v = 0; v <= 15; v++) tk += `M448 ${610 - v * 10} h${v % 5 ? 5 : 10} `;
+    $('colTicks').setAttribute('d', tk);
+  })();
+
+  // sound waves
+  const ARCS = [];
+  for (let i = 0; i < 4; i++) ARCS.push(el('path', { class: 'arc', d: '' }, $('sound')));
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 50 1000 610',
+    video: { id: '52zkXxgZg5w', start: 9.57, end: 52.9, poster: 'poster.jpg' },
+    parts: [
+      { id: 'dac',    start: [130, 820], hint: 'The DAC chip is where the ones and zeros arrive, at the start of the chain.' },
+      { id: 'filter', start: [300, 800], hint: 'The filter (a resistor and a capacitor) comes right after the voltage steps.' },
+      { id: 'amp',    start: [470, 800], hint: 'The amplifier comes after the filter, just before the wire to the speaker.' },
+      { id: 'magnet', start: [150, 985], hint: 'The magnet sits at the back of the speaker.' },
+      { id: 'coil',   start: [400, 980], hint: 'The voice coil sits in the narrow gap of the magnet.' },
+      { id: 'cone',   start: [770, 900], hint: 'The cone fixes to the front of the voice coil and opens out to the rim.' },
+    ],
+    slots: {
+      dac:    { x: 232, y: 150, accepts: ['dac'] },
+      filter: { x: 580, y: 160, accepts: ['filter'] },
+      amp:    { x: 796, y: 150, accepts: ['amp'] },
+      magnet: { x: 600, y: 470, accepts: ['magnet'] },
+      coil:   { x: 622, y: 470, accepts: ['coil'] },
+      cone:   { x: 652, y: 470, accepts: ['cone'] },
+    },
+    steps: [
+      { t: 9.57,  name: 'Bits',    label: 'Bits',    caption: 'The music arrives as ones and zeros, and flows into a chip called a DAC.', focus: { bits: 'red', dac: 'gold' } },
+      { t: 15.5,  name: 'DAC',     label: 'DAC',     caption: 'Each 1 switches on its share: 8, 4, 2 or 1.', focus: { switches: 'red', blocks: 'gold', column: 'green' } },
+      { t: 19.87, name: '1011 = 11', label: 'DAC',   caption: 'So 1011 adds up to 11.', focus: { switches: 'red', blocks: 'gold', column: 'green' } },
+      { t: 23.07, name: 'Steps',   label: 'Steps',   caption: 'A new number arrives 44,100 times a second, building a voltage out of tiny steps.', focus: { stairs: 'red' } },
+      { t: 31.2,  name: 'Filter',  label: 'Filter',  caption: 'A filter smooths the steps into a smooth wave.', focus: { filter: 'red', stairs: 'gold', wave: 'green' } },
+      { t: 34.87, name: 'Amp',     label: 'Amp',     caption: 'An amplifier makes the wave strong enough to move the speaker.', focus: { amp: 'red', wave2: 'green' } },
+      { t: 39.23, name: 'Coil',    label: 'Speaker', caption: 'The current flows through a coil inside a magnet.', focus: { coil: 'red', magnet: 'gold', sound: 'green' } },
+      { t: 42.6,  name: 'Cone',    label: 'Speaker', caption: 'The coil pushes the cone, and the cone pushes the air.', focus: { coil: 'red', magnet: 'gold', sound: 'green' } },
+      { t: 46.83, name: 'Sound',   label: 'Headphones', caption: 'Those air waves reach your ear as sound. That’s how headphones turn numbers into music.', focus: { sound: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to jump straight to it.' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      const T = live ? t : 0;
+
+      // bits flow right into the chip
+      const shift = live ? ((T - 9.57) * 40) % (BW * 4) : 0;
+      $('bitstream').setAttribute('transform', `translate(${-BW * 8 + shift} 0)`);
+
+      // switches close as their weights are spoken; the closed ones' blocks stack in the column
+      const close = [17.0, 99, 18.3, 18.9];
+      let stack = 0;
+      levers.forEach((lv, i) => {
+        const x = COLS[i], c = live ? sm(T, close[i], close[i] + 0.3) : 0;
+        const a = (-28 * (1 - c)) * Math.PI / 180;
+        lv.setAttribute('d', `M${x} 352 L${x + 26 * Math.cos(a)} ${352 + 26 * Math.sin(a)}`);
+        const b = blocks[i];
+        b.style.opacity = c > 0.5 ? 1 : 0.35;
+        if (ON[i]) {
+          const m = live ? sm(T, 20.0 + 0.4 * stack, 20.8 + 0.4 * stack) : 0;
+          const tx = (405 - (x + 4)) * m, ty = (-stack * 10) * m;
+          b.setAttribute('transform', `translate(${tx} ${ty})`);
+          stack += W[i];
+        }
+      });
+      const fill = live ? 110 * sm(T, 20.6, 21.8) : 0;
+      $('colFill').setAttribute('y', 610 - fill); $('colFill').setAttribute('height', fill);
+      $('sumNote').setAttribute('opacity', live && T >= 19.87 && T < 22.87 ? 1 : 0);
+
+      // staircase builds, the filter smooths it, the amp makes it bigger
+      const build = live ? sm(T, 23.3, 30.4) : 0;
+      $('stairs').setAttribute('stroke-dasharray', `${build} 1`);
+      const ph = live ? -T * 3 : 0;
+      $('wave1').setAttribute('opacity', live ? sm(T, 31.6, 32.4) : 0);
+      $('wave1').setAttribute('d', wave(622, 758, 150, 36, 1.5, ph));
+      const g = live ? 16 + 34 * sm(T, 35.3, 37.5) : 16;
+      $('wave2').setAttribute('opacity', live ? sm(T, 35.0, 35.6) : 0);
+      $('wave2').setAttribute('d', wave(840, 980, 150, g, 1.5, ph));
+      $('sigOut').setAttribute('opacity', live && T >= 37.2 && T < 46.8 ? 0.9 : 0);
+      $('sigOut').style.strokeDashoffset = -(T * 260) % 180;
+
+      // speaker: the coil pushes the cone in and out
+      const drive = live ? sm(T, 39.6, 40.4) : 0;
+      const dx = 7 * drive * Math.sin(T * 2 * Math.PI * 1.6);
+      cfg.moveSlot('coil', dx, 0);
+      cfg.moveSlot('cone', dx, 0);
+      ARCS.forEach((a, i) => {
+        const p = ((T * 0.8 + i / 4) % 1);
+        const x = 812 + 170 * p, h = 70 + 60 * p;
+        a.setAttribute('d', `M${x} ${470 - h} Q${x + 30} 470 ${x} ${470 + h}`);
+        a.style.opacity = live ? sm(T, 40.0, 41.0) * (1 - p) : 0;
+      });
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

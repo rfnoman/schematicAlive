@@ -1,0 +1,263 @@
+/* Schematic Alive — "build it, run it, watch it" engine.
+   One engine for every episode. An episode page supplies:
+     svg      the drawing (context lines + one <g> per draggable part, drawn at its slot position)
+     parts    [{ id, slot, start:[x,y], hint }]   id = <g id> of the part
+     slots    { name: { x, y, mirror?, accepts:[partIds] } }   x,y = where the part's origin sits when placed
+     steps    [{ t, label, caption, focus:{ key:'red'|'gold'|'green' } }]   t = seconds in the YouTube video
+     video    { id, start, end }
+     animate(t, dt, playing)   moves the machine for video time t
+*/
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const SNAP = 48;
+
+  function mount(cfg) {
+    const svg = cfg.svg;
+    const $ = (s) => document.querySelector(s);
+    const ui = { label: $('#label'), caption: $('#caption'), hint: $('#hint'), run: $('#run'), help: $('#help'), steps: $('#steps') };
+    const ghostLayer = svg.querySelector('#ghosts');
+    const placed = {};          // partId -> slotName
+    const filled = {};          // slotName -> partId
+    let mode = 'build';         // build | ready | running | done
+    let t = cfg.video.start, clockT0 = 0, clockStart = 0, lastFrame = 0, stepIdx = -1;
+    let player = null, playerReady = false, playerPlaying = false, pausedByUser = false;
+
+    // ---- parts: remember each one's placed transform, then move it to the tray
+    const parts = cfg.parts.map((p) => {
+      const el = svg.getElementById(p.id);
+      el.classList.add('part');
+      return Object.assign({ el, pos: p.start.slice() }, p);
+    });
+
+    // ---- dashed outlines where the parts belong
+    for (const [name, s] of Object.entries(cfg.slots)) {
+      const src = svg.getElementById(s.accepts[0]).cloneNode(true);
+      src.removeAttribute('id');
+      src.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+      src.setAttribute('class', 'ghost');
+      src.dataset.slot = name;
+      src.setAttribute('transform', `translate(${s.x} ${s.y})${s.mirror ? ' scale(-1 1)' : ''}`);
+      ghostLayer.appendChild(src);
+    }
+    // bigger invisible grab area, so thin parts are easy to drag with a finger
+    parts.forEach((p) => {
+      const b = p.el.getBBox(), pad = 22;
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('class', 'hit');
+      r.setAttribute('x', b.x - pad); r.setAttribute('y', b.y - pad);
+      r.setAttribute('width', b.width + 2 * pad); r.setAttribute('height', b.height + 2 * pad);
+      p.el.insertBefore(r, p.el.firstChild);
+    });
+    const ghostOf = (slot) => ghostLayer.querySelector(`[data-slot="${slot}"]`);
+
+    function setPos(p, x, y, mirror) {
+      p.pos = [x, y];
+      p.el.setAttribute('transform', `translate(${x} ${y})${mirror ? ' scale(-1 1)' : ''}`);
+    }
+    parts.forEach((p) => setPos(p, p.start[0], p.start[1]));
+
+    // ---- dragging (mouse + touch through pointer events)
+    function svgPoint(e) {
+      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      return pt.matrixTransform(svg.getScreenCTM().inverse());
+    }
+    let drag = null;
+    parts.forEach((p) => {
+      p.el.addEventListener('pointerdown', (e) => {
+        if (placed[p.id] || mode !== 'build') return;
+        e.preventDefault();
+        const q = svgPoint(e);
+        drag = { p, dx: q.x - p.pos[0], dy: q.y - p.pos[1] };
+        p.el.classList.add('dragging');
+        p.el.parentNode.appendChild(p.el);          // on top of its layer
+        svg.setPointerCapture?.(e.pointerId);
+      });
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const q = svgPoint(e);
+      setPos(drag.p, q.x - drag.dx, q.y - drag.dy);
+      // light up the outline it would snap to
+      ghostLayer.querySelectorAll('.ghost').forEach((g) => g.style.opacity = '');
+      const s = nearestSlot(drag.p, true);
+      if (s) ghostOf(s).style.opacity = '0.2';
+    });
+    const endDrag = () => {
+      if (!drag) return;
+      const p = drag.p; drag = null;
+      p.el.classList.remove('dragging');
+      ghostLayer.querySelectorAll('.ghost').forEach((g) => g.style.opacity = '');
+      const ok = nearestSlot(p, true);
+      if (ok) return place(p, ok);
+      const wrong = nearestSlot(p, false);
+      if (wrong) {
+        ui.hint.textContent = p.hint;
+        p.el.classList.add('shake');
+        setTimeout(() => { p.el.classList.remove('shake'); setPos(p, p.start[0], p.start[1]); }, 360);
+      }
+    };
+    svg.addEventListener('pointerup', endDrag);
+    svg.addEventListener('pointercancel', endDrag);
+
+    function nearestSlot(p, mustAccept) {
+      let best = null, bd = SNAP;
+      for (const [name, s] of Object.entries(cfg.slots)) {
+        if (filled[name]) continue;
+        if (mustAccept !== s.accepts.includes(p.id)) continue;
+        const d = Math.hypot(p.pos[0] - s.x, p.pos[1] - s.y);
+        if (d < bd) { bd = d; best = name; }
+      }
+      return best;
+    }
+
+    function place(p, slot) {
+      const s = cfg.slots[slot];
+      placed[p.id] = slot; filled[slot] = p.id;
+      p.slotPos = { x: s.x, y: s.y, mirror: !!s.mirror };
+      setPos(p, s.x, s.y, s.mirror);
+      p.el.classList.add('placed');
+      ghostOf(slot).style.display = 'none';
+      ui.hint.textContent = '';
+      updateBuild();
+    }
+
+    function updateBuild() {
+      const left = parts.length - Object.keys(placed).length;
+      if (left > 0) {
+        ui.label.textContent = 'Build it';
+        ui.caption.textContent = `Drag the ${left === parts.length ? left : left + ' remaining'} part${left === 1 ? '' : 's'} into the dashed outlines.`;
+        return;
+      }
+      mode = 'ready';
+      if (cfg.builtViewBox) { svg.setAttribute('viewBox', cfg.builtViewBox); svg.querySelector('#tray')?.setAttribute('display', 'none'); }
+      ui.label.textContent = 'Ready';
+      ui.caption.textContent = 'It’s built! Press Run and watch it work.';
+      ui.run.disabled = false; ui.help.disabled = true;
+      ui.steps.querySelectorAll('button').forEach((b) => b.disabled = false);
+    }
+
+    ui.help.addEventListener('click', () => {
+      for (const p of parts) {
+        if (placed[p.id]) continue;
+        const slot = Object.keys(cfg.slots).find((n) => !filled[n] && cfg.slots[n].accepts.includes(p.id));
+        place(p, slot);
+      }
+    });
+
+    // ---- part positions for the animation (episode moves parts by offsets from their slot)
+    // move / turn a placed part relative to its slot: rot in degrees about the part's own origin
+    cfg.moveSlot = (slot, dx = 0, dy = 0, rot = 0) => {
+      const p = parts.find((q) => q.id === filled[slot]);
+      if (!p || !p.slotPos) return;
+      p.el.setAttribute('transform', `translate(${p.slotPos.x + dx} ${p.slotPos.y + dy})${rot ? ` rotate(${rot})` : ''}${p.slotPos.mirror ? ' scale(-1 1)' : ''}`);
+    };
+    cfg.isPlaced = (slot) => !!filled[slot];
+    cfg.svgPoint = svgPoint;
+
+    // ---- focus colours
+    function focus(map) {
+      svg.querySelectorAll('[data-f]').forEach((el) => {
+        el.classList.remove('f-red', 'f-gold', 'f-green');
+        const c = map && map[el.dataset.f];
+        if (c) el.classList.add('f-' + c);
+      });
+    }
+
+    // ---- step list
+    cfg.steps.forEach((s, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.disabled = true;
+      b.innerHTML = `<span>${s.name || s.label}</span><span>${fmt(s.t)}</span>`;
+      b.addEventListener('click', () => start(s.t));
+      li.appendChild(b); ui.steps.appendChild(li);
+    });
+    function fmt(s) { s = Math.floor(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+
+    function showStep(i) {
+      if (i === stepIdx) return;
+      stepIdx = i;
+      const s = cfg.steps[i];
+      ui.steps.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
+      if (!s) return;
+      ui.label.textContent = s.label;
+      ui.caption.textContent = s.caption;
+      focus(s.focus);
+    }
+
+    // ---- run: the video and the drawing play together
+    ui.run.addEventListener('click', () => start(cfg.video.start));
+    function start(from) {
+      if (mode === 'build') return;
+      mode = 'running'; pausedByUser = false;
+      t = from; clockStart = from; clockT0 = performance.now();
+      stepIdx = -1; ui.hint.textContent = '';
+      ui.run.textContent = 'Run again';
+      if (playerReady) { player.seekTo(from, true); player.playVideo(); }
+    }
+
+    function frame(now) {
+      const dt = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
+      lastFrame = now;
+      if (mode === 'running') {
+        if (playerReady && playerPlaying && isNaN(at)) {
+          t = player.getCurrentTime(); clockStart = t; clockT0 = now;
+        } else if (!pausedByUser) {
+          t = clockStart + (now - clockT0) / 1000;
+        }
+        let i = -1;
+        cfg.steps.forEach((s, j) => { if (t >= s.t) i = j; });
+        showStep(i);
+        if (t >= cfg.video.end) {
+          mode = 'done';
+          ui.label.textContent = cfg.outro.label;
+          ui.caption.textContent = cfg.outro.caption;
+          focus(null);
+          ui.steps.querySelectorAll('button').forEach((b) => b.classList.remove('on'));
+        }
+      }
+      cfg.animate(t, mode === 'running' && !pausedByUser ? dt : 0, mode);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    updateBuild();
+
+    // test mode: page.html?at=15 builds it and freezes the drawing at video time 15 s
+    const at = parseFloat(new URLSearchParams(location.search).get('at'));
+    if (!isNaN(at)) { ui.help.click(); mode = 'running'; t = at; clockStart = at; pausedByUser = true; }
+
+    // ---- YouTube player (falls back to a thumbnail + link if it can't load)
+    const box = $('#video');
+    window.onYouTubeIframeAPIReady = () => {
+      player = new YT.Player('player', {
+        videoId: cfg.video.id,
+        playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onReady: () => { playerReady = true; box.querySelector('.fallback')?.remove(); if (mode === 'running') { player.seekTo(t, true); player.playVideo(); } },
+          onError: (e) => { console.warn('youtube-error', e.data); playerReady = false; fallback(); },
+          onStateChange: (e) => {
+            playerPlaying = e.data === 1;
+            if (e.data === 2 && mode === 'running') { pausedByUser = true; }
+            if (e.data === 1) {
+              pausedByUser = false;
+              // pressing play on the video itself also runs the drawing, once it's built
+              if (mode === 'ready' || mode === 'done') { mode = 'running'; stepIdx = -1; ui.run.textContent = 'Run again'; }
+            }
+          },
+        },
+      });
+    };
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.onerror = fallback;
+    document.head.appendChild(tag);
+    setTimeout(() => { if (!playerReady) fallback(); }, 15000);
+    function fallback() {
+      if (playerReady || box.querySelector('.fallback')) return;
+      box.insertAdjacentHTML('beforeend', `<a class="fallback" href="https://youtube.com/shorts/${cfg.video.id}" target="_blank" rel="noopener">
+        <img src="${cfg.video.poster}" alt=""><span>Watch the video on YouTube</span></a>`);
+    }
+  }
+
+  window.SchematicPlay = { mount };
+})();

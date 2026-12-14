@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Gearbox Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a two-speed car gearbox together, press Run and watch first gear and top gear: a small gear turns a big one, and a sliding collar locks the chosen gear to the shaft. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Why Does a Car Need Gears?",
+  "description": "An engine is strong only in a narrow range of speeds. In first gear a small gear turns a big one, so the wheels turn slowly with lots of force. In top gear the gears are closer in size and the wheels turn fast. A sliding collar locks a different gear to the shaft.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT35S",
+  "embedUrl": "https://www.youtube.com/embed/7bW9lySFfNQ",
+  "contentUrl": "https://www.youtube.com/shorts/7bW9lySFfNQ"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Gearbox</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Gearbox workbench: drag the gears and the collar into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: casing, shafts, selector fork, speed dials ===== -->
+      <g id="context">
+        <!-- casing, cut open -->
+        <rect class="ctx2" x="140" y="118" width="740" height="452" rx="18"/>
+        <path class="ctx2" d="M140 150 h-14 v390 h14 M880 150 h14 v390 h-14"/>
+        <circle class="ctx2" cx="156" cy="134" r="5"/><circle class="ctx2" cx="864" cy="134" r="5"/>
+        <circle class="ctx2" cx="156" cy="554" r="5"/><circle class="ctx2" cx="864" cy="554" r="5"/>
+
+        <!-- input shaft (from the engine, through the clutch) -->
+        <rect class="solid" x="40" y="219" width="870" height="22" rx="5"/>
+        <path id="inMarks" class="fine"/>
+        <rect class="ctx" x="128" y="208" width="24" height="44" rx="3"/>
+        <rect class="ctx" x="868" y="208" width="24" height="44" rx="3"/>
+        <text class="gauge-sub" x="80" y="200">FROM THE ENGINE</text>
+
+        <!-- output shaft (to the wheels) -->
+        <g data-f="out">
+          <rect class="solid fill" x="150" y="393" width="840" height="24" rx="5"/>
+        </g>
+        <path class="fine" d="M372 393 V417 M630 393 V417"/>
+        <path id="outMarks" class="fine"/>
+        <rect class="ctx" x="128" y="383" width="24" height="44" rx="3"/>
+        <rect class="ctx" x="868" y="383" width="24" height="44" rx="3"/>
+        <text class="gauge-sub" x="930" y="380">TO THE WHEELS</text>
+
+        <!-- selector rod and fork (the fork rides in the collar's groove) -->
+        <rect class="ctx" x="320" y="548" width="380" height="12" rx="4"/>
+        <g id="fork">
+          <path class="ctx" d="M494 548 V452 M506 548 V452 M482 452 H518"/>
+          <path class="ctx" d="M488 452 V440 M512 452 V440"/>
+          <rect class="ctx" x="486" y="540" width="28" height="22" rx="3"/>
+        </g>
+
+        <!-- speed dials -->
+        <path class="ctx" d="M354 650 A46 46 0 0 1 446 650"/>
+        <path class="ctx2" d="M389 608 A46 46 0 0 1 425 611" style="stroke-width:7"/>
+        <line id="engNeedle" x1="400" y1="650" x2="400" y2="612" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="400" cy="650" r="6" class="solid"/>
+        <text class="gauge-sub" x="400" y="676">ENGINE</text>
+        <path class="ctx" d="M554 650 A46 46 0 0 1 646 650"/>
+        <line id="wheelNeedle" class="stroke-focus" data-f="out" x1="600" y1="650" x2="562" y2="650" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="600" cy="650" r="6" class="solid"/>
+        <text class="gauge-sub" x="600" y="676">WHEELS</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts (drawn by the script around their own centres) ===== -->
+      <g id="parts">
+        <g id="big1" data-f="big1"></g>
+        <g id="big2" data-f="big2"></g>
+        <g id="small1" data-f="small1"></g>
+        <g id="small2" data-f="small2"></g>
+        <g id="collar" data-f="collar">
+          <rect class="solid" x="-31" y="-26" width="62" height="52" rx="4"/>
+          <rect class="solid fill" x="-25" y="-36" width="50" height="72" rx="5"/>
+          <rect x="-8" y="-38" width="16" height="76" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <path class="fine" d="M-20 -30 v60 M20 -30 v60"/>
+          <path class="dark" d="M-31 -22 h-7 v10 h7 Z M-31 12 h-7 v10 h7 Z M31 -22 h7 v10 h-7 Z M31 12 h7 v10 h-7 Z"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/7bW9lySFfNQ" target="_blank" rel="noopener">Watch on YouTube: Why Does a Car Need Gears?</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+  // Two gear pairs with one tooth size (pitch 31.4 px): radius = 5 px per tooth.
+  // Both pairs span the same 175 px between the shafts, as they must.
+  const IN_Y = 230, OUT_Y = 405, W = 22;
+  const G = {
+    small1: { r: 50,  n: 10, x: 300, y: IN_Y },
+    big1:   { r: 125, n: 25, x: 300, y: OUT_Y, dog: 1 },
+    small2: { r: 80,  n: 16, x: 700, y: IN_Y },
+    big2:   { r: 95,  n: 19, x: 700, y: OUT_Y, dog: -1 },
+  };
+
+  // a spur gear seen edge-on: outer rim, root lines, hub, dog teeth for the collar
+  function drawGear(id) {
+    const g = G[id], R = g.r + 7, r0 = g.r - 6;
+    let s = `<rect class="solid fill" x="${-W}" y="${-R}" width="${2 * W}" height="${2 * R}" rx="3"/>`;
+    s += `<path class="fine" d="M${-W} ${-r0} H${W} M${-W} ${r0} H${W}"/>`;
+    s += `<path id="t_${id}" class="fine"/>`;
+    if (g.dog) {
+      const d = g.dog;
+      s += `<rect class="solid" x="${d > 0 ? W : -W - 14}" y="-30" width="14" height="60" rx="2"/>`;
+      s += `<path class="dark" d="M${d * (W + 14)} -24 h${d * 6} v10 h${-d * 6} Z M${d * (W + 14)} 14 h${d * 6} v10 h${-d * 6} Z"/>`;
+    }
+    s += `<rect class="solid" x="${-W - 6}" y="-22" width="${2 * W + 12}" height="44" rx="4"/>`;
+    s += `<path class="fine" d="M${-W - 6} -8 H${W + 6} M${-W - 6} 8 H${W + 6}"/>`;
+    $(id).innerHTML = s;
+  }
+  // teeth on the near half: each visible tooth is a band whose width follows the curve
+  function teeth(id, ang) {
+    const g = G[id], tw = Math.PI * g.r / g.n * 0.5;
+    let d = '';
+    for (let k = 0; k < g.n; k++) {
+      const a = ang + 2 * Math.PI * k / g.n, c = Math.cos(a);
+      if (c < 0.08) continue;
+      const y = g.r * Math.sin(a), h = tw * c;
+      d += `M${-W} ${(y - h).toFixed(1)} H${W} M${-W} ${(y + h).toFixed(1)} H${W} `;
+    }
+    $('t_' + id).setAttribute('d', d);
+  }
+  function shaftMarks(el, y, x0, x1, ang) {
+    let d = '';
+    for (let k = 0; k < 6; k++) {
+      const a = ang + k * Math.PI / 3;
+      if (Math.cos(a) < 0.1) continue;
+      const yy = y + 9 * Math.sin(a);
+      for (let x = x0; x < x1; x += 120) d += `M${x} ${yy.toFixed(1)} h18 `;
+    }
+    $(el).setAttribute('d', d);
+  }
+  Object.keys(G).forEach((id) => { drawGear(id); teeth(id, 0.3); });
+
+  const WIN = 1.4;                     // input shaft, rad/s (the video is shown 30 times slower)
+  const C_N = 500, C_1 = 362, C_TOP = 639;
+  let outPhase = 0;
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 30 1000 660',
+    video: { id: '7bW9lySFfNQ', start: 3.93, end: 34.2, poster: 'poster.jpg' },
+    parts: [
+      { id: 'big1',   start: [130, 885], hint: 'The big first gear sits on the lower shaft, under the small gear on the left.' },
+      { id: 'big2',   start: [300, 885], hint: 'The big top gear sits on the lower shaft, under the bigger of the two small gears.' },
+      { id: 'small2', start: [470, 885], hint: 'Each small gear sits on the upper shaft, above the big gear it turns.' },
+      { id: 'small1', start: [640, 885], hint: 'Each small gear sits on the upper shaft, above the big gear it turns.' },
+      { id: 'collar', start: [840, 885], hint: 'The collar slides on the lower shaft, between the two big gears.' },
+    ],
+    slots: {
+      small1: { x: 300, y: IN_Y,  accepts: ['small1'] },
+      big1:   { x: 300, y: OUT_Y, accepts: ['big1'] },
+      small2: { x: 700, y: IN_Y,  accepts: ['small2'] },
+      big2:   { x: 700, y: OUT_Y, accepts: ['big2'] },
+      collar: { x: C_N, y: OUT_Y, accepts: ['collar'] },
+    },
+    steps: [
+      { t: 3.93,  name: 'Gears',      label: 'Gears',      caption: 'An engine is strong only in a narrow range of speeds. Gears let the wheels turn slow or fast.', focus: { out: 'green' } },
+      { t: 11.23, name: 'First gear', label: 'First gear', caption: 'In first gear, a small gear turns a big one.', focus: { big1: 'red', small1: 'gold', out: 'green' } },
+      { t: 14.7,  name: 'Slow',       label: 'First gear', caption: 'The wheels turn slowly, but with lots of force to get moving.', focus: { big1: 'red', small1: 'gold', out: 'green' } },
+      { t: 19.13, name: 'Top gear',   label: 'Top gear',   caption: 'In top gear, the gears are closer in size. The wheels turn fast for cruising.', focus: { big2: 'red', small2: 'gold', out: 'green' } },
+      { t: 25.0,  name: 'Shifting',   label: 'Shifting',   caption: 'To change gear, a sliding collar locks a different gear to the shaft.', focus: { collar: 'red', out: 'green' } },
+      { t: 31.0,  name: 'Gearbox',    label: 'Gearbox',    caption: 'That’s how a gearbox works.', focus: { out: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. Want to see every system inside a car? Watch the full video!' },
+
+    animate(t, dt, mode) {
+      const run = mode !== 'build';
+      // collar: neutral, into first, across to top, then back and forth while shifting is explained
+      let cx = C_N;
+      if (run) {
+        cx += (C_1 - C_N) * sm(t, 10.6, 11.4);
+        cx += (C_TOP - C_1) * sm(t, 18.7, 19.7);
+        cx += (C_1 - C_TOP) * sm(t, 25.5, 26.5);
+        cx += (C_TOP - C_1) * sm(t, 27.6, 28.6);
+      }
+      cfg.moveSlot('collar', cx - C_N, 0);
+      $('fork').setAttribute('transform', `translate(${cx - C_N} 0)`);
+
+      // gears: every pair is always in mesh, the big gears turn the other way, slower by the size ratio
+      const aIn = WIN * t;
+      teeth('small1', aIn); teeth('small2', aIn);
+      const w1 = WIN * G.small1.r / G.big1.r, w2 = WIN * G.small2.r / G.big2.r;
+      teeth('big1', -w1 * t); teeth('big2', -w2 * t);
+      shaftMarks('inMarks', IN_Y, 60, 900, aIn);
+
+      // only the gear the collar locks turns the output shaft
+      const e1 = 1 - sm(Math.abs(cx - C_1), 4, 30);
+      const e2 = 1 - sm(Math.abs(cx - C_TOP), 4, 30);
+      const placed = cfg.isPlaced('collar') && cfg.isPlaced('big1') && cfg.isPlaced('big2') && cfg.isPlaced('small1') && cfg.isPlaced('small2');
+      const wOut = placed ? e1 * w1 + e2 * w2 : 0;
+      outPhase -= wOut * dt;
+      shaftMarks('outMarks', OUT_Y, 170, 990, outPhase);
+
+      // dials: engine stays in its strong range; the wheels' speed follows the gear
+      const ga = (v) => Math.PI * (1 - v);
+      const ev = run ? 0.62 + 0.03 * Math.sin(t * 2.1) : 0;
+      $('engNeedle').setAttribute('x2', 400 + 38 * Math.cos(ga(ev)));
+      $('engNeedle').setAttribute('y2', 650 - 38 * Math.sin(ga(ev)));
+      const wv = Math.min(1, wOut / WIN);
+      $('wheelNeedle').setAttribute('x2', 600 + 38 * Math.cos(ga(wv)));
+      $('wheelNeedle').setAttribute('y2', 650 - 38 * Math.sin(ga(wv)));
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

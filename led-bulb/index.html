@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an LED Bulb Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put an LED bulb together, flip the switch and watch where its light comes from: the driver, the ring of LED chips, electrons falling into holes, the yellow coating and the cooling fins. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wire { fill: none; stroke: var(--gray-1); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-gold .wire, .f-gold .trk { stroke: var(--gold); }
+  .trk { fill: none; stroke: var(--gray-1); stroke-width: 3; transition: stroke .3s; }
+  .glass-o { fill: none; stroke: var(--ink); stroke-width: 10; }
+  .glass-i { fill: none; stroke: var(--gray-3); stroke-width: 6; }
+  .sig { fill: none; stroke: var(--green); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 12 30; }
+  .ray { fill: none; stroke: var(--gray-2); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-green .ray { stroke: var(--green); }
+  .wave { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .hole { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
+  .note { font-size: 17px; font-weight: 500; fill: var(--ink); text-anchor: middle; }
+  .box { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Where Does an LED Bulb's Light Come From?",
+  "description": "Power from the wall flips back and forth, but an LED only works one way, so the driver turns it into a steady one-way flow. In each tiny chip an electron falls into a hole and lets go of a flash of blue light, and a yellow coating makes the mix look white.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT59S",
+  "embedUrl": "https://www.youtube.com/embed/Zc_oEjiVLF8",
+  "contentUrl": "https://www.youtube.com/shorts/Zc_oEjiVLF8"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">LED Bulb</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="LED bulb workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: lamp socket, switch, wires, close-up windows ===== -->
+      <g id="context">
+        <path class="ctx" d="M345 395 V560 H455 V395 M352 395 V553 H448 V395"/>
+        <path class="ctx2" d="M345 410 h110 M345 425 h110"/>
+        <path class="ctx" d="M378 560 V592 M422 560 V592"/>
+        <rect class="ctx" x="290" y="592" width="220" height="18" rx="4"/>
+        <circle class="ctx2" cx="310" cy="601" r="4"/><circle class="ctx2" cx="490" cy="601" r="4"/>
+        <rect class="ctx" x="480" y="490" width="100" height="60" rx="6"/>
+        <circle class="ctx2" cx="490" cy="500" r="3"/><circle class="ctx2" cx="570" cy="540" r="3"/>
+        <text class="gauge-sub" x="530" y="568">SWITCH</text>
+
+        <g data-f="wires">
+          <path class="wire" d="M40 625 H605 V520 H555"/>
+          <path class="wire" d="M500 520 H470 V575 H400 V492"/>
+          <path class="wire" d="M40 645 H330 V450 H360"/>
+        </g>
+        <path class="ctx2" d="M40 615 V655"/>
+        <text class="gauge-sub" x="92" y="610">FROM THE WALL</text>
+        <circle class="solid" cx="500" cy="520" r="6"/>
+        <circle class="solid" cx="555" cy="520" r="6"/>
+
+        <!-- light and heat leaving the bulb -->
+        <g id="rays" data-f="light" opacity="0"></g>
+        <g id="heat" data-f="heatflow" opacity="0">
+          <path class="motion" d="M282 300 q-12 -8 -24 0 t-24 0 l8 -8 M234 300 l8 8"/>
+          <path class="motion" d="M292 345 q-12 -8 -24 0 t-24 0 l8 -8 M244 345 l8 8"/>
+          <path class="motion" d="M518 300 q12 -8 24 0 t24 0 l-8 -8 M566 300 l-8 8"/>
+          <path class="motion" d="M508 345 q12 -8 24 0 t24 0 l-8 -8 M556 345 l-8 8"/>
+        </g>
+
+        <!-- the driver: wave in, flat line out -->
+        <g id="graphs" data-f="current" opacity="0">
+          <path class="ctx2" d="M600 175 L440 330 M600 255 L440 330"/>
+          <rect class="box" x="600" y="110" width="150" height="110" rx="6"/>
+          <rect class="box" x="790" y="110" width="150" height="110" rx="6"/>
+          <path class="ctx2" d="M612 165 H738 M802 165 H928"/>
+          <path id="acWave" class="wave" style="stroke-width:4"/>
+          <path class="wave" style="stroke-width:4" d="M802 140 H928"/>
+          <path class="fine" d="M752 165 h30 l-8 -6 M782 165 l-8 6"/>
+          <text class="gauge-sub" x="675" y="245">IN: BACK AND FORTH</text>
+          <text class="gauge-sub" x="865" y="245">OUT: ONE WAY</text>
+        </g>
+
+        <!-- close-up window: the LED board from above, then one chip -->
+        <g id="win" opacity="0">
+          <path class="ctx2" d="M505 236 L660 120 M505 242 L660 400"/>
+          <rect class="box" x="660" y="60" width="320" height="380" rx="10"/>
+          <g id="boardTop">
+            <circle class="solid" cx="820" cy="250" r="125"/>
+            <circle class="fine" cx="820" cy="250" r="22"/>
+            <circle class="fine" cx="760" cy="200" r="6"/><circle class="fine" cx="880" cy="300" r="6"/>
+            <g data-f="track"><circle class="trk" cx="820" cy="250" r="88"/></g>
+            <circle id="ringPulse" class="sig" cx="820" cy="250" r="88" data-f="current"/>
+            <g id="ringChips" data-f="chips"></g>
+            <text class="gauge-sub" x="820" y="415">LED BOARD FROM ABOVE</text>
+          </g>
+          <g id="chipBig">
+            <g id="coat" data-f="phosphor"><path class="solid fill" d="M700 168 Q820 140 940 168 V196 H700 Z"/></g>
+            <g data-f="pn">
+              <rect class="solid fill" x="700" y="196" width="240" height="56"/>
+              <rect class="solid fill" x="700" y="268" width="240" height="56"/>
+            </g>
+            <g data-f="active"><rect class="solid fill" x="700" y="252" width="240" height="16"/></g>
+            <rect class="dark" x="690" y="324" width="260" height="22" rx="3"/>
+            <path class="fine" d="M720 324 v22 M780 324 v22 M840 324 v22 M900 324 v22"/>
+            <path class="fine" d="M700 196 C680 196 676 230 676 330 M940 324 C964 324 964 280 964 230"/>
+            <text id="noteP" class="note" x="820" y="245">p-layer: holes</text>
+            <text id="noteN" class="note" x="820" y="317">n-layer: electrons</text>
+            <g id="holes"></g>
+            <g id="elecs" data-f="electrons"></g>
+            <g id="photons" data-f="light"></g>
+            <text id="noteMix" class="note" x="820" y="85">blue + yellow = white</text>
+            <text class="gauge-sub" x="820" y="380">ONE CHIP, HUGELY ENLARGED</text>
+          </g>
+        </g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts (drawn in place, shifted to their own origin) ===== -->
+      <g id="parts">
+        <g id="base">
+          <g transform="translate(-400 -445)">
+            <path id="shellPath" class="solid"/>
+            <path class="fine" d="M370 405 h60"/>
+            <rect class="dark" x="375" y="470" width="50" height="14" rx="3"/>
+            <rect class="solid" x="391" y="482" width="18" height="10" rx="4" style="stroke-width:2"/>
+          </g>
+        </g>
+
+        <g id="sink" data-f="sink">
+          <g transform="translate(-400 -320)">
+            <path class="solid fill" d="M296 246 H318 L356 400 H338 Z"/>
+            <path class="solid fill" d="M504 246 H482 L444 400 H462 Z"/>
+            <path id="fins" class="solid fill" style="stroke-width:2"/>
+            <path class="fine" d="M318 252 H482"/>
+            <circle class="fine" cx="330" cy="290" r="3"/><circle class="fine" cx="470" cy="290" r="3"/>
+          </g>
+        </g>
+
+        <g id="driver">
+          <g transform="translate(-400 -330)">
+            <rect class="solid" x="396" y="262" width="9" height="134" rx="2" style="stroke-width:2"/>
+            <path class="fine" d="M400 270 V390" style="stroke:#6E6E6E"/>
+            <g data-f="dparts">
+              <rect class="solid fill" x="366" y="272" width="28" height="48" rx="5" style="stroke-width:2"/>
+              <path class="fine" d="M366 280 h28 M380 272 v-6"/>
+              <rect class="solid fill" x="370" y="334" width="24" height="30" rx="4" style="stroke-width:2"/>
+              <path class="fine" d="M374 338 l16 6 M374 346 l16 6 M374 354 l16 6"/>
+            </g>
+            <g data-f="driver"><rect class="solid fill" x="407" y="296" width="20" height="34" rx="2" style="stroke-width:2"/></g>
+            <path class="fine" d="M427 302 h5 M427 310 h5 M427 318 h5 M427 326 h5"/>
+            <rect class="dark" x="407" y="346" width="12" height="20" rx="2"/>
+          </g>
+        </g>
+
+        <g id="board">
+          <g transform="translate(-400 -239)">
+            <rect class="solid" x="300" y="232" width="200" height="14" rx="2" style="stroke-width:2.5"/>
+            <g data-f="track"><path class="trk" d="M306 232 H494"/></g>
+            <g id="sideChips" data-f="chips"></g>
+            <circle class="fine" cx="400" cy="239" r="3"/>
+          </g>
+        </g>
+
+        <g id="dome">
+          <g transform="translate(-400 -150)">
+            <path class="glass-o" d="M302 236 C298 140 340 72 400 72 C460 72 502 140 498 236"/>
+            <path class="glass-i" d="M302 236 C298 140 340 72 400 72 C460 72 502 140 498 236"/>
+            <path class="fine" d="M330 140 Q345 105 375 92" style="stroke:#BFBFBF;stroke-width:3"/>
+          </g>
+        </g>
+
+        <g id="lever" data-f="lever">
+          <rect class="solid fill" x="-4" y="-5" width="60" height="10" rx="4" style="stroke-width:2"/>
+          <rect class="solid fill" x="40" y="-30" width="10" height="26" rx="3" style="stroke-width:2"/>
+          <circle class="solid fill" cx="45" cy="-34" r="8" style="stroke-width:2"/>
+          <path class="fine" d="M41 -37 h8 M41 -32 h8"/>
+          <circle cx="0" cy="0" r="3" fill="#000"/>
+        </g>
+      </g>
+
+      <g id="over">
+        <path id="pulseAC" class="sig" opacity="0" d="M40 625 H605 V520 H555 L500 520 H470 V575 H400 V470 V396"/>
+        <path id="pulseDC" class="sig" opacity="0" d="M400 396 V262 L320 232 H480 L400 262"/>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/Zc_oEjiVLF8" target="_blank" rel="noopener">Watch on YouTube: Where Does an LED Bulb's Light Come From?</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const wave = (x0, y0, len, lam, amp, ph) => { let d = ''; for (let u = 0; u <= len; u += 2) d += (d ? ' L' : 'M') + (x0 + amp * Math.sin((u / lam + ph) * 2 * Math.PI)).toFixed(1) + ' ' + (y0 - u).toFixed(1); return d; };
+
+  (function draw() {
+    let sh = 'M360 400 H440';
+    for (let y = 400; y < 470; y += 14) sh += ` Q448 ${y + 7} 440 ${y + 14}`;
+    sh += ' H360';
+    for (let y = 470; y > 400; y -= 14) sh += ` Q352 ${y - 7} 360 ${y - 14}`;
+    $('shellPath').setAttribute('d', sh + ' Z');
+    // cooling fins on both sides of the housing
+    let f = '';
+    for (let k = 0; k < 6; k++) {
+      const y = 262 + k * 23, xl = 296 + (y - 246) * 42 / 154 - 2, xr = 504 - (y - 246) * 42 / 154 + 2;
+      f += `M${xl} ${y} h-14 v10 h${14 + 2} Z M${xr} ${y} h14 v10 h${-14 - 2} Z `;
+    }
+    $('fins').setAttribute('d', f);
+    // chips seen from the side (a ring, so they sit at different spots along the board)
+    [314, 340, 372, 428, 460, 486].forEach((x) => {
+      el($('sideChips'), 'rect', { class: 'solid fill', x: x - 8, y: 223, width: 16, height: 9, rx: 1.5, style: 'stroke-width:1.8' });
+    });
+    // ring of ten chips seen from above
+    for (let i = 0; i < 10; i++) {
+      const a = i * 36, x = 820 + 88 * Math.cos(a * Math.PI / 180), y = 250 + 88 * Math.sin(a * Math.PI / 180);
+      el($('ringChips'), 'rect', { class: 'solid fill', x: -13, y: -9, width: 26, height: 18, rx: 2, style: 'stroke-width:2', transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a + 90})` });
+    }
+    for (let i = 0; i < 14; i++) {
+      const a = (-180 + i * 180 / 13) * Math.PI / 180;
+      el($('rays'), 'path', { class: 'ray', d: `M${400 + 130 * Math.cos(a)} ${160 + 115 * Math.sin(a)} L${400 + 152 * Math.cos(a)} ${160 + 135 * Math.sin(a)}` });
+    }
+    for (let i = 0; i < 5; i++) el($('holes'), 'circle', { class: 'hole', r: 7 });
+    for (let i = 0; i < 5; i++) el($('elecs'), 'path', { class: 'ray', style: 'stroke-width:4' });
+    for (let i = 0; i < 6; i++) el($('photons'), 'path', { class: 'wave' });
+  })();
+  const holes = [...$('holes').children], elecs = [...$('elecs').children], photons = [...$('photons').children];
+  const HX = [730, 775, 820, 865, 910];
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 620',
+    video: { id: 'Zc_oEjiVLF8', start: 12.1, end: 58.9, poster: 'poster.jpg' },
+    parts: [
+      { id: 'dome',   start: [160, 920], hint: 'The frosted dome sits on top, over the LED board.' },
+      { id: 'board',  start: [440, 775], hint: 'The LED board sits on top of the metal housing, under the dome.' },
+      { id: 'sink',   start: [440, 930], hint: 'The finned metal housing sits on the screw base.' },
+      { id: 'driver', start: [680, 900], hint: 'The driver board stands inside the housing.' },
+      { id: 'base',   start: [830, 950], hint: 'The screw base goes into the lamp socket.' },
+      { id: 'lever',  start: [830, 790], hint: 'The switch lever goes in the switch box, beside the socket.' },
+    ],
+    slots: {
+      dome:   { x: 400, y: 150, accepts: ['dome'] },
+      board:  { x: 400, y: 239, accepts: ['board'] },
+      sink:   { x: 400, y: 320, accepts: ['sink'] },
+      driver: { x: 400, y: 330, accepts: ['driver'] },
+      base:   { x: 400, y: 445, accepts: ['base'] },
+      lever:  { x: 500, y: 520, accepts: ['lever'] },
+    },
+    steps: [
+      { t: 12.1, name: 'Switch',   label: 'Power',   caption: 'Flip the switch.', focus: { lever: 'red', wires: 'gold', current: 'green' } },
+      { t: 13.6, name: 'AC',       label: 'Power',   caption: 'Power from the wall flips back and forth, 50 or 60 times a second.', focus: { lever: 'red', wires: 'gold', current: 'green' } },
+      { t: 18.4, name: 'Driver',   label: 'Driver',  caption: 'But an LED only works one way. So the driver turns it into a steady one-way flow.', focus: { driver: 'red', dparts: 'gold', current: 'green' } },
+      { t: 25.3, name: 'Chips',    label: 'Chips',   caption: 'That flow races through a ring of tiny chips.', focus: { chips: 'red', track: 'gold', current: 'green' } },
+      { t: 29.1, name: 'Layers',   label: 'Layers',  caption: 'Each chip is a crystal sandwich. One layer has extra electrons. The other has holes.', focus: { active: 'red', pn: 'gold' } },
+      { t: 35.9, name: 'Secret',   label: 'Light',   caption: 'Here’s the secret. An electron falls into a hole and lets go of a flash of blue light.', focus: { active: 'red', electrons: 'green', light: 'green' } },
+      { t: 42.3, name: 'Coating',  label: 'Coating', caption: 'But blue isn’t white. A yellow coating turns some blue to yellow, and the mix looks white.', focus: { phosphor: 'red', pn: 'gold', light: 'green' } },
+      { t: 48.5, name: 'Cooling',  label: 'Cooling', caption: 'A little heat is left. Metal fins carry it away.', focus: { sink: 'red', chips: 'gold', heatflow: 'green' } },
+      { t: 52.3, name: 'Light',    label: 'LED bulb', caption: 'No hot wire. Just a quarter of the power. That’s how an LED bulb makes light.', focus: { light: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to follow the electricity once more.' },
+
+    animate(t, dt, mode) {
+      const built = mode !== 'build';
+      const close = built ? sm(t, 12.5, 13.1) : 1;
+      cfg.moveSlot('lever', 0, 0, -35 * (1 - close));
+
+      // AC: pulses swing back and forth (shown slowed down); after the driver: one way
+      const acOn = built && t >= 13.1 && t < 29.1;
+      const acShift = 40 * Math.sin((t - 13.1) * 2 * Math.PI / 1.6);
+      $('pulseAC').setAttribute('opacity', acOn ? 0.95 : 0);
+      $('pulseAC').style.strokeDashoffset = acShift;
+      const dcOn = built && t >= 21.5 && t < 29.1;
+      $('pulseDC').setAttribute('opacity', dcOn ? 0.95 : 0);
+      $('pulseDC').style.strokeDashoffset = -((t * 70) % 42);
+
+      const gr = built ? sm(t, 18.5, 19.1) * (1 - sm(t, 25.0, 25.4)) : 0;
+      $('graphs').setAttribute('opacity', gr);
+      if (gr > 0) {
+        let d = '';
+        for (let u = 0; u <= 126; u += 2) d += (d ? ' L' : 'M') + (612 + u) + ' ' + (165 - 32 * Math.sin((u / 42 - t * 0.6) * 2 * Math.PI)).toFixed(1);
+        $('acWave').setAttribute('d', d);
+      }
+
+      // close-up window: board from above (CHIPS), then one chip (LAYERS, LIGHT, COATING)
+      const win = built ? sm(t, 25.4, 26.0) * (1 - sm(t, 48.2, 48.6)) : 0;
+      $('win').setAttribute('opacity', win);
+      const top = t < 29.1;
+      $('boardTop').setAttribute('display', top ? 'inline' : 'none');
+      $('chipBig').setAttribute('display', top ? 'none' : 'inline');
+      $('ringPulse').style.strokeDashoffset = -((t * 70) % 42);
+      if (win > 0 && !top) {
+        const notes = t < 35.9 ? 1 : 0;
+        $('noteP').setAttribute('opacity', notes); $('noteN').setAttribute('opacity', notes);
+        $('noteMix').setAttribute('opacity', t >= 43.3 ? 1 : 0);
+        $('coat').setAttribute('opacity', t >= 42.3 ? sm(t, 42.4, 43.0) : 0);
+        const fall = t >= 35.9;
+        holes.forEach((h, i) => {
+          const ph = ((t - 36 + i * 0.37) % 1.85) / 1.85;           // each electron-hole pair meets once per cycle
+          const dn = fall ? Math.min(1, ph * 2) : 0;
+          h.setAttribute('cx', HX[i]); h.setAttribute('cy', 210 + (256 - 210) * dn);
+          h.setAttribute('opacity', fall && ph > 0.5 ? 0 : 1);
+          const e = elecs[i], ey = 274 - (274 - 262) * dn;
+          e.setAttribute('d', `M${HX[i] + 12} ${ey + 14} V${ey} l-6 7 M${HX[i] + 12} ${ey} l6 7`);
+          e.setAttribute('opacity', fall && ph > 0.5 ? 0 : (fall ? 1 : 0.5));
+          // the flash: a short wave leaving upwards, tight (blue), and after the coating some longer (yellow)
+          const p = photons[i], q = ph > 0.5 && fall ? (ph - 0.5) * 2 : -1;
+          if (q >= 0) {
+            const yellow = t >= 44.4 && i % 2 === 0;
+            const y0 = 250 - q * 180;
+            p.setAttribute('d', wave(HX[i] + 12, y0, 40, yellow ? 24 : 11, 5, 0));
+            p.setAttribute('opacity', y0 < 100 ? 0 : 1);
+          } else p.setAttribute('opacity', 0);
+        });
+        photons[5].setAttribute('opacity', 0);
+      }
+
+      $('heat').setAttribute('opacity', built ? sm(t, 49.8, 50.4) * (1 - sm(t, 52.2, 52.6)) : 0);
+      $('rays').setAttribute('opacity', built ? sm(t, 52.4, 53.0) : 0);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

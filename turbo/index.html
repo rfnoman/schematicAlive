@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Turbocharger Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a car turbocharger together, press Run and watch how a small engine makes big power: exhaust spins the turbine, a shaft spins the compressor, the intercooler cools the air. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .pipe.big { stroke-width: 26; }
+  .fluid-line.big { stroke-width: 18; }
+  .flow { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 16 30; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How a Small Engine Makes Big Power",
+  "description": "Hot exhaust gas rushes out of the engine and spins a turbine wheel. A shaft joins it to a second wheel, which squeezes extra air into the engine. An intercooler cools the squeezed air first. More air lets the engine burn more fuel, so every push is stronger.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT32S",
+  "embedUrl": "https://www.youtube.com/embed/FVouknnaCeE",
+  "contentUrl": "https://www.youtube.com/shorts/FVouknnaCeE"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Turbocharger</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Turbocharger workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- pipes: exhaust (engine to turbine, turbine out), air (filter to compressor, to intercooler, to engine) -->
+        <path class="pipe big" d="M318 330 H400 V222"/>
+        <path class="pipe big" d="M366 130 H40"/>
+        <path class="pipe big" d="M652 130 H884"/>
+        <path class="pipe big" d="M620 232 V250 H836"/>
+        <path class="pipe big" d="M836 542 H790 V648 H52 V330 H104"/>
+        <g data-f="exhaust">
+          <path class="fluid-line big" d="M318 330 H400 V222"/>
+          <path class="fluid-line big" d="M366 130 H40"/>
+        </g>
+        <g data-f="air">
+          <path class="fluid-line big" d="M652 130 H884"/>
+          <path class="fluid-line big" d="M620 232 V250 H836"/>
+          <path class="fluid-line big" d="M836 542 H790 V648 H52 V330 H104"/>
+        </g>
+        <path id="flowEx" class="flow" d="M318 330 H400 V222 M366 130 H40" opacity="0"/>
+        <path id="flowAir" class="flow" d="M884 130 H652 M620 232 V250 H836 M836 542 H790 V648 H52 V330 H104" opacity="0"/>
+        <path class="fine" d="M360 317 v26 M372 317 v26 M720 117 v26 M732 117 v26 M300 635 v26 M312 635 v26"/>
+        <text class="gauge-sub" x="110" y="100">TO THE EXHAUST PIPE</text>
+
+        <!-- air filter -->
+        <rect class="ctx" x="884" y="92" width="80" height="76" rx="8"/>
+        <path class="ctx2" d="M896 104 v52 M908 104 v52 M920 104 v52 M932 104 v52 M944 104 v52"/>
+        <text class="gauge-sub" x="924" y="190">AIR IN</text>
+
+        <!-- turbo housings (cut open): turbine volute, centre housing, compressor volute -->
+        <circle class="ctx" cx="400" cy="56" r="24"/><circle class="ctx" cx="400" cy="204" r="24"/>
+        <circle class="ctx2" cx="400" cy="56" r="14"/><circle class="ctx2" cx="400" cy="204" r="14"/>
+        <path class="ctx" d="M424 56 H440 V104 M424 204 H440 V156 M376 56 L366 104 M376 204 L366 156"/>
+        <rect class="ctx" x="440" y="100" width="140" height="60" rx="6"/>
+        <path class="ctx2" d="M460 100 v60 M560 100 v60 M490 100 v-10 h40 v10 M490 160 v10 h40 v-10"/>
+        <circle class="ctx" cx="620" cy="50" r="26"/><circle class="ctx" cx="620" cy="210" r="26"/>
+        <circle class="ctx2" cx="620" cy="50" r="15"/><circle class="ctx2" cx="620" cy="210" r="15"/>
+        <path class="ctx" d="M594 50 H580 V100 M594 210 H580 V160 M646 50 L656 104 M646 210 L656 156"/>
+        <text class="gauge-sub" x="478" y="246">TURBINE</text>
+        <text class="gauge-sub" x="690" y="290">COMPRESSOR</text>
+
+        <!-- the engine: one cylinder, cut open -->
+        <path class="solid" d="M100 290 H320 V380 H280 V560 H140 V380 H100 Z"/>
+        <rect x="141" y="381" width="138" height="178" fill="#fff"/>
+        <path class="fine" d="M100 300 h220 M110 290 v-8 h40 v8 M270 290 v-8 h40 v8"/>
+        <path class="ctx" d="M140 560 V600 Q140 628 168 628 H252 Q280 628 280 600 V560"/>
+        <g data-f="burn"><path id="burn" class="fluid" d="M141 381 H279 V400 H141 Z" opacity="0"/></g>
+        <g data-f="air"><path id="charge" class="fluid" d="M141 381 H279 V400 H141 Z" opacity="0"/></g>
+        <g id="valveIn"><path class="solid" d="M171 310 h8 v60 h14 v8 h-36 v-8 h14 Z" style="stroke-width:2"/></g>
+        <g id="valveEx"><path class="solid" d="M241 310 h8 v60 h14 v8 h-36 v-8 h14 Z" style="stroke-width:2"/></g>
+        <line id="rod" x1="210" y1="470" x2="210" y2="560" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+        <line id="rod2" x1="210" y1="470" x2="210" y2="560" stroke="#F0F0F0" stroke-width="7" stroke-linecap="round"/>
+        <circle class="ctx" cx="210" cy="590" r="34"/>
+        <circle class="solid" cx="210" cy="590" r="9"/>
+        <circle id="crankPin" class="solid" cx="210" cy="560" r="8"/>
+        <text class="gauge-sub" x="210" y="676">ENGINE</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="shaft" data-f="shaft">
+          <rect class="solid fill" x="-102" y="-7" width="204" height="14" rx="3"/>
+          <path class="fine" d="M-62 -7 v14 M-44 -7 v14 M44 -7 v14 M62 -7 v14"/>
+        </g>
+
+        <g id="turbine" data-f="turbine">
+          <path class="solid fill" d="M20 -46 L12 -46 C-4 -30 -18 -12 -40 -9 V9 C-18 12 -4 30 12 46 L20 46 Z"/>
+          <path id="bladesT" class="fine"/>
+          <rect class="solid" x="-48" y="-6" width="10" height="12" rx="2"/>
+        </g>
+
+        <g id="compressor" data-f="compressor">
+          <path class="solid fill" d="M-20 -52 L-12 -52 C4 -34 18 -13 40 -10 V10 C18 13 4 34 -12 52 L-20 52 Z"/>
+          <path id="bladesC" class="fine"/>
+          <path class="solid" d="M40 -8 h10 l4 4 v8 l-4 4 h-10 Z"/>
+        </g>
+
+        <g id="intercooler" data-f="intercooler">
+          <rect class="solid" x="-40" y="-165" width="80" height="34" rx="8"/>
+          <rect class="solid" x="-40" y="131" width="80" height="34" rx="8"/>
+          <rect class="solid fill" x="-34" y="-131" width="68" height="262"/>
+          <path class="fine" d="M-20 -131 V131 M-6 -131 V131 M8 -131 V131 M22 -131 V131"/>
+          <path class="fine" d="M-34 -110 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 M-34 -60 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 M-34 -10 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 M-34 40 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 M-34 90 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6"/>
+          <circle class="fine" cx="-28" cy="-148" r="4"/><circle class="fine" cx="28" cy="-148" r="4"/>
+          <circle class="fine" cx="-28" cy="148" r="4"/><circle class="fine" cx="28" cy="148" r="4"/>
+          <rect class="solid" x="44" y="-150" width="10" height="24" rx="2"/>
+          <rect class="solid" x="44" y="126" width="10" height="24" rx="2"/>
+        </g>
+
+        <g id="piston" data-f="piston">
+          <rect class="solid fill" x="-68" y="-30" width="136" height="62" rx="4"/>
+          <path class="fine" d="M-68 -20 H68 M-68 -12 H68 M-68 -4 H68"/>
+          <circle class="solid" cx="0" cy="0" r="11"/>
+          <circle cx="0" cy="0" r="3" fill="#000"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/FVouknnaCeE" target="_blank" rel="noopener">Watch on YouTube: How a Small Engine Makes Big Power</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+  // blades of a wheel seen from the side: lines that sweep round as it turns
+  // dir = +1 nose to the right (compressor), -1 nose to the left (turbine)
+  function blades(id, ang, dir, rb) {
+    const n = 10;
+    let d = '';
+    for (let k = 0; k < n; k++) {
+      const a = ang + 2 * Math.PI * k / n, c = Math.cos(a);
+      if (c < 0.1) continue;
+      const y = (rb - 4) * Math.sin(a), ay = Math.abs(y);
+      const xEnd = -12 + Math.max(0, (rb - ay)) / (rb - 10) * 50;
+      d += `M${dir * -18} ${y.toFixed(1)} Q${(dir * (xEnd * 0.4)).toFixed(1)} ${(y - 5 * c * Math.sign(y || 1)).toFixed(1)} ${(dir * xEnd).toFixed(1)} ${(y * 0.75).toFixed(1)} `;
+    }
+    $(id).setAttribute('d', d);
+  }
+  blades('bladesT', 0.2, -1, 46);
+  blades('bladesC', 0.2, 1, 52);
+
+  // the engine: crank radius 30, rod 110, crank centre (210, 590)
+  const CX = 210, CY = 590, CR = 30, CL = 110;
+  const pinY = (th) => CY - (CR * Math.cos(th) + Math.sqrt(CL * CL - Math.pow(CR * Math.sin(th), 2)));
+  const PIN0 = pinY(0);
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 15 1000 680',
+    video: { id: 'FVouknnaCeE', start: 5.27, end: 31.2, poster: 'poster.jpg' },
+    parts: [
+      { id: 'intercooler', start: [190, 885], hint: 'The intercooler sits at the front of the car, between the turbo and the engine’s air pipe.' },
+      { id: 'shaft',       start: [480, 770], hint: 'The shaft runs through the middle of the turbo, joining its two wheels.' },
+      { id: 'turbine',     start: [400, 960], hint: 'The turbine wheel sits in the exhaust side of the turbo, next to the engine.' },
+      { id: 'compressor',  start: [580, 960], hint: 'The compressor wheel sits on the air side, where fresh air comes in.' },
+      { id: 'piston',      start: [820, 900], hint: 'The piston goes inside the engine’s cylinder.' },
+    ],
+    slots: {
+      shaft:       { x: 510, y: 130, accepts: ['shaft'] },
+      turbine:     { x: 400, y: 130, accepts: ['turbine'] },
+      compressor:  { x: 620, y: 130, accepts: ['compressor'] },
+      intercooler: { x: 876, y: 395, accepts: ['intercooler'] },
+      piston:      { x: 210, y: PIN0, accepts: ['piston'] },
+    },
+    steps: [
+      { t: 5.27,  name: 'Turbine',      label: 'Turbine',      caption: 'Hot exhaust gas rushes out of the engine and spins a turbine wheel, very fast.', focus: { turbine: 'red', exhaust: 'green' } },
+      { t: 11.43, name: 'Shaft',        label: 'Compressor',   caption: 'A shaft joins it to a second wheel,', focus: { compressor: 'red', shaft: 'gold' } },
+      { t: 13.57, name: 'Compressor',   label: 'Compressor',   caption: 'which squeezes extra air into the engine.', focus: { compressor: 'red', shaft: 'gold', air: 'green' } },
+      { t: 17.07, name: 'Intercooler',  label: 'Intercooler',  caption: 'Squeezed air gets hot, so an intercooler cools it down first.', focus: { intercooler: 'red', air: 'green' } },
+      { t: 22.0,  name: 'Boost',        label: 'Boost',        caption: 'More air lets the engine burn more fuel, so every push is stronger.', focus: { burn: 'red', piston: 'gold', air: 'green' } },
+      { t: 27.67, name: 'Turbocharger', label: 'Turbocharger', caption: 'That’s how a turbocharger works.', focus: { air: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. Want to see every system inside a car? Watch the full video!' },
+
+    animate(t, dt, mode) {
+      const run = mode !== 'build';
+      const built = ['shaft', 'turbine', 'compressor', 'intercooler', 'piston'].every(cfg.isPlaced);
+
+      // engine: one turn every 1.4 s; a four-stroke cycle is two turns
+      const th = run ? 2 * Math.PI * (t - 5.27) / 1.4 : 0;
+      const py = pinY(th);
+      cfg.moveSlot('piston', 0, py - PIN0);
+      const cpx = CX + CR * Math.sin(th), cpy = CY - CR * Math.cos(th);
+      ['rod', 'rod2'].forEach((id) => { const r = $(id); r.setAttribute('x1', 210); r.setAttribute('y1', py); r.setAttribute('x2', cpx); r.setAttribute('y2', cpy); });
+      $('crankPin').setAttribute('cx', cpx); $('crankPin').setAttribute('cy', cpy);
+      const crown = py - 30;
+      const ph = ((th % (4 * Math.PI)) + 4 * Math.PI) % (4 * Math.PI);   // 0-1pi intake, 1-2pi squeeze, 2-3pi power, 3-4pi exhaust
+      const chamber = `M141 381 H279 V${crown.toFixed(1)} H141 Z`;
+      $('burn').setAttribute('d', chamber); $('charge').setAttribute('d', chamber);
+      const fire = run && built && ph >= 2 * Math.PI && ph < 3 * Math.PI;
+      const fresh = run && built && ph < 2 * Math.PI;
+      $('burn').setAttribute('opacity', fire ? 1 - 0.5 * (ph - 2 * Math.PI) / Math.PI : 0);
+      $('charge').setAttribute('opacity', fresh ? 0.9 : 0);
+      const vi = run && ph < Math.PI ? 10 * Math.sin(ph) : 0;
+      const ve = run && ph >= 3 * Math.PI ? 10 * Math.sin(ph - 3 * Math.PI) : 0;
+      $('valveIn').setAttribute('transform', `translate(0 ${vi})`);
+      $('valveEx').setAttribute('transform', `translate(0 ${ve})`);
+
+      // turbo: exhaust spins the turbine; the shaft spins the compressor at the same speed
+      const spin = run && built ? 4.2 * t : 0.2;
+      blades('bladesT', -spin, -1, 46);
+      blades('bladesC', spin, 1, 52);
+
+      // gas and air moving through the pipes
+      $('flowEx').setAttribute('opacity', run && built ? 0.9 : 0);
+      $('flowEx').style.strokeDashoffset = -(t * 70) % 46;
+      $('flowAir').setAttribute('opacity', run && built ? 0.9 : 0);
+      $('flowAir').style.strokeDashoffset = -(t * 70) % 46;
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

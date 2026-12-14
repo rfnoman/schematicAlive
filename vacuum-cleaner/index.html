@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Vacuum Cleaner Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a cordless stick vacuum together, press Run and see why it doesn't really suck: motor and fan, brush roll, cyclone bin and filter. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wisp { fill: none; stroke: var(--gray-2); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 70 12 24 12; opacity: .8; transition: stroke .3s; }
+  .f-green .wisp { stroke: var(--green); }
+  .dust { fill: var(--gray-1); stroke: #000; stroke-width: .8; transition: fill .3s; }
+  .f-red .dust { fill: var(--red); }
+  .blade-edge { fill: none; stroke: #000; stroke-width: 1.5; stroke-dasharray: 3 9; }
+  #over { pointer-events: none; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "A Vacuum Cleaner Doesn't Suck. Here's How It Works",
+  "description": "A vacuum cleaner doesn't really suck up dirt. A motor spins a fan that throws air out, so the pressure inside drops, and the outside air pushes in through the floor head, carrying the dust. In the bin the air spins round, the dust is flung to the wall, and a fine filter catches the smallest bits.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT47S",
+  "embedUrl": "https://www.youtube.com/embed/bP0dY9foWzA",
+  "contentUrl": "https://www.youtube.com/shorts/bP0dY9foWzA"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Vacuum Cleaner</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Vacuum cleaner workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <path class="ctx2" d="M40 642 H990"/>
+        <!-- handle, trigger, battery -->
+        <path class="ctx" d="M392 100 C430 84 452 60 452 36 H476 C476 70 452 100 410 118"/>
+        <path class="ctx2" d="M440 54 h28"/>
+        <path class="solid" d="M430 84 q8 10 2 22 l-8 -4 q4 -8 -2 -14 Z" style="stroke-width:2"/>
+        <rect class="ctx" x="414" y="120" width="54" height="50" rx="6"/>
+        <path class="ctx2" d="M420 132 h42 M420 142 h42 M420 152 h42"/>
+
+        <!-- motor housing with side vents -->
+        <rect class="ctx" x="250" y="96" width="160" height="136" rx="14"/>
+        <path class="ctx" d="M250 180 v44 M410 180 v44"/>
+        <path class="ctx2" d="M244 184 h12 M244 194 h12 M244 204 h12 M244 214 h12 M404 184 h12 M404 194 h12 M404 204 h12 M404 214 h12"/>
+        <circle class="fine" cx="262" cy="108" r="3"/><circle class="fine" cx="398" cy="108" r="3"/>
+        <!-- the fan, seen edge-on in the cut -->
+        <g data-f="fan">
+          <rect class="solid fill" x="268" y="198" width="124" height="16" rx="3" style="stroke-width:2"/>
+          <path id="fanEdge" class="blade-edge" d="M270 206 H390"/>
+        </g>
+        <rect class="solid" x="320" y="190" width="20" height="10" rx="2" style="stroke-width:1.5"/>
+
+        <!-- cyclone bin: clear cylinder, bottom flap -->
+        <rect class="ctx" x="255" y="266" width="150" height="224" rx="10"/>
+        <path class="ctx2" d="M262 272 V482 M398 272 V482"/>
+        <path class="ctx" d="M255 492 H405"/>
+        <circle class="ctx" cx="262" cy="492" r="5"/>
+        <rect class="ctx" x="404" y="470" width="10" height="22" rx="2"/>
+        <g data-f="dust"><path id="pile" class="dust" style="stroke-width:1.2"/></g>
+
+        <!-- wand, entering the bin from the side near the top; floor head -->
+        <path class="ctx" d="M232 600 V312 Q232 290 256 290 M256 312 V600"/>
+        <path class="ctx" d="M200 590 H332 Q345 580 360 580 Q392 580 404 600 V630 H200 Z"/>
+        <path class="ctx2" d="M210 600 H330 M232 600 Q236 614 260 616 H330"/>
+        <circle class="ctx" cx="244" cy="598" r="10"/>
+        <circle class="ctx" cx="214" cy="633" r="9"/>
+        <path class="ctx2" d="M340 636 H404"/>
+
+        <!-- fan close-up frame -->
+        <circle class="ctx2" cx="760" cy="250" r="165"/>
+        <path class="ctx2" d="M392 206 L596 250" stroke-dasharray="6 6"/>
+        <text class="gauge-sub" x="760" y="70">FAN, SEEN FROM ABOVE</text>
+        <text id="noteSlow" class="gauge-sub" x="760" y="440" opacity="0">SHOWN 250 TIMES SLOWER</text>
+
+        <!-- route the dust follows (not drawn) -->
+        <path id="dustRoute" fill="none" stroke="none" d="M440 636 C410 636 380 642 360 630 C330 614 262 622 246 596 V318 C246 304 250 300 262 298 C300 286 398 296 394 318 C390 340 270 334 270 356 C270 378 394 372 394 394 C394 420 392 456 386 478"/>
+        <g data-f="dust" id="dust"></g>
+        <g data-f="dust" id="fines" opacity="0"></g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts ===== -->
+      <g id="parts">
+        <g id="fan" data-f="fan">
+          <circle class="solid fill" r="100"/>
+          <path id="fanBlades" class="solid" style="stroke-width:2"/>
+          <circle r="30" fill="#fff" stroke="#000" stroke-width="2"/>
+          <circle class="solid" r="10"/>
+          <circle r="3.5" fill="#000"/>
+        </g>
+
+        <g id="motor" data-f="motor">
+          <rect class="solid fill" x="-46" y="-40" width="92" height="66" rx="8"/>
+          <path class="fine" d="M-34 -30 v46 M-24 -30 v46 M24 -30 v46 M34 -30 v46"/>
+          <rect class="solid" x="-14" y="-32" width="28" height="50" rx="3" style="stroke-width:1.5"/>
+          <rect class="solid" x="-10" y="-50" width="20" height="10" rx="2" style="stroke-width:1.5"/>
+          <path d="M0 18 V40" stroke="#000" stroke-width="4"/>
+          <path class="fine" d="M-46 -6 H-14 M14 -6 H46"/>
+          <path class="fine" d="M30 -40 q10 -12 26 -14"/>
+        </g>
+
+        <g id="filter" data-f="filter">
+          <rect class="solid fill" x="-76" y="-12" width="152" height="24" rx="4"/>
+          <path class="fine" d="M-70 10 L-64 -10 L-58 10 L-52 -10 L-46 10 L-40 -10 L-34 10 L-28 -10 L-22 10 L-16 -10 L-10 10 L-4 -10 L2 10 L8 -10 L14 10 L20 -10 L26 10 L32 -10 L38 10 L44 -10 L50 10 L56 -10 L62 10 L68 -10"/>
+          <rect class="solid" x="-80" y="-14" width="10" height="28" rx="2" style="stroke-width:1.5"/>
+          <rect class="solid" x="70" y="-14" width="10" height="28" rx="2" style="stroke-width:1.5"/>
+        </g>
+
+        <g id="shroud" data-f="shroud">
+          <rect class="solid fill" x="-18" y="-90" width="36" height="150" rx="3"/>
+          <path class="fine" d="M-18 -76 h36 M-18 -62 h36 M-18 -48 h36 M-18 -34 h36 M-18 -20 h36 M-18 -6 h36 M-18 8 h36 M-18 22 h36 M-18 36 h36 M-18 50 h36 M-9 -90 v150 M0 -90 v150 M9 -90 v150" style="stroke-width:.8"/>
+          <path class="solid fill" d="M-18 60 L0 96 L18 60 Z" style="stroke-width:2"/>
+          <rect class="solid" x="-24" y="-96" width="48" height="8" rx="2" style="stroke-width:2"/>
+        </g>
+
+        <g id="brush" data-f="brush">
+          <path id="bristles" class="fine" style="stroke-width:2"/>
+          <circle class="solid fill" r="13"/>
+          <circle class="fine" r="5"/>
+          <path class="fine" d="M-13 0 a13 13 0 0 0 26 0" />
+        </g>
+      </g>
+
+      <g id="over">
+        <g data-f="airin" id="airin" opacity="0">
+          <path class="wisp" d="M560 637 C480 638 430 638 404 634 C380 630 370 640 350 632 C320 618 262 622 246 596 V318 C246 304 250 300 260 298"/>
+        </g>
+        <g data-f="swirl" id="swirl" opacity="0">
+          <path class="wisp" d="M262 298 C300 286 398 296 394 318 C390 340 270 334 270 356 C270 378 394 372 394 394 C394 416 270 410 270 432 C270 452 330 458 330 440 V268"/>
+        </g>
+        <g data-f="airout" id="airout" opacity="0">
+          <path class="wisp" d="M330 262 V236 M330 214 C300 214 270 208 250 202 C220 196 190 190 150 198"/>
+          <path class="wisp" d="M330 214 C360 214 390 208 410 202 C440 196 470 190 510 198"/>
+          <g id="fanAir"></g>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/bP0dY9foWzA" target="_blank" rel="noopener">Watch on YouTube: A Vacuum Cleaner Doesn't Suck. Here's How It Works</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const f1 = (n) => n.toFixed(1);
+  const FX = 760, FY = 250;   // fan close-up centre
+
+  // ---- drawn once
+  (function draw() {
+    // centrifugal impeller: curved blades from the eye to the rim
+    let b = '';
+    for (let i = 0; i < 9; i++) {
+      const a = i / 9 * 2 * Math.PI, P = (r, d) => `${f1(r * Math.cos(a + d))} ${f1(r * Math.sin(a + d))}`;
+      b += `M${P(32, 0)} Q${P(70, 0.2)} ${P(97, 0.62)} L${P(97, 0.7)} Q${P(66, 0.32)} ${P(32, 0.14)} Z `;
+    }
+    $('fanBlades').setAttribute('d', b);
+    // air thrown out of the impeller
+    let w = '';
+    for (let i = 0; i < 6; i++) {
+      const a = i / 6 * 2 * Math.PI, P = (r, d) => `${f1(FX + r * Math.cos(a + d))} ${f1(FY + r * Math.sin(a + d))}`;
+      w += `<path class="wisp" style="stroke-width:5" d="M${P(40, 0)} Q${P(110, 0.5)} ${P(158, 1.2)}"/>`;
+    }
+    $('fanAir').innerHTML = w;
+    // brush roll: tufts of bristles
+    let br = '';
+    for (let i = 0; i < 16; i++) { const a = i / 16 * 2 * Math.PI; br += `M${f1(13 * Math.cos(a))} ${f1(13 * Math.sin(a))} L${f1(24 * Math.cos(a + 0.12))} ${f1(24 * Math.sin(a + 0.12))} `; }
+    $('bristles').setAttribute('d', br);
+    // dust grains (odd shapes, different sizes) and the finest bits
+    const grain = (s) => `M${-s} ${-s * 0.4} L${-s * 0.2} ${-s} L${s} ${-s * 0.5} L${s * 0.7} ${s * 0.8} L${-s * 0.6} ${s * 0.7} Z`;
+    let d = '';
+    for (let k = 0; k < 16; k++) d += `<path class="dust" d="${grain(2.6 + (k * 7 % 5) * 0.7)}"/>`;
+    $('dust').innerHTML = d;
+    let fi = '';
+    for (let k = 0; k < 9; k++) fi += `<path class="dust" d="${grain(1.6)}" transform="translate(${266 + k * 16 + (k % 2) * 5} ${264 + (k % 3)})"/>`;
+    $('fines').innerHTML = fi;
+  })();
+
+  const route = $('dustRoute'), RL = route.getTotalLength();
+  const grains = [...$('dust').children];
+  const T0 = 23.0, GAP = 0.42, TRAVEL = 4.2;   // kicked up by the brush from 23 s, one after another
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 25 1000 640',
+    video: { id: 'bP0dY9foWzA', start: 10.1, end: 46.7, poster: 'poster.jpg' },
+    parts: [
+      { id: 'fan',    start: [160, 900], hint: 'The fan goes in the round close-up on the right: it is the fan under the motor, seen from above.' },
+      { id: 'motor',  start: [420, 820], hint: 'The motor sits at the top, in the housing under the handle.' },
+      { id: 'filter', start: [420, 1000], hint: 'The filter sits between the bin and the motor.' },
+      { id: 'shroud', start: [620, 905], hint: 'The mesh shroud stands in the middle of the clear bin.' },
+      { id: 'brush',  start: [820, 880], hint: 'The brush roll sits at the front of the floor head, just above the floor.' },
+    ],
+    slots: {
+      motor:  { x: 330, y: 150, accepts: ['motor'] },
+      filter: { x: 330, y: 248, accepts: ['filter'] },
+      shroud: { x: 330, y: 360, accepts: ['shroud'] },
+      brush:  { x: 362, y: 612, accepts: ['brush'] },
+      fan:    { x: FX, y: FY, accepts: ['fan'] },
+    },
+    steps: [
+      { t: 10.1, name: 'Motor and fan', label: 'Fan',    caption: 'A motor spins a fan about 30,000 times a minute.', focus: { fan: 'red', motor: 'gold', airout: 'green' } },
+      { t: 14.2, name: 'Pressure drops', label: 'Fan',   caption: 'The fan throws air out, so the pressure inside drops.', focus: { fan: 'red', motor: 'gold', airout: 'green' } },
+      { t: 18.7, name: 'Air pushes in', label: 'Push',   caption: 'Outside air pushes in through the floor head to fill the gap.', focus: { brush: 'red', airin: 'green' } },
+      { t: 22.8, name: 'Brush',         label: 'Push',   caption: 'A spinning brush kicks the dust up into the rushing air.', focus: { brush: 'red', airin: 'green' } },
+      { t: 26.8, name: 'Bin',           label: 'Spin',   caption: 'In the bin, the air spins round fast.', focus: { dust: 'red', shroud: 'gold', swirl: 'green' } },
+      { t: 30.1, name: 'Dust falls',    label: 'Spin',   caption: 'The heavy dust is flung against the wall and falls to the bottom.', focus: { dust: 'red', shroud: 'gold', swirl: 'green' } },
+      { t: 34.5, name: 'Filter',        label: 'Filter', caption: 'A fine filter catches the smallest bits, so only clean air blows out.', focus: { filter: 'red', airout: 'green' } },
+      { t: 40.5, name: 'Push',          label: 'Vacuum cleaner', caption: 'Low pressure inside, a push from outside.', focus: { airin: 'green' } },
+      { t: 43.7, name: 'That’s how', label: 'Vacuum cleaner', caption: 'That’s how a vacuum cleaner works.', focus: { airin: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to follow the air from the floor to the vents.' },
+
+    animate(t, dt, mode) {
+      const on = mode === 'build' ? 0 : 1;
+      const tt = on ? t : 0;
+      // fan: 2 turns a second here, 250 times slower than real
+      const fanA = tt * 720;
+      cfg.moveSlot('fan', 0, 0, fanA);
+      $('fanEdge').style.strokeDashoffset = -tt * 240;
+      // brush: turns so its bottom sweeps back toward the wand
+      cfg.moveSlot('brush', 0, 0, tt * 300);
+      // air
+      $('airout').setAttribute('opacity', on);
+      $('airin').setAttribute('opacity', on * sm(t, 17.5, 18.7));
+      $('swirl').setAttribute('opacity', on * sm(t, 18.7, 20));
+      svg.querySelectorAll('#over .wisp').forEach((w) => w.style.strokeDashoffset = -tt * 110);
+      // dust: lifted by the brush, carried up the wand, spun round the bin, falls onto the pile
+      let landed = 0;
+      grains.forEach((g, k) => {
+        const s = T0 + k * GAP, p = on ? (t - s) / TRAVEL : -1;
+        let x, y;
+        if (p < 0) { x = 418 + (k % 8) * 9; y = 638 - (k % 3); }
+        else if (p < 1) { const q = route.getPointAtLength(RL * (1 - (1 - p) * (1 - p) * 0.15 - 0.85 * (1 - p))); x = q.x + Math.sin(k * 3.1 + p * 20) * 3; y = q.y; }
+        else { landed++; x = 384 - (k * 37 % 116); y = 486 - (k % 4) * 3 - Math.min(1, landed / 16) * 4; }
+        g.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) rotate(${(k * 47 + (p > 0 && p < 1 ? p * 400 : 0)) % 360})`);
+      });
+      const h = 2 + landed * 0.9;
+      $('pile').setAttribute('d', landed ? `M264 488 Q300 ${f1(488 - h * 1.6)} 330 ${f1(488 - h)} Q370 ${f1(488 - h * 1.5)} 396 488 Z` : '');
+      $('fines').setAttribute('opacity', on * sm(t, 33.8, 35.2));
+      $('noteSlow').setAttribute('opacity', on * sm(t, 11.2, 11.5) * (1 - sm(t, 18.1, 18.4)));
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

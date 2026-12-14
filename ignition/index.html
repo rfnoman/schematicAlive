@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Car Ignition Works: build a coil and spark plug, run it | Schematic Alive</title>
+<meta name="description" content="Put a car's ignition together, iron core, primary and secondary windings, spark plug and piston, press Run and watch 12 volts become thousands of volts and jump the plug gap as a spark, just before the top. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How a Spark Plug Gets Its Spark",
+  "description": "Fuel needs a spark to burn, but the battery only has 12 volts. The ignition coil is two coils of wire around an iron core. The computer cuts the current and the coil makes thousands of volts in a flash. That jumps a tiny gap at the tip of the spark plug as a spark, just before the piston reaches the top.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT43S",
+  "embedUrl": "https://www.youtube.com/embed/MBSIssxQm-g",
+  "contentUrl": "https://www.youtube.com/shorts/MBSIssxQm-g"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Ignition</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Ignition workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- battery -->
+        <rect class="solid" x="50" y="112" width="140" height="78" rx="6"/>
+        <rect class="solid" x="62" y="100" width="16" height="12" rx="2"/>
+        <rect class="solid" x="162" y="100" width="16" height="12" rx="2"/>
+        <path class="fine" d="M50 128 H190 M96 128 V190 M144 128 V190"/>
+        <text class="gauge-text" x="120" y="170">12 V</text>
+        <text class="gauge-sub" x="120" y="88">BATTERY</text>
+        <path class="ctx" d="M70 100 V84 H36 V420"/>
+        <!-- computer with the switch it opens and closes -->
+        <rect class="solid" x="50" y="258" width="140" height="84" rx="6"/>
+        <path class="fine" d="M58 258 v84 M66 258 v84"/>
+        <circle class="solid" cx="110" cy="300" r="4"/>
+        <circle class="solid" cx="160" cy="300" r="4"/>
+        <path id="switchArm" d="M110 300 L158 300" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+        <path class="fine" d="M74 300 H106 M164 300 H190"/>
+        <text class="gauge-sub" x="120" y="362">COMPUTER</text>
+        <path class="ctx" d="M74 300 V420 M74 300 H70"/>
+        <path class="ctx" d="M24 420 h24 M29 427 h14 M34 434 h4 M62 420 h24 M67 427 h14 M72 434 h4"/>
+
+        <!-- primary circuit: battery + > primary winding > computer switch -->
+        <path class="fine" d="M170 100 V92 H232 V138 H265" style="stroke-width:3"/>
+        <path class="fine" d="M265 372 H232 V300 H190" style="stroke-width:3"/>
+        <g id="current" opacity="0">
+          <path id="cur1" class="motion" d="M170 100 V92 H232 V138 H265" stroke-dasharray="10 10"/>
+          <path id="cur2" class="motion" d="M265 372 H232 V300 H190" stroke-dasharray="10 10"/>
+        </g>
+
+        <!-- coil case, cut open -->
+        <path class="ctx" d="M262 92 V425 H458 V92"/>
+        <path class="ctx2" d="M268 98 V419 H452 V98"/>
+        <rect class="solid" x="256" y="78" width="208" height="16" rx="4"/>
+        <rect class="solid" x="344" y="56" width="32" height="22" rx="3"/>
+        <path class="fine" d="M344 64 h32 M344 70 h32"/>
+        <text id="voltNote" class="gauge-sub" x="360" y="448" opacity="0">12 VOLTS IN, THOUSANDS OUT</text>
+
+        <!-- high-voltage lead to the plug -->
+        <path class="pipe" d="M360 58 V52 Q360 46 370 46 H690 Q700 46 700 56 V138" style="stroke-width:10"/>
+        <path class="ctx2" d="M360 58 V52 Q360 46 370 46 H690 Q700 46 700 56 V138" style="stroke-width:4;stroke:#fff"/>
+        <path id="ht" class="motion" d="M360 58 V52 Q360 46 370 46 H690 Q700 46 700 56 V138" stroke-dasharray="36 900" stroke-width="5" opacity="0"/>
+        <rect class="solid" x="688" y="130" width="24" height="18" rx="4"/>
+
+        <!-- burning gas above the piston -->
+        <g data-f="gas"><rect id="gas" class="fluid" x="604" y="368" width="192" height="40" opacity="0"/></g>
+
+        <!-- cylinder head, valves and cylinder walls -->
+        <path class="solid" d="M580 300 H684 V368 H580 Z M716 300 H820 V368 H716 Z"/>
+        <path class="fine" d="M580 364 H684 M716 364 H820"/>
+        <path class="ctx" d="M640 300 L620 350 M612 360 L636 352 M760 300 L780 350 M788 360 L764 352"/>
+        <circle class="fine" cx="594" cy="314" r="4"/><circle class="fine" cx="806" cy="314" r="4"/>
+        <path class="solid" d="M590 368 H604 V640 H590 Z M796 368 H810 V640 H796 Z"/>
+        <!-- rod and crank below the piston -->
+        <path id="rodL" class="ctx" d="M700 430 L700 570"/>
+        <circle class="ctx" cx="700" cy="610" r="46"/>
+        <circle id="crankPin" class="ctx" cx="700" cy="570" r="10"/>
+        <circle class="ctx" cx="700" cy="610" r="12"/>
+        <text class="gauge-sub" x="880" y="405">TOP</text>
+        <path class="ctx2" d="M820 400 H856"/>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="core" data-f="core">
+          <rect class="solid" x="-20" y="-150" width="40" height="300" rx="2"/>
+          <path class="fine" d="M-12 -150 V150 M-4 -150 V150 M4 -150 V150 M12 -150 V150"/>
+        </g>
+
+        <g id="secondary" data-f="secondary">
+          <path id="secTurns" class="solid fill" style="stroke-width:1.2"/>
+          <path d="M0 -136 V-176" stroke="#000" stroke-width="3"/>
+        </g>
+
+        <g id="primary" data-f="primary">
+          <path id="priTurns" class="solid fill" style="stroke-width:2"/>
+          <path d="M-74 -117 H-95 M-74 117 H-95" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <g id="plug" data-f="plug">
+          <!-- ground electrode hooks under the centre electrode -->
+          <path class="solid" d="M10 -10 H17 V22 H-9 V16 H10 Z" style="stroke-width:2"/>
+          <rect class="solid" x="-3" y="-12" width="6" height="12" style="stroke-width:1.6"/>
+          <rect class="solid fill" x="-14" y="-62" width="28" height="52"/>
+          <path class="fine" d="M-14 -54 h28 M-14 -46 h28 M-14 -38 h28 M-14 -30 h28 M-14 -22 h28"/>
+          <rect class="solid fill" x="-20" y="-84" width="40" height="22" rx="2"/>
+          <path class="fine" d="M-7 -84 v22 M7 -84 v22"/>
+          <path class="solid fill" d="M-11 -84 V-214 Q-11 -222 -4 -222 H4 Q11 -222 11 -214 V-84 Z"/>
+          <path class="fine" d="M-11 -200 h22 M-11 -192 h22 M-11 -184 h22 M-11 -176 h22 M-11 -168 h22"/>
+        </g>
+
+        <g id="piston" data-f="piston">
+          <path class="solid fill" d="M-94 -30 H94 V30 L88 44 H-88 L-94 30 Z"/>
+          <path class="fine" d="M-94 -22 H94 M-94 -15 H94 M-94 -8 H94"/>
+          <circle cx="0" cy="0" r="12" fill="#fff" stroke="#000" stroke-width="2"/>
+          <circle class="fine" cx="0" cy="0" r="5"/>
+        </g>
+      </g>
+
+      <g id="over">
+        <g data-f="spark"><path id="spark" class="solid fill" d="M697 366 L709 371 L694 375 L708 382 L700 382 L686 375 L700 371 L691 366 Z" style="stroke-width:1.4" opacity="0"/></g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/MBSIssxQm-g" target="_blank" rel="noopener">Watch on YouTube: How a Spark Plug Gets Its Spark</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+  // windings: many thin turns (secondary) inside a few thick turns (primary)
+  function turns(w, h, from, to, step) {
+    let d = '';
+    for (let y = from; y <= to + 0.01; y += step) {
+      d += `M${-w / 2 + h / 2} ${y - h / 2} H${w / 2 - h / 2} A${h / 2} ${h / 2} 0 0 1 ${w / 2 - h / 2} ${y + h / 2} H${-w / 2 + h / 2} A${h / 2} ${h / 2} 0 0 1 ${-w / 2 + h / 2} ${y - h / 2} Z `;
+    }
+    return d;
+  }
+  $('secTurns').setAttribute('d', turns(90, 6, -130, 130, 10));
+  $('priTurns').setAttribute('d', turns(150, 12, -117, 117, 26));
+
+  // current is on (coil charging) in these windows; cutting it fires a spark 0.3 s later
+  const ON = [[9.5, 18.6], [19.4, 23.2], [23.7, 24.5], [25.0, 25.8], [26.3, 27.1], [27.6, 30.02]];
+  const CUTS = ON.map((w) => w[1]);
+  const TRAVEL = 0.3, SPARK = 0.28;
+  const lastCut = (t) => { let c = -1; CUTS.forEach((x) => { if (t >= x) c = x; }); return c; };
+
+
+  const cfg = {
+    svg,
+    builtViewBox: '10 30 980 630',
+    video: { id: 'MBSIssxQm-g', start: 9.2, end: 36.8, poster: 'poster.jpg' },
+    parts: [
+      { id: 'core',      start: [100, 900],  hint: 'The iron core stands in the middle of the coil.' },
+      { id: 'secondary', start: [240, 905], hint: 'The thin winding goes right round the iron core, inside the thick one.' },
+      { id: 'primary',   start: [470, 900], hint: 'The thick winding goes on the outside, wired to the battery and the computer.' },
+      { id: 'plug',      start: [660, 1000], hint: 'The spark plug screws into the cylinder head, at the end of the thick lead.' },
+      { id: 'piston',    start: [850, 960], hint: 'The piston slides in the cylinder, under the spark plug.' },
+    ],
+    slots: {
+      core:      { x: 360, y: 255, accepts: ['core'] },
+      secondary: { x: 360, y: 255, accepts: ['secondary'] },
+      primary:   { x: 360, y: 255, accepts: ['primary'] },
+      plug:      { x: 700, y: 366, accepts: ['plug'] },
+      piston:    { x: 700, y: 430, accepts: ['piston'] },
+    },
+    steps: [
+      { t: 9.2,  name: 'Coil',       label: 'COIL',       caption: 'Check this out! The ignition coil is two coils of wire around an iron core.', focus: { secondary: 'red', primary: 'gold' } },
+      { t: 15.5, name: 'Cut-off',    label: 'CUT-OFF',    caption: 'Here’s the clever part! The computer cuts the current, and the coil makes thousands of volts in a flash!', focus: { secondary: 'red', primary: 'gold' } },
+      { t: 22.8, name: 'Spark plug', label: 'SPARK PLUG', caption: 'That jumps a tiny gap at the tip of the spark plug, as a spark!', focus: { spark: 'red' } },
+      { t: 28.1, name: 'Timing',     label: 'TIMING',     caption: 'And each plug fires just before the piston reaches the top.', focus: { spark: 'red', gas: 'red', piston: 'gold' } },
+      { t: 34.1, name: 'Fired',      label: 'Ignition',   caption: 'That’s how a spark plug fires!', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. But how can a small engine make big power? Find out more in the full video!' },
+
+    animate(t, dt, mode) {
+      const on = mode !== 'build';
+      const flowing = on && ON.some(([a, b]) => t >= a && t < b);
+      $('current').setAttribute('opacity', flowing ? 1 : 0);
+      $('cur1').style.strokeDashoffset = -(t * 40 % 20);
+      $('cur2').style.strokeDashoffset = -(t * 40 % 20);
+      // the computer's switch: closed while current flows, open when it cuts
+      $('switchArm').setAttribute('d', flowing || !on ? 'M110 300 L158 300' : 'M110 300 L150 278');
+
+      // after a cut: a high-voltage pulse runs down the lead, then the spark jumps the gap
+      const c = on ? lastCut(t) : -1, age = c < 0 ? 99 : t - c;
+      const len = 14 + 320 + 10 + 92 + 20;
+      $('ht').setAttribute('opacity', age < TRAVEL ? 1 : 0);
+      $('ht').style.strokeDashoffset = 36 - Math.min(1, age / TRAVEL) * (len + 36);
+      const sparkOn = age >= TRAVEL && age < TRAVEL + SPARK;
+      $('spark').setAttribute('opacity', sparkOn ? 1 : 0);
+      $('voltNote').setAttribute('opacity', on && t >= 15.6 && t < 22.6 ? 1 : 0);
+
+      // piston and crank (crank radius 40, rod 140, centre at y 610): rests at the bottom, then
+      // comes up steadily; the last cut fires the plug at 345 degrees, 15 degrees before the top
+      const th = on ? (t < 28.3 ? 180 : Math.min(540, 180 + 360 * (t - 28.3) / 4.4)) : 0;
+      const a = th * Math.PI / 180, px = 40 * Math.sin(a), py = 610 - 40 * Math.cos(a);
+      const pinY = py - Math.sqrt(140 * 140 - px * px);
+      cfg.moveSlot('piston', 0, pinY - 430);
+      $('rodL').setAttribute('d', `M700 ${pinY.toFixed(1)} L${(700 + px).toFixed(1)} ${py.toFixed(1)}`);
+      $('crankPin').setAttribute('cx', 700 + px); $('crankPin').setAttribute('cy', py);
+
+      // the mixture burns after the spark near the top, and pushes the piston down
+      const crown = pinY - 30;
+      $('gas').setAttribute('height', Math.max(0, crown - 368));
+      const fire = CUTS[CUTS.length - 1] + TRAVEL + SPARK;
+      $('gas').setAttribute('opacity', on && t >= fire ? 0.8 * (1 - sm(t, 33.2, 34.4)) : 0);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

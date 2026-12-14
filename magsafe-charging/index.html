@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How MagSafe Charging Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a magnetic phone charger together, press Run and watch how power jumps a gap with no plug: magnets, the handshake, two coils, a flipping magnetic field, the rectifier chip and the battery. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wire { fill: none; stroke: var(--gray-1); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-gold .wire { stroke: var(--gold); }
+  .cwo { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+  .cw { fill: none; stroke: var(--gray-2); stroke-width: 4; stroke-linecap: round; transition: stroke .3s; }
+  .f-red .cw { stroke: var(--red); }
+  .f-gold .cw { stroke: var(--gold); }
+  .sig { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 10 22; }
+  .fld { fill: none; stroke: var(--gray-1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-red .fld { stroke: var(--red); }
+  .f-gold .fld { stroke: var(--gold); }
+  .lvl { fill: var(--gray-2); transition: fill .3s; }
+  .f-green .lvl { fill: var(--green); }
+  .cable { fill: none; stroke: var(--ink); stroke-width: 12; stroke-linecap: round; }
+  .cablei { fill: none; stroke: var(--gray-3); stroke-width: 7; stroke-linecap: round; transition: stroke .3s; }
+  .f-gold .cablei { stroke: var(--gold); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Does Power Jump Into a Phone With No Plug?",
+  "description": "A ring of magnets pulls the charger into place, coil over coil. Current flips around the charger's coil over 100,000 times a second, making a changing magnetic field that reaches across the gap and pushes current in the phone's coil. A chip turns it into a one-way flow that fills the battery.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT58S",
+  "embedUrl": "https://www.youtube.com/embed/gJmNobIluU8",
+  "contentUrl": "https://www.youtube.com/shorts/gJmNobIluU8"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">MagSafe Charging</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Magnetic charger workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: the phone, opened up and seen from the side ===== -->
+      <g id="context">
+        <text id="pct" class="gauge-text halo" x="500" y="78">20%</text>
+        <text class="gauge-sub" x="500" y="98">BATTERY</text>
+        <rect class="ctx" x="170" y="110" width="660" height="148" rx="26"/>
+        <path class="ctx2" d="M186 124 H814 M186 134 H814"/>
+        <path class="ctx2" d="M200 246 H800"/>
+        <rect class="ctx2" x="700" y="150" width="70" height="40" rx="12"/>
+        <circle class="ctx2" cx="722" cy="170" r="10"/><circle class="ctx2" cx="750" cy="170" r="10"/>
+        <rect class="ctx2" x="160" y="150" width="10" height="34" rx="3"/>
+        <rect class="ctx2" x="830" y="160" width="10" height="50" rx="3"/>
+        <circle class="ctx2" cx="215" cy="190" r="4"/><circle class="ctx2" cx="785" cy="225" r="4"/>
+        <g data-f="wires">
+          <path class="wire" d="M600 212 Q640 200 640 178"/>
+          <path class="wire" d="M608 160 H558"/>
+          <path id="battWire" class="wire" d="M558 160 H548"/>
+        </g>
+        <text class="gauge-sub" x="880" y="140">PHONE</text>
+        <text class="gauge-sub" x="880" y="330">CHARGER</text>
+        <text id="noteSlow" class="gauge-sub" x="760" y="470" opacity="0">SLOWED DOWN, LAYERS SPREAD APART</text>
+
+        <!-- the cable to the charger -->
+        <g data-f="cable">
+          <path id="cableO" class="cable"/>
+          <path id="cableI" class="cablei"/>
+          <path id="cablePulse" class="sig" opacity="0"/>
+        </g>
+        <!-- pull arrows while the magnets snap it into place -->
+        <g id="pull" opacity="0">
+          <path class="motion" d="M300 340 V280 l-8 12 M300 280 l8 12"/>
+          <path class="motion" d="M700 340 V280 l-8 12 M700 280 l8 12"/>
+        </g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts (drawn in place, shifted to their own origin) ===== -->
+      <g id="parts">
+        <g id="battery" data-f="battery">
+          <g transform="translate(-385 -159)">
+            <rect class="solid fill" x="226" y="140" width="322" height="40" rx="6"/>
+            <path class="fine" d="M290 140 V180 M354 140 V180 M418 140 V180 M482 140 V180"/>
+            <rect class="solid" x="548" y="152" width="12" height="16" rx="2" style="stroke-width:2"/>
+            <g data-f="level"><rect id="level" class="lvl" x="232" y="170" width="60" height="5" rx="2"/></g>
+            <path class="fine" d="M240 148 h30 M240 154 h18"/>
+          </g>
+        </g>
+
+        <g id="chip" data-f="rect">
+          <g transform="translate(-630 -165)">
+            <rect class="solid fill" x="608" y="150" width="44" height="28" rx="3" style="stroke-width:2.5"/>
+            <path class="fine" d="M612 150 v-6 M620 150 v-6 M628 150 v-6 M636 150 v-6 M644 150 v-6 M612 178 v6 M620 178 v6 M628 178 v6 M636 178 v6 M644 178 v6"/>
+            <circle class="fine" cx="615" cy="157" r="2"/>
+          </g>
+        </g>
+
+        <g id="magnets" data-f="magnets">
+          <g transform="translate(-500 -215)">
+            <path id="magRingP" class="solid fill" fill-rule="evenodd" style="stroke-width:2"/>
+            <path id="magSegP" class="fine"/>
+          </g>
+        </g>
+
+        <g id="pcoil" data-f="pcoil">
+          <g transform="translate(-500 -215)">
+            <path id="pcoilO" class="cwo"/>
+            <path id="pcoilI" class="cw"/>
+            <path id="pcoilPulse" class="sig" opacity="0" data-f="current"/>
+            <rect class="dark" x="596" y="206" width="10" height="12" rx="2"/>
+          </g>
+        </g>
+
+        <g id="charger">
+          <g transform="translate(-500 -330)">
+            <path class="solid" d="M330 306 V354 A170 32 0 0 0 670 354 V306"/>
+            <ellipse class="solid" cx="500" cy="306" rx="170" ry="32"/>
+            <path class="fine" d="M330 340 A170 32 0 0 0 670 340"/>
+            <g data-f="magnets"><path id="magRingC" class="solid fill" fill-rule="evenodd" style="stroke-width:2"/><path id="magSegC" class="fine"/></g>
+            <g data-f="ccoil">
+              <path id="ccoilO" class="cwo"/>
+              <path id="ccoilI" class="cw"/>
+            </g>
+            <path id="ccoilPulse" class="sig" opacity="0"/>
+            <g data-f="cchip"><rect class="solid fill" x="560" y="356" width="40" height="18" rx="2" style="stroke-width:2"/></g>
+            <path class="fine" d="M564 356 v-4 M572 356 v-4 M580 356 v-4 M588 356 v-4 M596 356 v-4"/>
+            <rect class="dark" x="470" y="380" width="60" height="6" rx="3"/>
+          </g>
+        </g>
+      </g>
+
+      <g id="over">
+        <g id="field" data-f="field" opacity="0"></g>
+        <path id="talk" class="sig" opacity="0" d="M580 360 C640 330 690 250 630 188"/>
+        <path id="convPulse" class="sig" opacity="0" d="M600 212 Q640 200 640 178"/>
+        <path id="dcPulse" class="sig" opacity="0" d="M608 160 H548"/>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/gJmNobIluU8" target="_blank" rel="noopener">Watch on YouTube: How Does Power Jump Into a Phone With No Plug?</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const K = 0.19;            // ellipse squash: flat rings seen at a low angle
+
+  function spiral(cx, cy) {
+    let d = '';
+    for (let a = 0; a <= 5.5 * 2 * Math.PI; a += 0.05) {
+      const r = 120 - a / (2 * Math.PI) * 11;
+      d += (d ? ' L' : 'M') + (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * K * Math.sin(a)).toFixed(1);
+    }
+    return d;
+  }
+  function ring(cx, cy) {
+    const e = (rx) => `M${cx - rx} ${cy} a${rx} ${rx * K} 0 1 0 ${2 * rx} 0 a${rx} ${rx * K} 0 1 0 ${-2 * rx} 0 Z `;
+    let seg = '';
+    for (let i = 0; i < 16; i++) {
+      const a = i * Math.PI / 8;
+      seg += `M${(cx + 136 * Math.cos(a)).toFixed(1)} ${(cy + 136 * K * Math.sin(a)).toFixed(1)} L${(cx + 154 * Math.cos(a)).toFixed(1)} ${(cy + 154 * K * Math.sin(a)).toFixed(1)} `;
+    }
+    return [e(156) + e(134), seg];
+  }
+  (function draw() {
+    const sp = spiral(500, 215), sc = spiral(500, 306);
+    ['pcoilO', 'pcoilI', 'pcoilPulse'].forEach((id) => $(id).setAttribute('d', sp));
+    ['ccoilO', 'ccoilI', 'ccoilPulse'].forEach((id) => $(id).setAttribute('d', sc));
+    const [rp, sp2] = ring(500, 215), [rc, sc2] = ring(500, 306);
+    $('magRingP').setAttribute('d', rp); $('magSegP').setAttribute('d', sp2);
+    $('magRingC').setAttribute('d', rc); $('magSegC').setAttribute('d', sc2);
+    // field loops: up through the middle of both coils, back down outside
+    [80, 150, 220].forEach((w) => {
+      [1, -1].forEach((s) => {
+        el($('field'), 'path', { class: 'fld', d: `M500 420 V140 C500 90 ${500 + s * w} 80 ${500 + s * w} 260 C${500 + s * w} 440 500 450 500 420` });
+      });
+    });
+    el($('field'), 'path', { id: 'fldHead', class: 'fld', style: 'stroke-width:4' });
+  })();
+
+  let batt = 0.2;
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 460',
+    video: { id: 'gJmNobIluU8', start: 11.4, end: 57.3, poster: 'poster.jpg' },
+    parts: [
+      { id: 'battery', start: [240, 770], hint: 'The battery fills the top of the phone, under the screen.' },
+      { id: 'chip',    start: [520, 770], hint: 'The rectifier chip sits in the phone, between the coil and the battery.' },
+      { id: 'pcoil',   start: [760, 790], hint: 'The phone’s coil lies flat on the back of the phone, inside the magnet ring.' },
+      { id: 'magnets', start: [250, 900], hint: 'The phone’s ring of magnets goes around its coil, at the back.' },
+      { id: 'charger', start: [700, 940], hint: 'The charger goes under the phone, coil under coil.' },
+    ],
+    slots: {
+      battery: { x: 385, y: 159, accepts: ['battery'] },
+      chip:    { x: 630, y: 165, accepts: ['chip'] },
+      pcoil:   { x: 500, y: 215, accepts: ['pcoil'] },
+      magnets: { x: 500, y: 215, accepts: ['magnets'] },
+      charger: { x: 500, y: 330, accepts: ['charger'] },
+    },
+    steps: [
+      { t: 11.4, name: 'Snap',      label: 'Snap',      caption: 'First, a ring of magnets pulls the charger into place, coil over coil.', focus: { magnets: 'red' } },
+      { t: 16.6, name: 'Handshake', label: 'Handshake', caption: 'Then the two talk. The phone tells the charger how much power it wants.', focus: { rect: 'red', cchip: 'gold' } },
+      { t: 21.7, name: 'Current',   label: 'Current',   caption: 'Now current races around the charger’s coil, flipping over 100,000 times a second.', focus: { ccoil: 'red', cable: 'gold' } },
+      { t: 27.6, name: 'Field',     label: 'Field',     caption: 'Every flip makes a magnetic field that grows, shrinks and turns around.', focus: { field: 'red', ccoil: 'gold' } },
+      { t: 33.6, name: 'Induction', label: 'Induction', caption: 'Here’s the secret. That changing field reaches across the gap and pushes current in the phone’s coil.', focus: { pcoil: 'red', field: 'gold' } },
+      { t: 40.4, name: 'Convert',   label: 'Convert',   caption: 'But it still flips back and forth. So a chip turns it into a one-way flow.', focus: { rect: 'red', wires: 'gold' } },
+      { t: 45.3, name: 'Store',     label: 'Store',     caption: 'And that one-way flow fills the battery.', focus: { battery: 'red', wires: 'gold', level: 'green' } },
+      { t: 48.7, name: 'No plug',   label: 'MagSafe charging', caption: 'No plug. Just a gap. Energy jumps it, electrons never do. That’s how a magnetic charger works.', focus: { level: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to watch the energy jump the gap once more.' },
+
+    animate(t, dt, mode) {
+      const built = mode !== 'build';
+      // the charger is pulled up into line by the magnets
+      const snap = built ? 1 - sm(t, 12.2, 13.4) : 0;
+      const cdx = -70 * snap, cdy = 80 * snap;
+      cfg.moveSlot('charger', cdx, cdy);
+      const placed = cfg.isPlaced('charger');
+      const px = placed ? cdx : 0, py = placed ? cdy : 0;
+      const cab = `M${330 + px} ${340 + py} C${250 + px} ${350 + py} 200 420 40 440`;
+      ['cableO', 'cableI', 'cablePulse'].forEach((id) => $(id).setAttribute('d', cab));
+      $('pull').setAttribute('opacity', built ? sm(t, 11.6, 12.0) * (1 - sm(t, 15.6, 16.3)) : 0);
+      $('pull').setAttribute('transform', `translate(0 ${cdy})`);
+
+      // handshake: little signals hop both ways
+      const talk = built && t >= 16.8 && t < 21.6;
+      $('talk').setAttribute('opacity', talk ? 1 : 0);
+      $('talk').style.strokeDashoffset = (Math.floor((t - 16.8) / 1.2) % 2 ? 1 : -1) * ((t * 60) % 32);
+
+      // alternating current in the charger coil (and cable), hugely slowed down
+      const ac = Math.sin((t - 21.9) * 2 * Math.PI / 1.4);
+      const acOn = built && t >= 21.9 && t < 45.3;
+      $('ccoilPulse').setAttribute('opacity', acOn && t < 33.6 ? 1 : 0);
+      $('ccoilPulse').style.strokeDashoffset = 26 * ac;
+      $('cablePulse').setAttribute('opacity', acOn && t < 27.6 ? 1 : 0);
+      $('cablePulse').style.strokeDashoffset = 26 * ac;
+      $('noteSlow').setAttribute('opacity', built && t >= 22.4 && t < 41 ? 1 : 0);
+
+      // the field: grows, shrinks and turns around with every flip
+      const fOn = built ? sm(t, 27.6, 28.2) * (1 - sm(t, 40.2, 40.6)) : 0;
+      $('field').setAttribute('opacity', fOn);
+      const s = 0.25 + 0.75 * Math.abs(ac);
+      $('field').setAttribute('transform', `translate(500 280) scale(${s.toFixed(3)} 1) translate(-500 -280)`);
+      const up = ac >= 0 ? -1 : 1;
+      $('fldHead').setAttribute('d', `M488 ${268 - up * 12} L500 ${268 + up * 2} L512 ${268 - up * 12}`);
+
+      // induced current in the phone coil, then through the chip, then one way into the battery
+      const ind = built && t >= 35.5 && t < 45.3;
+      $('pcoilPulse').setAttribute('opacity', ind ? 1 : 0);
+      $('pcoilPulse').style.strokeDashoffset = -26 * ac;
+      const conv = built && t >= 40.4 && t < 57.3;
+      $('convPulse').setAttribute('opacity', conv ? 1 : 0);
+      $('convPulse').style.strokeDashoffset = 26 * ac;
+      $('dcPulse').setAttribute('opacity', built && t >= 42.6 ? 1 : 0);
+      $('dcPulse').style.strokeDashoffset = -((t * 50) % 32);
+
+      // battery: 20% until the flow arrives, then up to 80%
+      batt = built ? 0.2 + 0.6 * sm(t, 45.6, 55.5) : 0.2;
+      $('level').setAttribute('width', (310 * batt).toFixed(1));
+      $('pct').textContent = Math.round(batt * 100) + '%';
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

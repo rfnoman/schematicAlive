@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Car Steering Works: build a rack and pinion, turn it | Schematic Alive</title>
+<meta name="description" content="Put a rack-and-pinion steering system together, press Run or turn the wheel yourself, and see how one small wheel turns a whole car: pinion, rack and tie rods. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Car Steering Works",
+  "description": "The steering wheel spins a small gear at the bottom of the column, the pinion. Its teeth push a long toothed bar, the rack, left or right, and rods at each end swing the front wheels.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT39S",
+  "embedUrl": "https://www.youtube.com/embed/ynLOBmp9ovw",
+  "contentUrl": "https://www.youtube.com/shorts/ynLOBmp9ovw"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Steering</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Steering workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- car body outline, seen from above (front of the car is at the bottom) -->
+        <path class="ctx2" d="M40 170 V560 Q40 620 110 630 Q500 668 890 630 Q960 620 960 560 V170"/>
+        <text class="gauge-sub" x="500" y="652">FRONT OF THE CAR</text>
+
+        <!-- steering column -->
+        <path class="ctx" d="M494 182 V300 M506 182 V300"/>
+        <rect class="ctx" x="488" y="236" width="24" height="18" rx="3"/>
+
+        <!-- front wheels: each turns about its kingpin -->
+        <g id="wheelR" data-f="wheels">
+          <rect class="solid fill" x="890" y="250" width="50" height="160" rx="12"/>
+          <path class="fine" d="M890 280 h50 M890 310 h50 M890 350 h50 M890 380 h50"/>
+          <path d="M880 330 V391" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+          <rect class="solid" x="872" y="310" width="20" height="40" rx="4"/>
+        </g>
+        <circle class="solid" cx="880" cy="330" r="7"/>
+        <g id="wheelL" data-f="wheels">
+          <rect class="solid fill" x="60" y="250" width="50" height="160" rx="12"/>
+          <path class="fine" d="M60 280 h50 M60 310 h50 M60 350 h50 M60 380 h50"/>
+          <path d="M120 330 V391" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+          <rect class="solid" x="108" y="310" width="20" height="40" rx="4"/>
+        </g>
+        <circle class="solid" cx="120" cy="330" r="7"/>
+        <path id="turnArrow" class="motion" d="M440 600 Q500 615 560 600" opacity="0"/>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts ===== -->
+      <g id="parts">
+        <g id="swheel" data-f="swheel">
+          <path class="solid fill" fill-rule="evenodd" d="M-70 0 a70 70 0 1 0 140 0 a70 70 0 1 0 -140 0 Z M-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0 Z"/>
+          <path class="solid fill" d="M-57 -6 H-16 V6 H-57 Z M57 -6 H16 V6 H57 Z M-6 16 H6 V57 H-6 Z"/>
+          <circle class="solid fill" r="18"/>
+          <rect x="-4" y="-72" width="8" height="16" fill="#000"/>
+        </g>
+
+        <g id="rack" data-f="rack">
+          <rect class="solid fill" x="-200" y="-11" width="400" height="22" rx="3"/>
+          <path id="rackTeeth" class="solid fill" style="stroke-width:1.5"/>
+          <circle class="solid" cx="-200" cy="0" r="9"/>
+          <circle class="solid" cx="200" cy="0" r="9"/>
+        </g>
+
+        <g id="pinion" data-f="pinion">
+          <path id="pinionGear" class="solid fill" style="stroke-width:2"/>
+          <circle class="fine" r="22"/>
+          <rect x="-7" y="-7" width="14" height="14" fill="#000"/>
+        </g>
+
+        <g id="tieA" data-f="tierods">
+          <rect class="solid fill" x="0" y="-5" width="180" height="10" rx="4"/>
+          <rect class="solid fill" x="60" y="-8" width="44" height="16" rx="3"/>
+          <path class="fine" d="M70 -8 v16 M94 -8 v16"/>
+          <circle class="solid" cx="180" cy="0" r="9"/>
+        </g>
+        <g id="tieB" data-f="tierods">
+          <rect class="solid fill" x="0" y="-5" width="180" height="10" rx="4"/>
+          <rect class="solid fill" x="60" y="-8" width="44" height="16" rx="3"/>
+          <path class="fine" d="M70 -8 v16 M94 -8 v16"/>
+          <circle class="solid" cx="180" cy="0" r="9"/>
+        </g>
+      </g>
+
+      <!-- rack housing drawn over the rack as see-through lines -->
+      <g id="over">
+        <path class="ctx2" d="M310 377 H452 V405 H310 Z M548 377 H690 V405 H548 Z"/>
+        <path class="ctx2" d="M690 380 l8 -6 l8 12 l8 -12 l8 12 l8 -6 M690 402 l8 6 l8 -12 l8 12 l8 -12 l8 6"/>
+        <path class="ctx2" d="M310 380 l-8 -6 l-8 12 l-8 -12 l-8 12 l-8 -6 M310 402 l-8 6 l-8 -12 l-8 12 l-8 -12 l-8 6"/>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/ynLOBmp9ovw" target="_blank" rel="noopener">Watch on YouTube: How Car Steering Works</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+  // gear and rack teeth share one pitch: pinion pitch radius 36 px, 10 teeth
+  const R = 36, N = 10, PITCH = 2 * Math.PI * R / N;
+  (function drawGear() {
+    let d = '';
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * 2 * Math.PI, w = Math.PI / N;
+      const pts = [[R - 6, a - w * 0.55], [R + 7, a - w * 0.28], [R + 7, a + w * 0.28], [R - 6, a + w * 0.55]];
+      pts.forEach(([r, b], j) => { d += (i === 0 && j === 0 ? 'M' : 'L') + (r * Math.sin(b)).toFixed(1) + ' ' + (-r * Math.cos(b)).toFixed(1) + ' '; });
+    }
+    $('pinionGear').setAttribute('d', d + 'Z');
+    let t = '';
+    for (let x = -PITCH * 4.5; x <= PITCH * 4.5 + 0.1; x += PITCH) {
+      t += `M${(x - 6).toFixed(1)} -11 L${(x - 3).toFixed(1)} -19 L${(x + 3).toFixed(1)} -19 L${(x + 6).toFixed(1)} -11 Z `;
+    }
+    $('rackTeeth').setAttribute('d', t);
+  })();
+
+  // wheel angle that keeps the tie rod at its length (solved numerically)
+  const L = 180, ARM = 61;
+  function wheelAngle(kx, ky, rackEndX) {
+    let lo = -1, hi = 1;
+    const f = (p) => Math.hypot(kx - ARM * Math.sin(p) - rackEndX, ky + ARM * Math.cos(p) - 391) - L;
+    const sign = kx > 500 ? 1 : -1;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (f(mid) * sign > 0) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  let manual = 0, grab = null, mode = 'build';
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 20 1000 650',
+    video: { id: 'ynLOBmp9ovw', start: 6.3, end: 38.4, poster: 'poster.jpg' },
+    parts: [
+      { id: 'tieA',   start: [600, 760],  hint: 'Tie rods join the ends of the rack to the wheels.' },
+      { id: 'rack',   start: [300, 990],  hint: 'The rack is the long toothed bar, under the pinion.' },
+      { id: 'swheel', start: [130, 850],  hint: 'The steering wheel sits at the top of the column.' },
+      { id: 'pinion', start: [880, 990],  hint: 'The pinion is the small gear at the bottom of the column, on top of the rack.' },
+      { id: 'tieB',   start: [640, 870],  hint: 'Tie rods join the ends of the rack to the wheels.' },
+    ],
+    slots: {
+      swheel: { x: 500, y: 110, accepts: ['swheel'] },
+      pinion: { x: 500, y: 340, accepts: ['pinion'] },
+      rack:   { x: 500, y: 391, accepts: ['rack'] },
+      tieR:   { x: 700, y: 391, accepts: ['tieA', 'tieB'] },
+      tieL:   { x: 300, y: 391, accepts: ['tieA', 'tieB'], mirror: true },
+    },
+    steps: [
+      { t: 6.3,  name: 'Steering wheel', label: 'Pinion', caption: 'Check this out! The wheel spins a small gear, way down at the bottom.', focus: { pinion: 'red', swheel: 'gold' } },
+      { t: 12.1, name: 'Pinion',   label: 'Pinion',   caption: 'It’s called the pinion!', focus: { pinion: 'red', swheel: 'gold' } },
+      { t: 14.4, name: 'Teeth',    label: 'Rack',     caption: 'Here’s the clever part! Its teeth push a long toothed bar,', focus: { rack: 'red', pinion: 'gold' } },
+      { t: 20.1, name: 'Rack',     label: 'Rack',     caption: 'the rack, to the left or to the right!', focus: { rack: 'red', pinion: 'gold' } },
+      { t: 23.4, name: 'Tie rods', label: 'Tie rods', caption: 'Rods at each end swing the front wheels, and the car turns!', focus: { tierods: 'red', wheels: 'green' } },
+      { t: 29.2, name: 'Turned',   label: 'Steering', caption: 'That’s how steering works!', focus: { wheels: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Grab the steering wheel and turn it yourself! What stops the car bouncing over every bump? Find out in the full video!' },
+
+    animate(t, dt, m) {
+      mode = m;
+      // steering wheel angle in degrees: back and forth while explained, then held turned
+      let a;
+      if (m === 'running') {
+        const osc = Math.sin(2 * Math.PI * (t - 8.2) / 6.3) * sm(t, 8, 9) * (1 - sm(t, 26, 27.5));
+        a = 60 * osc + 45 * sm(t, 27.5, 29);
+        manual = a;
+      } else {
+        a = m === 'build' ? 0 : manual;
+      }
+      const rad = a * Math.PI / 180;
+      const dx = -R * rad;                      // clockwise wheel -> pinion bottom moves left -> rack left
+      cfg.moveSlot('swheel', 0, 0, a);
+      cfg.moveSlot('pinion', 0, 0, a);
+      cfg.moveSlot('rack', dx, 0);
+      const built = cfg.isPlaced('rack') && cfg.isPlaced('tieR') && cfg.isPlaced('tieL');
+      const k = built ? 1 : 0;
+      const pR = wheelAngle(880, 330, 700 + dx * k), pL = wheelAngle(120, 330, 300 + dx * k);
+      $('wheelR').setAttribute('transform', `rotate(${pR * 180 / Math.PI} 880 330)`);
+      $('wheelL').setAttribute('transform', `rotate(${pL * 180 / Math.PI} 120 330)`);
+      // tie rods run from the rack ends to the steering arms
+      const aRx = 880 - ARM * Math.sin(pR), aRy = 330 + ARM * Math.cos(pR);
+      const aLx = 120 - ARM * Math.sin(pL), aLy = 330 + ARM * Math.cos(pL);
+      cfg.moveSlot('tieR', dx * k, 0, Math.atan2(aRy - 391, aRx - (700 + dx * k)) * 180 / Math.PI);
+      cfg.moveSlot('tieL', dx * k, 0, -Math.atan2(aLy - 391, (300 + dx * k) - aLx) * 180 / Math.PI);
+      $('turnArrow').setAttribute('opacity', m === 'build' ? 0 : Math.min(1, Math.abs(a) / 30));
+      $('turnArrow').setAttribute('d', a >= 0 ? 'M560 600 Q500 615 440 610 l12 -8 M440 610 l12 8' : 'M440 600 Q500 615 560 610 l-12 -8 M560 610 l-12 8');
+    },
+  };
+  SchematicPlay.mount(cfg);
+
+  // after it's built: turn the steering wheel yourself
+  svg.addEventListener('pointerdown', (e) => {
+    if (mode !== 'ready' && mode !== 'done') return;
+    if (!e.target.closest('#swheel')) return;
+    const q = cfg.svgPoint(e);
+    grab = { a0: Math.atan2(q.y - 110, q.x - 500), m0: manual };
+    svg.setPointerCapture?.(e.pointerId);
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!grab) return;
+    const q = cfg.svgPoint(e);
+    let d = (Math.atan2(q.y - 110, q.x - 500) - grab.a0) * 180 / Math.PI;
+    if (d > 180) d -= 360; if (d < -180) d += 360;
+    manual = Math.max(-120, Math.min(120, grab.m0 + d));
+  });
+  const up = () => { grab = null; };
+  svg.addEventListener('pointerup', up);
+  svg.addEventListener('pointercancel', up);
+})();
+</script>
+</body>
+</html>

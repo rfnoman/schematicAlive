@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Washing Machine Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a front-loading washing machine together, press Run and watch it fill, wash, drain and spin: inlet valve, soap drawer, drum and paddles, belt drive and drain pump. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .spr { fill: none; stroke: #000; stroke-width: 2.4; stroke-linejoin: round; transition: stroke .3s; }
+  .f-gold .spr { stroke: var(--gold); stroke-width: 3.4; }
+  .hose-o { fill: none; stroke: #000; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+  .hose-i { fill: none; stroke: var(--gray-3); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-gold .hose-i { stroke: var(--gold); }
+  .water-run { fill: none; stroke: var(--gray-2); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 60 6; transition: stroke .3s; }
+  .f-green .water-run { stroke: var(--green); }
+  .spray { fill: none; stroke: var(--gray-2); stroke-width: 4; stroke-linecap: round; transition: stroke .3s; }
+  .f-green .spray { stroke: var(--green); }
+  .rib { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 3 9; }
+  #over { pointer-events: none; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "What Happens Inside a Washing Machine?",
+  "description": "Dirty clothes go in, clean clothes come out. A valve lets water in through the soap drawer, a motor and belt turn the drum slowly with more force, paddles tumble the clothes, a pump drains the water and the drum spins fast while springs and shock absorbers soak up the shaking.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT53S",
+  "embedUrl": "https://www.youtube.com/embed/P5QlsvrbyXA",
+  "contentUrl": "https://www.youtube.com/shorts/P5QlsvrbyXA"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Washing Machine</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Washing machine workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- cabinet with the front taken off -->
+        <rect class="ctx" x="110" y="60" width="480" height="570" rx="8"/>
+        <path class="ctx" d="M110 112 H590"/>
+        <circle class="ctx2" cx="420" cy="86" r="14"/><path class="ctx2" d="M420 86 l8 -8"/>
+        <rect class="ctx2" x="300" y="76" width="70" height="20" rx="3"/>
+        <circle class="ctx2" cx="470" cy="86" r="5"/><circle class="ctx2" cx="490" cy="86" r="5"/>
+        <path class="ctx2" d="M110 600 H590"/>
+        <rect class="ctx" x="126" y="630" width="30" height="12" rx="2"/>
+        <rect class="ctx" x="544" y="630" width="30" height="12" rx="2"/>
+        <path class="ctx2" d="M40 642 H660"/>
+        <!-- standpipe the drain hose hangs in -->
+        <rect class="ctx" x="622" y="240" width="20" height="402" rx="2"/>
+
+        <!-- tub: hangs on springs, sits on shock absorbers -->
+        <g data-f="springs">
+          <path id="springL" class="spr"/>
+          <path id="springR" class="spr"/>
+          <line id="dampL" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+          <line id="dampR" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+          <rect id="dampLb" class="solid fill" x="-9" y="0" width="18" height="44" rx="4" style="stroke-width:2"/>
+          <rect id="dampRb" class="solid fill" x="-9" y="0" width="18" height="44" rx="4" style="stroke-width:2"/>
+        </g>
+        <path class="ctx2" d="M226 610 h28 M446 610 h28"/>
+
+        <g id="tub">
+          <circle class="ctx" cx="350" cy="365" r="185" style="stroke-width:3"/>
+          <circle class="ctx2" cx="350" cy="365" r="191"/>
+          <path class="ctx" d="M330 550 v12 h40 v-12"/>
+        </g>
+
+        <!-- water: in the tub, coming in, going out -->
+        <g data-f="water">
+          <path id="waterBody" class="fluid"/>
+          <path id="pour" class="water-run" d="M590 88 H250 M205 108 Q205 170 232 222 Q262 330 296 470" opacity="0"/>
+          <g id="sprays" opacity="0"></g>
+        </g>
+        <path class="pipe" style="stroke-width:12" d="M590 88 H556 M504 88 H250"/>
+        <path class="pipe" style="stroke-width:10" d="M205 106 Q205 170 232 222"/>
+        <g data-f="water"><path id="inlet" class="fluid-line" style="stroke-width:5" d="M590 88 H556 M504 88 H250 M205 106 Q205 170 232 222"/></g>
+
+        <!-- clothes, tumbling inside the drum -->
+        <g data-f="clothes" id="clothes" opacity="0">
+          <path id="cl0" class="solid fill" style="stroke-width:2" d="M-24 -10 Q-12 -20 0 -12 Q14 -22 24 -8 Q30 6 18 12 Q4 20 -8 14 Q-26 14 -24 -10 Z M-10 -6 q8 6 18 0"/>
+          <path id="cl1" class="solid fill" style="stroke-width:2" d="M-20 -14 Q0 -20 20 -12 Q28 0 20 12 Q0 18 -18 12 Q-28 0 -20 -14 Z M-12 0 h20"/>
+          <path id="cl2" class="solid fill" style="stroke-width:2" d="M-26 -6 Q-16 -18 0 -14 Q20 -16 26 -2 Q20 14 4 14 Q-16 18 -26 -6 Z M-4 -10 v16"/>
+        </g>
+
+        <!-- sump to pump, drain hose to the standpipe -->
+        <path class="pipe" style="stroke-width:12" d="M350 562 Q350 596 472 592"/>
+        <g data-f="hose">
+          <path class="hose-o" d="M528 592 H572 V140 Q572 112 600 112 Q632 112 632 140 V256"/>
+          <path class="hose-i" d="M528 592 H572 V140 Q572 112 600 112 Q632 112 632 140 V256"/>
+          <path class="fine" d="M566 300 h12 M566 420 h12 M566 540 h12"/>
+        </g>
+        <g data-f="water"><path id="drainRun" class="water-run" style="stroke-width:4" d="M350 562 Q350 596 472 592 M528 592 H572 V140 Q572 112 600 112 Q632 112 632 140 V256" opacity="0"/></g>
+
+        <!-- belt drive, seen from the back -->
+        <rect class="ctx" x="670" y="96" width="316" height="534" rx="10"/>
+        <text class="gauge-sub" x="828" y="86">BELT DRIVE, SEEN FROM THE BACK</text>
+        <circle class="ctx2" cx="828" cy="270" r="150"/>
+        <path class="ctx2" d="M828 270 L828 120 M698 345 L828 270 L958 345"/>
+        <rect class="ctx" x="814" y="256" width="28" height="28" rx="4"/>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts ===== -->
+      <g id="parts">
+        <g id="drum" data-f="drum">
+          <path class="solid fill" fill-rule="evenodd" d="M-165 0 a165 165 0 1 0 330 0 a165 165 0 1 0 -330 0 Z M-155 0 a155 155 0 1 1 310 0 a155 155 0 1 1 -310 0 Z"/>
+          <g id="drumHoles"></g>
+          <g data-f="paddles">
+            <path class="solid fill" d="M-14 155 L-8 126 H8 L14 155 Z" style="stroke-width:2"/>
+            <path class="solid fill" d="M-14 155 L-8 126 H8 L14 155 Z" transform="rotate(120)" style="stroke-width:2"/>
+            <path class="solid fill" d="M-14 155 L-8 126 H8 L14 155 Z" transform="rotate(240)" style="stroke-width:2"/>
+          </g>
+        </g>
+
+        <g id="dpulley" data-f="dpulley">
+          <path class="solid fill" fill-rule="evenodd" d="M-110 0 a110 110 0 1 0 220 0 a110 110 0 1 0 -220 0 Z M-96 0 a96 96 0 1 1 192 0 a96 96 0 1 1 -192 0 Z"/>
+          <circle class="fine" r="104"/>
+          <path class="solid fill" d="M-8 -22 Q-20 -60 -10 -97 H10 Q-2 -60 8 -22 Z" style="stroke-width:2"/>
+          <path class="solid fill" d="M-8 -22 Q-20 -60 -10 -97 H10 Q-2 -60 8 -22 Z" transform="rotate(120)" style="stroke-width:2"/>
+          <path class="solid fill" d="M-8 -22 Q-20 -60 -10 -97 H10 Q-2 -60 8 -22 Z" transform="rotate(240)" style="stroke-width:2"/>
+          <circle class="solid fill" r="26"/>
+          <circle class="fine" r="16"/>
+          <circle cx="0" cy="-10" r="3" fill="#000"/><circle cx="8.7" cy="5" r="3" fill="#000"/><circle cx="-8.7" cy="5" r="3" fill="#000"/>
+        </g>
+
+        <g id="motor" data-f="motor">
+          <rect class="solid" x="-64" y="-8" width="16" height="30" rx="3" style="stroke-width:2"/>
+          <rect class="solid" x="48" y="-8" width="16" height="30" rx="3" style="stroke-width:2"/>
+          <circle class="fine" cx="-56" cy="14" r="3"/><circle class="fine" cx="56" cy="14" r="3"/>
+          <circle class="solid fill" r="50"/>
+          <path class="fine" d="M-30 -24 h60 M-36 -12 h72 M-38 0 h76 M-36 12 h72 M-30 24 h60"/>
+          <circle cx="0" cy="0" r="22" fill="#fff" stroke="#000" stroke-width="2"/>
+          <g id="mpul">
+            <circle class="solid" r="15" style="stroke-width:2"/>
+            <circle class="fine" r="10"/>
+            <path class="fine" d="M0 -10 V10 M-10 0 H10"/>
+          </g>
+          <path class="fine" d="M30 40 q20 14 40 10"/>
+        </g>
+
+        <g id="valve" data-f="valve">
+          <rect class="solid fill" x="-26" y="-12" width="52" height="24" rx="4"/>
+          <rect class="solid fill" x="-14" y="-42" width="28" height="30" rx="3" style="stroke-width:2"/>
+          <path class="fine" d="M-14 -34 h28 M-14 -27 h28 M-14 -20 h28"/>
+          <rect id="plunger" x="-4" y="-12" width="8" height="10" fill="#000"/>
+          <path class="fine" d="M-26 0 h-4 M26 0 h4"/>
+          <path class="fine" d="M14 -36 q14 -2 16 -14"/>
+        </g>
+
+        <g id="drawer" data-f="drawer">
+          <rect class="solid fill" x="-62" y="-20" width="124" height="40" rx="4"/>
+          <rect x="-54" y="-12" width="70" height="26" rx="3" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <path class="ctx2" d="M-50 10 l8 -6 l6 4 l8 -6 l8 5 l8 -6 l8 5 l8 -4 l6 4 l4 4"/>
+          <rect x="22" y="-12" width="32" height="26" rx="3" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <path class="fine" d="M-62 -8 h-8 v16 h8"/>
+        </g>
+
+        <g id="pump" data-f="pump">
+          <rect class="solid fill" x="-28" y="-22" width="56" height="44" rx="8"/>
+          <circle cx="0" cy="0" r="15" fill="#fff" stroke="#000" stroke-width="1.5"/>
+          <g id="imp"><path class="fine" d="M0 -13 V13 M-13 0 H13 M-9 -9 L9 9 M-9 9 L9 -9" style="stroke-width:2"/></g>
+          <rect class="solid" x="-44" y="-10" width="16" height="20" rx="3" style="stroke-width:2"/>
+          <path class="fine" d="M-40 -6 v12 M-34 -6 v12"/>
+        </g>
+      </g>
+
+      <!-- belt over the pulleys -->
+      <g id="over">
+        <g data-f="belt" id="belt" opacity="0">
+          <path id="beltO" fill="none" stroke="#000" stroke-width="10" stroke-linejoin="round"/>
+          <path id="beltI" class="hose-i" style="stroke-width:5"/>
+          <path id="beltRib" class="rib"/>
+        </g>
+        <text id="noteSlow" class="gauge-sub" x="350" y="40" opacity="0">SPIN SHOWN 10 TIMES SLOWER</text>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/P5QlsvrbyXA" target="_blank" rel="noopener">Watch on YouTube: What Happens Inside a Washing Machine?</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const f1 = (n) => n.toFixed(1);
+  const CX = 350, CY = 365;                 // drum centre (front view)
+  const PX = 828, PY = 270, PR = 110;       // drum pulley (back view)
+  const MX = 828, MY = 545, MR = 110 / 7.75; // motor pulley: 4 cm vs 31 cm, ratio 7.75
+
+  // ---- drawn once
+  (function draw() {
+    let h = '';
+    for (let i = 0; i < 40; i++) { const a = i / 40 * 2 * Math.PI; h += `<circle cx="${f1(160 * Math.cos(a))}" cy="${f1(160 * Math.sin(a))}" r="2.4" fill="#fff" stroke="#000" stroke-width=".8"/>`; }
+    $('drumHoles').innerHTML = h;
+    let s = '';
+    for (let i = 0; i < 12; i++) s += `<path class="spray" d="M0 -168 q3 -10 0 -20"/>`;
+    $('sprays').innerHTML = s;
+    // belt: two straight runs tangent to both pulleys, wrapped round each
+    const d = MY - PY, al = Math.asin((PR - MR) / d), c = Math.cos(al), sn = Math.sin(al);
+    const bL = [PX - PR * c, PY + PR * sn], bR = [PX + PR * c, PY + PR * sn];
+    const sL = [MX - MR * c, MY + MR * sn], sR = [MX + MR * c, MY + MR * sn];
+    const belt = `M${f1(bL[0])} ${f1(bL[1])} L${f1(sL[0])} ${f1(sL[1])} A${f1(MR)} ${f1(MR)} 0 1 0 ${f1(sR[0])} ${f1(sR[1])} L${f1(bR[0])} ${f1(bR[1])} A${PR} ${PR} 0 1 0 ${f1(bL[0])} ${f1(bL[1])} Z`;
+    ['beltO', 'beltI', 'beltRib'].forEach((id) => $(id).setAttribute('d', belt));
+  })();
+
+  // drum speed in turns a second over video time, integrated once into an angle table
+  const speed = (t) => 0.83 * sm(t, 16.4, 17.4) * (1 - sm(t, 31.8, 32.8))          // wash: about 50 rpm
+                     + 2.0 * sm(t, 36.6, 38.6) * (1 - sm(t, 44.8, 46.2));         // spin, shown 10x slower (120 rpm)
+  const DT = 0.01, turns = [0];
+  for (let i = 1; i <= 6000; i++) turns.push(turns[i - 1] + speed(i * DT) * DT);
+  const turnsAt = (t) => { const i = Math.max(0, Math.min(5999, Math.floor(t / DT))); const f = t / DT - i; return turns[i] + (turns[i + 1] - turns[i]) * Math.max(0, Math.min(1, f)); };
+
+  function springPath(x, y1, y2) {
+    let p = `M${x} ${y1} v8 `; const n = 8, step = (y2 - y1 - 16) / n;
+    for (let i = 0; i < n; i++) p += `l${i % 2 ? -10 : 10} ${f1(step / 2)} l${i % 2 ? 10 : -10} ${f1(step / 2)} `;
+    return p + 'v8';
+  }
+
+  // clothes: carried up the rising side by the drum, then falling back; pinned to the wall in the spin
+  function clothPos(k, rev, wash, spin) {
+    const rest = [CX - 30 + k * 30, CY + 126 - (k === 1 ? 14 : 0)];
+    let p = ((rev + k / 3) % 1 + 1) % 1, w;
+    if (p < 1 / 3) { const a = Math.PI / 2 + p * 2 * Math.PI; w = [CX + 128 * Math.cos(a), CY + 128 * Math.sin(a)]; }
+    else if (p < 0.5) { const q = (p - 1 / 3) / (1 / 6), a0 = Math.PI / 2 + 2 * Math.PI / 3; const x0 = CX + 128 * Math.cos(a0), y0 = CY + 128 * Math.sin(a0);
+      w = [x0 + (rest[0] - x0) * q, y0 + (rest[1] - y0) * q * q]; }
+    else { const q = (p - 0.5) / 0.5; w = [rest[0] + (CX - rest[0]) * q, rest[1] + (CY + 128 - rest[1]) * q]; }
+    const a = rev * 2 * Math.PI + k * 2 * Math.PI / 3 + Math.PI / 2;
+    const s = [CX + 138 * Math.cos(a), CY + 138 * Math.sin(a)];
+    const x = rest[0] + (w[0] - rest[0]) * wash, y = rest[1] + (w[1] - rest[1]) * wash;
+    return [x + (s[0] - x) * spin, y + (s[1] - y) * spin, (a * 180 / Math.PI) * spin];
+  }
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 25 1000 650',
+    video: { id: 'P5QlsvrbyXA', start: 10.4, end: 52.6, poster: 'poster.jpg' },
+    parts: [
+      { id: 'drum',    start: [210, 905], hint: 'The drum hangs in the middle of the tub, inside the cabinet.' },
+      { id: 'dpulley', start: [500, 860], hint: 'The big pulley is bolted to the back of the drum: look at the back view on the right.' },
+      { id: 'motor',   start: [730, 815], hint: 'The motor hangs under the tub: in the back view it sits below the big pulley.' },
+      { id: 'valve',   start: [890, 815], hint: 'The inlet valve sits at the top at the back, where the tap hose comes in.' },
+      { id: 'drawer',  start: [500, 1030], hint: 'The soap drawer slides in at the top left.' },
+      { id: 'pump',    start: [730, 990], hint: 'The drain pump sits at the bottom, under the tub.' },
+    ],
+    slots: {
+      drum:    { x: CX, y: CY, accepts: ['drum'] },
+      dpulley: { x: PX, y: PY, accepts: ['dpulley'] },
+      motor:   { x: MX, y: MY, accepts: ['motor'] },
+      valve:   { x: 530, y: 88, accepts: ['valve'] },
+      drawer:  { x: 190, y: 88, accepts: ['drawer'] },
+      pump:    { x: 500, y: 592, accepts: ['pump'] },
+    },
+    steps: [
+      { t: 10.4, name: 'Valve',       label: 'Fill',  caption: 'First, a valve opens.', focus: { valve: 'red', drawer: 'gold', water: 'green' } },
+      { t: 12.6, name: 'Soap drawer', label: 'Fill',  caption: 'Water flows through the soap drawer and into the drum.', focus: { valve: 'red', drawer: 'gold', water: 'green' } },
+      { t: 16.3, name: 'Motor',       label: 'Motor', caption: 'At the back, a motor turns a small pulley.', focus: { motor: 'red', belt: 'gold', dpulley: 'green' } },
+      { t: 19.5, name: 'Belt',        label: 'Motor', caption: 'A belt turns a much bigger one, so the drum turns slower but with more force.', focus: { motor: 'red', belt: 'gold', dpulley: 'green' } },
+      { t: 25.6, name: 'Paddles',     label: 'Wash',  caption: 'Paddles inside the drum lift the clothes and drop them into the soapy water, again and again.', focus: { paddles: 'red', clothes: 'gold', water: 'green' } },
+      { t: 32.3, name: 'Pump',        label: 'Drain', caption: 'Then a pump pushes the dirty water out through a hose.', focus: { pump: 'red', hose: 'gold', water: 'green' } },
+      { t: 36.6, name: 'Spin',        label: 'Spin',  caption: 'Now the drum spins very fast.', focus: { drum: 'red', springs: 'gold' } },
+      { t: 39.4, name: 'Springs',     label: 'Spin',  caption: 'Water flies out through tiny holes, and springs and shock absorbers soak up the shaking.', focus: { drum: 'red', springs: 'gold', water: 'green' } },
+      { t: 45.6, name: 'Clean',       label: 'Washing machine', caption: 'Clean water rinses, one more spin, and your clothes are clean.', focus: {} },
+      { t: 49.9, name: 'That’s how', label: 'Washing machine', caption: 'That’s how a washing machine works.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to watch the belt, the paddles or the spin once more.' },
+
+    animate(t, dt, mode) {
+      const on = mode === 'build' ? 0 : 1;
+      const rev = on ? turnsAt(t) : 0;
+      const spd = on ? speed(t) : 0;
+      const spin = on ? sm(t, 36.6, 38.6) * (1 - sm(t, 44.8, 46.2)) : 0;
+      const wash = Math.min(1, (on ? 0.83 * sm(t, 16.4, 17.4) * (1 - sm(t, 31.8, 32.8)) : 0) / 0.83);
+      // the tub shakes a little in the spin, on its springs and shock absorbers
+      const sx = 4 * Math.sin(t * 2 * Math.PI * 2) * spin, sy = 3 * Math.cos(t * 2 * Math.PI * 2) * spin;
+      $('tub').setAttribute('transform', `translate(${f1(sx)} ${f1(sy)})`);
+      cfg.moveSlot('drum', sx, sy, rev * 360);
+      cfg.moveSlot('dpulley', 0, 0, rev * 360);
+      $('mpul').setAttribute('transform', `rotate(${(rev * 7.75 * 360) % 360})`);
+      $('springL').setAttribute('d', springPath(244 + sx, 118, 213 + sy));
+      $('springR').setAttribute('d', springPath(456 + sx, 118, 213 + sy));
+      [['L', 272, 240], ['R', 428, 460]].forEach(([s, tx, bx]) => {
+        const x1 = tx + sx, y1 = 533 + sy, x2 = bx, y2 = 612;
+        const l = $('damp' + s); l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+        const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI - 90;
+        $('damp' + s + 'b').setAttribute('transform', `translate(${f1(x2 + (x1 - x2) * 0.55)} ${f1(y2 + (y1 - y2) * 0.55)}) rotate(${f1(ang)})`);
+      });
+      // belt runs only when both pulleys are on
+      const beltOn = cfg.isPlaced('dpulley') && cfg.isPlaced('motor');
+      $('belt').setAttribute('opacity', beltOn ? 1 : 0);
+      $('beltRib').style.strokeDashoffset = rev * 2 * Math.PI * PR;
+      // water: fills, sloshes while washing, drains; streaks fly out in the spin
+      const lvl = on ? 74 * sm(t, 12.8, 16.2) * (1 - sm(t, 32.6, 35.8)) : 0;
+      if (lvl > 0.5) {
+        const R = 183, yS = CY + R - lvl, hw = Math.sqrt(R * R - (R - lvl) ** 2), wave = 6 * wash * Math.sin(t * 3);
+        $('waterBody').setAttribute('d', `M${f1(CX - hw + sx)} ${f1(yS + wave + sy)} Q${f1(CX + sx)} ${f1(yS - wave * 0.5 + sy)} ${f1(CX + hw + sx)} ${f1(yS - wave + sy)} A${R} ${R} 0 0 1 ${f1(CX - hw + sx)} ${f1(yS + wave + sy)} Z`);
+      } else $('waterBody').setAttribute('d', '');
+      const filling = on * sm(t, 10.6, 11.0) * (1 - sm(t, 15.6, 16.2));
+      $('pour').setAttribute('opacity', filling); $('pour').style.strokeDashoffset = -t * 120;
+            $('plunger').setAttribute('y', -12 - 8 * filling);
+      const draining = on * sm(t, 32.4, 32.8) * (1 - sm(t, 36.0, 36.5));
+      $('drainRun').setAttribute('opacity', draining); $('drainRun').style.strokeDashoffset = -t * 120;
+      $('imp').setAttribute('transform', `rotate(${(on ? t : 0) * 900 * draining})`);
+      const sp = spin * (1 - sm(t, 43.5, 44.8));
+      $('sprays').setAttribute('opacity', sp);
+      $('sprays').setAttribute('transform', `translate(${f1(CX + sx)} ${f1(CY + sy)})`);
+      $('sprays').querySelectorAll('path').forEach((p, i) => {
+        const a = i * 30 + (rev * 360) % 30 + ((t * 7 + i * 0.37) % 1) * 8;
+        p.setAttribute('transform', `rotate(${f1(a)}) translate(0 ${f1(-((t * 3 + i * 0.29) % 1) * 10)})`);
+      });
+      // clothes
+      $('clothes').setAttribute('opacity', cfg.isPlaced('drum') && on ? 1 : 0);
+      for (let k = 0; k < 3; k++) {
+        const [x, y, r] = clothPos(k, rev, wash, spin);
+        $('cl' + k).setAttribute('transform', `translate(${f1(x + sx)} ${f1(y + sy)}) rotate(${f1(r + k * 30)})`);
+      }
+      const show = (id, a, b) => $(id).setAttribute('opacity', on * sm(t, a, a + 0.3) * (1 - sm(t, b - 0.3, b)));
+      show('noteSlow', 37.7, 45.3);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

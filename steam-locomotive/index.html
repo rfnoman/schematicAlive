@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Steam Locomotive Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a steam locomotive together, press Run and watch fire and water pull a train: firebox, fire tubes, boiling water, regulator, slide valve, piston, rods, wheels and the chuff. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wisp { fill: none; stroke: var(--gray-2); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 40 22; transition: stroke .3s; }
+  .f-green .wisp { stroke: var(--green); }
+  .puff { fill: none; stroke: var(--gray-2); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-green .puff { stroke: var(--green); }
+  .pathline { fill: none; stroke: var(--gray-2); stroke-width: 3; stroke-dasharray: 8 8; transition: stroke .3s; }
+  .f-green .pathline { stroke: var(--green); }
+  .gas { fill: var(--gray-3); stroke: none; transition: fill .3s; }
+  .f-green .gas { fill: var(--green); fill-opacity: .55; }
+  .ballast { fill: none; stroke: var(--gray-2); stroke-width: 10; stroke-dasharray: 34 30; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Why Steam Trains Go Chuff Chuff",
+  "description": "Coal burns in the firebox and hot gas rushes through tubes in the boiler, boiling the water around them. The regulator lets steam down to a sliding valve, which pushes the piston back and forth. Rods turn the wheels, and used steam blasts up the chimney: that's the chuff.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT53S",
+  "embedUrl": "https://www.youtube.com/embed/BVDiNkK-3Sg",
+  "contentUrl": "https://www.youtube.com/shorts/BVDiNkK-3Sg"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Steam Locomotive</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Steam locomotive workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: the engine, side cut open (front / chimney on the left) ===== -->
+      <g id="context">
+        <!-- track: rail, and sleepers that move under the engine -->
+        <path id="sleepers" class="ballast" d="M0 622 H1000"/>
+        <path class="ctx" d="M0 610 H1000"/>
+        <path class="ctx2" d="M0 616 H1000"/>
+
+        <!-- frame and running board -->
+        <path class="ctx2" d="M60 470 H880 M60 500 H880"/>
+        <path class="ctx" d="M96 420 H880"/>
+        <path class="ctx2" d="M96 426 H880"/>
+        <!-- buffer beam and buffers, lamp -->
+        <rect class="ctx" x="80" y="440" width="20" height="70" rx="2"/>
+        <path class="ctx" d="M80 455 h-22 v18 h22 M80 480 h-22 v18 h22"/>
+        <rect class="ctx" x="50" y="452" width="8" height="24" rx="3"/><rect class="ctx" x="50" y="477" width="8" height="24" rx="3"/>
+        <rect class="ctx2" x="84" y="418" width="14" height="18" rx="2"/>
+        <!-- sandbox, steps -->
+        <rect class="ctx2" x="560" y="404" width="44" height="16" rx="3"/>
+        <path class="ctx2" d="M860 470 v44 h20 M866 492 h14"/>
+
+        <!-- smokebox -->
+        <path class="ctx" d="M250 196 H120 Q104 196 104 214 V398 Q104 416 120 416 H250"/>
+        <path class="ctx2" d="M112 210 Q100 306 112 402"/>
+        <circle class="ctx2" cx="108" cy="306" r="5"/>
+        <!-- boiler barrel, cut open -->
+        <path class="ctx" d="M250 204 H760 M250 406 H760"/>
+        <path class="ctx2" d="M250 212 H760 M250 398 H760"/>
+        <path class="ctx" d="M250 204 V406 M760 204 V406"/>
+        <path class="ctx2" d="M340 204 v-4 M460 204 v-4 M600 204 v-4 M700 204 v-4"/>
+        <path class="ctx2" d="M260 240 H740" stroke-dasharray="2 10"/>
+        <!-- firebox and cab -->
+        <path class="ctx" d="M760 200 Q760 186 776 186 H864 Q880 186 880 200 V462 H760"/>
+        <path class="ctx2" d="M768 212 V446 H872 V212 Q872 196 858 196 H782 Q768 196 768 212"/>
+        <path class="ctx" d="M790 446 V462 M850 446 V462"/>
+        <path class="ctx2" d="M780 438 H860" stroke-dasharray="6 5"/>
+        <path class="ctx" d="M776 374 L840 346"/>
+        <path class="ctx" d="M880 470 V150 M870 140 Q930 118 996 136 M880 150 H990"/>
+        <rect class="ctx" x="900" y="184" width="44" height="58" rx="6"/>
+        <path class="ctx2" d="M890 300 H990 M890 470 H990"/>
+        <!-- safety valves and whistle -->
+        <path class="ctx" d="M722 204 V188 h18 V204 M726 188 v-8 h10 v8"/>
+        <path class="ctx2" d="M800 186 v-16 h8 v16"/>
+        <!-- dome with the regulator inside -->
+        <path class="ctx" d="M488 204 V186 Q488 166 520 166 Q552 166 552 186 V204"/>
+        <path class="ctx2" d="M506 198 H534 V186 H506 Z"/>
+        <g id="reg" data-f="reg"><rect class="solid fill" x="506" y="182" width="16" height="16" rx="2" style="stroke-width:2"/></g>
+
+        <!-- steam pipe: dome, dry pipe, down to the steam chest -->
+        <path class="ctx" d="M520 198 V226 H232 V480"/>
+        <g data-f="steamflow"><path id="steamflow" class="wisp" d="M520 198 V226 H232 V480" opacity="0" style="stroke-width:5"/></g>
+
+        <!-- water and steam space -->
+        <g data-f="steamspace"><rect id="steamspace" class="gas" x="252" y="214" width="506" height="60"/></g>
+        <g data-f="water"><path id="water" class="fluid"/></g>
+        <g id="bubbles" data-f="steamspace" opacity="0">
+          <path class="wisp" d="M330 272 c-6 -8 6 -14 0 -24" style="stroke-width:4;stroke-dasharray:none"/>
+          <path class="wisp" d="M450 272 c-6 -8 6 -14 0 -24" style="stroke-width:4;stroke-dasharray:none"/>
+          <path class="wisp" d="M580 272 c-6 -8 6 -14 0 -24" style="stroke-width:4;stroke-dasharray:none"/>
+          <path class="wisp" d="M700 272 c-6 -8 6 -14 0 -24" style="stroke-width:4;stroke-dasharray:none"/>
+        </g>
+
+        <!-- firebox: coal on the grate, flames -->
+        <path class="dark" d="M776 438 q8 -10 16 0 q8 -12 16 0 q8 -9 16 0 q8 -11 16 0 q8 -8 16 0 q8 -10 14 0 Z"/>
+        <g data-f="fire"><path id="flames" class="solid fill" style="stroke-width:2"/></g>
+        <!-- air drawn up through the grate -->
+        <g id="airIn" data-f="exhaust" opacity="0">
+          <path class="wisp" d="M790 500 C790 480 800 470 800 446" style="stroke-width:5;stroke-dasharray:18 12"/>
+          <path class="wisp" d="M830 500 C830 480 820 470 822 446" style="stroke-width:5;stroke-dasharray:18 12"/>
+        </g>
+
+        <!-- chimney and blast pipe -->
+        <g data-f="chimney"><path class="solid fill" d="M140 198 V140 Q140 130 130 124 H200 Q190 130 190 140 V198 Z"/></g>
+        <path class="fine" d="M140 150 H190"/>
+        <g data-f="blast"><path class="solid fill" d="M158 470 V312 L154 300 H176 L172 312 V470 Z" style="stroke-width:2.5"/></g>
+        <path class="ctx" d="M172 470 Q180 484 196 484"/>
+
+        <!-- wheels: pony truck and three coupled driving wheels -->
+        <g id="pony"></g>
+        <g id="w1"></g><g id="w2"></g><g id="w3"></g>
+        <g data-f="crankpath"><circle id="crankpath" class="pathline" cx="620" cy="540" r="32" opacity="0"/></g>
+
+        <!-- cylinder in section, steam chest on top -->
+        <rect class="solid" x="176" y="480" width="128" height="32" rx="3"/>
+        <g data-f="live"><rect id="chestSteam" class="gas" x="180" y="484" width="120" height="26"/></g>
+        <rect class="solid" x="172" y="512" width="136" height="56" rx="4"/>
+        <rect x="180" y="520" width="120" height="40" fill="#fff" stroke="#000" stroke-width="1.3"/>
+        <g data-f="live"><rect id="cylSteam" class="gas" x="180" y="521" width="0" height="38"/></g>
+        <path class="fine" d="M196 512 v8 M206 512 v8 M274 512 v8 M284 512 v8 M234 512 v4 M246 512 v4"/>
+        <rect class="solid" x="304" y="532" width="14" height="16" rx="2" style="stroke-width:2"/>
+        <circle class="fine" cx="180" cy="490" r="2.5"/><circle class="fine" cx="300" cy="490" r="2.5"/>
+        <circle class="fine" cx="178" cy="562" r="2.5"/><circle class="fine" cx="302" cy="562" r="2.5"/>
+        <!-- slide bars -->
+        <path class="ctx" d="M318 527 H452 M318 553 H452"/>
+        <path class="ctx2" d="M452 520 v40"/>
+        <!-- valve spindle -->
+        <line id="spindle" x1="270" y1="496" x2="330" y2="496" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+        <rect class="ctx" x="304" y="490" width="10" height="12" rx="2"/>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts ===== -->
+      <g id="parts">
+        <g id="tubes" data-f="tubes">
+          <rect class="solid fill" x="-252" y="-41" width="504" height="12" rx="2" style="stroke-width:2"/>
+          <rect class="solid fill" x="-252" y="-17" width="504" height="12" rx="2" style="stroke-width:2"/>
+          <rect class="solid fill" x="-252" y="7" width="504" height="12" rx="2" style="stroke-width:2"/>
+          <rect class="solid fill" x="-252" y="31" width="504" height="12" rx="2" style="stroke-width:2"/>
+          <path class="fine" d="M-252 -50 V52 M252 -50 V52" style="stroke-width:3"/>
+          <path class="fine" d="M-130 -46 v94 M0 -46 v94 M130 -46 v94" stroke-dasharray="3 5"/>
+        </g>
+
+        <g id="valve" data-f="valve">
+          <path class="solid fill" d="M-30 10 V-8 Q-30 -12 -26 -12 H26 Q30 -12 30 -8 V10 H18 V0 Q18 -4 14 -4 H-14 Q-18 -4 -18 0 V10 Z"/>
+          <rect class="dark" x="-6" y="-16" width="12" height="6" rx="1"/>
+        </g>
+
+        <g id="piston" data-f="piston">
+          <rect class="solid fill" x="-4" y="-3" width="154" height="6" rx="2" style="stroke-width:2"/>
+          <rect class="solid fill" x="-7" y="-19" width="14" height="38" rx="2"/>
+          <path class="fine" d="M-7 -10 h14 M-7 10 h14"/>
+        </g>
+
+        <g id="crosshead" data-f="crosshead">
+          <rect class="solid fill" x="-18" y="-12" width="36" height="24" rx="3"/>
+          <circle class="solid" r="6" style="stroke-width:2"/>
+          <path class="fine" d="M-18 -6 h8 M10 -6 h8 M-18 6 h8 M10 6 h8"/>
+        </g>
+
+        <g id="coupling" data-f="coupling">
+          <path class="solid fill" d="M0 -12 Q12 -12 16 -6 H134 Q140 -12 150 -12 Q160 -12 166 -6 H284 Q288 -12 300 -12 Q312 -12 312 0 Q312 12 300 12 Q288 12 284 6 H166 Q160 12 150 12 Q140 12 134 6 H16 Q12 12 0 12 Q-12 12 -12 0 Q-12 -12 0 -12 Z" style="stroke-width:2.5"/>
+          <circle class="fine" r="5"/><circle class="fine" cx="150" r="5"/><circle class="fine" cx="300" r="5"/>
+          <path class="fine" d="M40 0 H110 M190 0 H260"/>
+        </g>
+
+        <g id="conrod" data-f="conrod">
+          <path class="solid fill" d="M0 -10 Q10 -10 14 -5 L212 -8 Q216 -15 230 -15 Q245 -15 245 0 Q245 15 230 15 Q216 15 212 8 L14 5 Q10 10 0 10 Q-10 10 -10 0 Q-10 -10 0 -10 Z" style="stroke-width:2.5"/>
+          <circle class="fine" r="4"/><circle class="fine" cx="230" r="7"/>
+          <path class="fine" d="M30 0 H200"/>
+          <rect class="dark" x="222" y="-20" width="16" height="5" rx="1"/>
+        </g>
+      </g>
+
+      <!-- hot gas and exhaust drawn over the parts (they flow inside the tubes and up the chimney) -->
+      <g id="over">
+        <g id="gas" data-f="hotgas" opacity="0">
+          <path class="wisp" d="M820 400 C830 360 790 330 760 294 H252 C215 294 176 280 166 200" style="stroke-width:5"/>
+          <path class="wisp" d="M820 400 C830 370 800 340 760 318 H252 C215 318 176 290 166 200" style="stroke-width:5"/>
+          <path class="wisp" d="M820 400 C830 380 800 360 760 342 H252 C215 342 176 300 166 200" style="stroke-width:5"/>
+          <path class="wisp" d="M820 400 C830 390 800 380 760 366 H252 C215 366 176 310 166 200" style="stroke-width:5"/>
+        </g>
+        <g data-f="exhaust"><path id="blastPulse" class="wisp" d="M165 470 V300" style="stroke-dasharray:40 400;stroke-width:6" opacity="0"/></g>
+        <g id="puffs" data-f="exhaust"></g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/BVDiNkK-3Sg" target="_blank" rel="noopener">Watch on YouTube: Why Steam Trains Go Chuff Chuff</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  // integral of sm(u, a, b) du from a to t: lets the wheel angle be a pure function of time
+  const smInt = (t, a, b) => {
+    if (t <= a) return 0;
+    if (t >= b) return (b - a) / 2 + (t - b);
+    const x = (t - a) / (b - a);
+    return (b - a) * (x * x * x - x * x * x * x / 2);
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // ---- geometry (px): driving wheels r 70 on axles at y 540, crank 32, connecting rod 230, piston rod 150
+  const AY = 540, WR = 70, CR = 32, L = 230, ROD = 150, MID = 620;
+  const AXLES = [470, 620, 770];
+
+  function drawWheel(g, cx, cy, r, crank) {
+    let d = '';
+    const n = r > 50 ? 14 : 8;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * 2 * Math.PI;
+      d += `M${(cx + 14 * Math.cos(a)).toFixed(1)} ${(cy + 14 * Math.sin(a)).toFixed(1)} L${(cx + (r - 9) * Math.cos(a)).toFixed(1)} ${(cy + (r - 9) * Math.sin(a)).toFixed(1)} `;
+    }
+    g.innerHTML =
+      `<circle class="solid" cx="${cx}" cy="${cy}" r="${r}"/>` +
+      `<circle class="fine" cx="${cx}" cy="${cy}" r="${r - 8}"/>` +
+      `<path class="fine" d="${d}"/>` +
+      (crank ? `<path class="dark" d="M${cx - r + 12} ${cy - 22} A${r - 12} ${r - 12} 0 0 0 ${cx - r + 12} ${cy + 22} Q${cx - 34} ${cy} ${cx - r + 12} ${cy - 22} Z"/>` : '') +
+      `<circle class="solid" cx="${cx}" cy="${cy}" r="14" style="stroke-width:2"/>` +
+      `<circle class="fine" cx="${cx}" cy="${cy}" r="5"/>` +
+      (crank ? `<circle class="solid" cx="${cx + crank}" cy="${cy}" r="10" style="stroke-width:2"/>` : '');
+  }
+  drawWheel($('pony'), 120, 574, 36, 0);
+  AXLES.forEach((x, i) => drawWheel($('w' + (i + 1)), x, AY, WR, CR));
+
+  // puffs of exhaust steam (ragged wisps, not dots)
+  const NP = 7;
+  for (let i = 0; i < NP; i++) {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('class', 'puff');
+    p.setAttribute('d', 'M-22 8 C-18 -8 -6 -2 -2 -12 C2 -24 20 -18 18 -6 C28 -4 26 10 14 10 C8 18 -6 14 -8 6');
+    $('puffs').appendChild(p);
+  }
+
+  // crank angle: wheels start when the regulator opens, run faster at the end (0.4 turns/s while explained)
+  const turns = (t) => 0.4 * smInt(t, 24.3, 26.3) + 0.5 * smInt(t, 47.4, 49.4);
+
+  function kin(th) {
+    const px = MID + CR * Math.cos(th), py = AY + CR * Math.sin(th);
+    const X = px - Math.sqrt(L * L - (py - AY) * (py - AY));
+    return { px, py, X };
+  }
+  const X0 = kin(0).X;            // crosshead position when built (crank pin at the front-right, angle 0)
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 30 1000 630',
+    video: { id: 'BVDiNkK-3Sg', start: 9.27, end: 52.6, poster: 'poster.jpg' },
+    parts: [
+      { id: 'tubes',     start: [300, 800],  hint: 'The fire tubes run through the boiler, from the firebox to the smokebox.' },
+      { id: 'conrod',    start: [640, 790],  hint: 'The connecting rod joins the crosshead to the crank pin on the middle wheel.' },
+      { id: 'coupling',  start: [590, 900],  hint: 'The coupling rod joins the crank pins of all three driving wheels.' },
+      { id: 'piston',    start: [110, 930],  hint: 'The piston goes inside the cylinder, its rod out through the back towards the crosshead.' },
+      { id: 'crosshead', start: [420, 950],  hint: 'The crosshead slides between the slide bars, behind the cylinder.' },
+      { id: 'valve',     start: [800, 1010], hint: 'The slide valve sits in the steam chest, on top of the cylinder.' },
+    ],
+    slots: {
+      tubes:     { x: 505, y: 335, accepts: ['tubes'] },
+      valve:     { x: 240, y: 502, accepts: ['valve'] },
+      piston:    { x: X0 - ROD, y: AY, accepts: ['piston'] },
+      crosshead: { x: X0, y: AY, accepts: ['crosshead'] },
+      conrod:    { x: X0, y: AY, accepts: ['conrod'] },
+      coupling:  { x: AXLES[0] + CR, y: AY, accepts: ['coupling'] },
+    },
+    steps: [
+      { t: 9.27,  name: 'Fire',   label: 'Fire',   caption: 'Coal burns in the firebox. Hot gas rushes forward through long tubes in the boiler.', focus: { fire: 'red', tubes: 'gold', hotgas: 'green' } },
+      { t: 15.63, name: 'Boil',   label: 'Boil',   caption: 'The tubes heat the water around them until it boils, and steam fills the top of the boiler.', focus: { water: 'red', tubes: 'gold', steamspace: 'green' } },
+      { t: 22.07, name: 'Valve',  label: 'Valve',  caption: 'When the driver opens the regulator, steam rushes down to a sliding valve by the cylinder.', focus: { reg: 'red', valve: 'gold', steamflow: 'green' } },
+      { t: 28.73, name: 'Piston', label: 'Piston', caption: 'The valve lets steam in behind the piston, then in front, so it is pushed back and forth.', focus: { piston: 'red', valve: 'gold', live: 'green' } },
+      { t: 35.23, name: 'Rods',   label: 'Rods',   caption: 'Rods turn that push into turning wheels, and coupling rods turn the other wheels too.', focus: { conrod: 'red', coupling: 'gold', crankpath: 'green' } },
+      { t: 41.27, name: 'Chuff',  label: 'Chuff',  caption: 'Used steam blasts up the chimney. That’s the chuff, and it pulls air through the fire.', focus: { blast: 'red', chimney: 'gold', exhaust: 'green' } },
+      { t: 47.17, name: 'Motion', label: 'Steam locomotive', caption: 'Fire, water, steam and motion. That’s how a steam locomotive works.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to jump straight to it.' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      const T = live ? t : 0;
+      const rev = live ? turns(T) : 0;
+      const th = -2 * Math.PI * rev;               // rolling to the left (forwards) = anticlockwise
+      const deg = th * 180 / Math.PI;
+
+      // wheels and track
+      AXLES.forEach((x, i) => $('w' + (i + 1)).setAttribute('transform', `rotate(${deg} ${x} ${AY})`));
+      $('pony').setAttribute('transform', `rotate(${deg * WR / 36} 120 574)`);
+      $('sleepers').style.strokeDashoffset = -(2 * Math.PI * WR * rev) % 64;
+
+      // linkage: crank pin -> connecting rod (fixed length) -> crosshead -> piston rod -> piston
+      const k = kin(th);
+      cfg.moveSlot('crosshead', k.X - X0, 0);
+      cfg.moveSlot('piston', k.X - X0, 0);
+      cfg.moveSlot('conrod', k.X - X0, 0, Math.atan2(k.py - AY, k.px - k.X) * 180 / Math.PI);
+      cfg.moveSlot('coupling', CR * Math.cos(th) - CR, CR * Math.sin(th));
+
+      // slide valve: moves a quarter turn ahead of the piston (plus a little lead)
+      const v = 20 * Math.sin(th - 0.18);
+      cfg.moveSlot('valve', v, 0);
+      $('spindle').setAttribute('x1', 270 + v);
+
+      // regulator opens; steam down the pipe
+      const regOpen = live ? sm(T, 23.0, 23.8) * (1 - sm(T, 52.2, 52.6)) : 0;
+      $('reg').setAttribute('transform', `translate(${12 * regOpen} 0)`);
+      $('steamflow').setAttribute('opacity', live ? sm(T, 23.6, 24.2) * (T < 28.73 ? 1 : 0.4) : 0);
+      $('steamflow').style.strokeDashoffset = -(T * 160) % 62;
+      const chest = live ? sm(T, 24.4, 25) : 0;
+      $('chestSteam').style.opacity = chest;
+
+      // live steam behind the piston on the side the valve has opened
+      const pistonX = k.X - ROD;
+      const cs = $('cylSteam');
+      if (v > 0) { cs.setAttribute('x', 180); cs.setAttribute('width', Math.max(0, pistonX - 7 - 180)); }
+      else { cs.setAttribute('x', pistonX + 7); cs.setAttribute('width', Math.max(0, 300 - pistonX - 7)); }
+      cs.style.opacity = chest;
+
+      // fire, gas, water
+      let f = 'M778 438 ';
+      for (let i = 0; i < 6; i++) {
+        const x = 778 + i * 14, h = 34 + 18 * Math.abs(Math.sin(T * 4 + i * 1.3));
+        f += `C${x + 1} ${438 - h * 0.5} ${x + 3} ${438 - h * 0.8} ${x + 9} ${438 - h} C${x + 7} ${438 - h * 0.6} ${x + 13} ${438 - h * 0.35} ${x + 14} 438 `;
+      }
+      $('flames').setAttribute('d', f + 'Z');
+      $('gas').setAttribute('opacity', live ? sm(T, 10.8, 11.6) * (T >= 9.27 && T < 15.63 ? 1 : 0.25) : 0);
+      $('gas').querySelectorAll('.wisp').forEach((p) => p.style.strokeDashoffset = (T * 170) % 62);
+
+      const boil = live ? sm(T, 16.0, 18.0) : 0;
+      let w = 'M252 398 V274 ';
+      for (let x = 252; x <= 758; x += 23) w += `L${x} ${(274 + (2 + 3 * boil) * Math.sin(x / 17 + T * (2 + 5 * boil))).toFixed(1)} `;
+      $('water').setAttribute('d', w + 'L758 398 Z');
+      $('bubbles').setAttribute('opacity', boil * (T >= 15.63 && T < 22.07 ? 1 : 0.5));
+      $('bubbles').setAttribute('transform', `translate(0 ${-((T * 30) % 22)})`);
+      $('steamspace').style.opacity = live ? 0.4 + 0.6 * sm(T, 17.5, 19.5) : 0.4;
+
+      // rods step: show the crank-pin path
+      $('crankpath').setAttribute('opacity', live && T >= 35.23 && T < 41.27 ? 1 : 0);
+
+      // exhaust beats: four per wheel turn (two cylinders, both ends), a puff each time
+      const speed = live ? 0.4 * sm(T, 24.3, 26.3) + 0.5 * sm(T, 47.4, 49.4) : 0;
+      const beats = rev * 4;
+      const puffOn = Math.min(1, speed / 0.2);
+      [...$('puffs').children].forEach((p, i) => {
+        const age = (beats - Math.floor(beats) + i) / 4;          // in wheel turns since that puff left
+        const ageS = speed > 0.01 ? age / speed : 99;
+        const y = 116 - 20 * age - 6 * ageS, x = 165 + 40 * age + 30 * Math.min(ageS, 4.5);
+        const s = 0.7 + 0.8 * age;
+        p.setAttribute('transform', `translate(${x} ${y}) rotate(${i * 47 + 40 * age}) scale(${s})`);
+        p.style.opacity = puffOn * Math.max(0, 1 - age / 1.75) * (Math.floor(beats) - i >= 0 ? 1 : 0);
+      });
+      const bp = $('blastPulse');
+      bp.setAttribute('opacity', puffOn * 0.9);
+      bp.style.strokeDashoffset = -((beats % 1) * 440) + 40;
+      $('airIn').setAttribute('opacity', live ? puffOn * (T >= 41.27 && T < 47.17 ? 1 : 0.4) : 0);
+      $('airIn').querySelectorAll('.wisp').forEach((p) => p.style.strokeDashoffset = (T * 60) % 30);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

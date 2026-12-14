@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Solid-State Battery Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Stack the layers of a battery, press Run and watch lithium ions swim, a needle short the cell, and a ceramic sheet and lithium metal take over: how a solid-state battery works. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How a Solid-State Battery Works",
+  "description": "A phone battery has graphite on one side, metal oxide on the other, and a liquid and a thin sheet between them. Lithium ions swim through the liquid. A solid-state battery swaps the liquid for hard ceramic and the graphite for lithium metal: more energy, less space, no liquid to burn.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT60S",
+  "embedUrl": "https://www.youtube.com/embed/VEYA_lGR-OU",
+  "contentUrl": "https://www.youtube.com/shorts/VEYA_lGR-OU"
+}
+</script>
+<style>
+  .part-note { font-size: 15px; font-weight: 500; fill: var(--gray-1); letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Solid-State Battery</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Battery workbench: drag the layers into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- the whole pouch cell, small, with the cut marked -->
+        <g transform="translate(640 52)">
+          <rect class="ctx" x="0" y="22" width="300" height="120" rx="8"/>
+          <rect class="ctx2" x="10" y="32" width="280" height="100" rx="4"/>
+          <rect class="ctx" x="40" y="6" width="34" height="16" rx="2"/>
+          <rect class="ctx" x="226" y="6" width="34" height="16" rx="2"/>
+          <path class="ctx2" d="M46 12 h22 M232 12 h22 M57 26 v-4"/>
+          <path class="ctx2" d="M30 56 h120 M30 70 h96 M30 84 h110 M30 98 h70"/>
+          <path class="ctx2" d="M200 92 v30 M204 92 v30 M210 92 v30 M213 92 v30 M219 92 v30 M225 92 v30 M228 92 v30 M234 92 v30 M240 92 v30 M243 92 v30 M249 92 v30 M255 92 v30 M258 92 v30 M264 92 v30"/>
+          <path class="ctx" d="M150 -2 V160" stroke-dasharray="7 6"/>
+          <text class="gauge-sub" x="150" y="-8">THE CUT</text>
+        </g>
+
+        <text class="gauge-sub" x="280" y="108">A SLICE, SHOWN GREATLY ENLARGED</text>
+
+        <!-- pouch film around the stack (bottom moves when the stack settles) -->
+        <path id="pouch" class="ctx" d="M66 136 H494 V504 H66"/>
+        <path class="ctx2" d="M60 130 H500"/>
+
+        <!-- aluminium foil (+) on top, copper foil (−) underneath -->
+        <rect class="solid" x="40" y="150" width="440" height="14" style="stroke-width:2"/>
+        <path class="fine" d="M90 157 h40 M200 157 h40 M310 157 h40 M420 157 h40"/>
+        <text class="gauge-text" x="26" y="166" style="font-size:22px">+</text>
+        <g id="cu">
+          <rect class="dark" x="40" y="476" width="440" height="14" style="stroke-width:2"/>
+          <text class="gauge-text" x="26" y="492" style="font-size:22px">−</text>
+        </g>
+
+        <!-- the shelf where the solid-state parts wait -->
+        <text class="gauge-sub" x="780" y="238">SOLID-STATE PARTS</text>
+        <path class="ctx2" d="M574 306 H986 M574 436 H986"/>
+        <path class="ctx2" d="M590 306 v8 M970 306 v8 M590 436 v8 M970 436 v8"/>
+
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts ===== -->
+      <g id="parts">
+        <g id="oxide" data-f="oxide">
+          <rect class="solid" x="-200" y="-68" width="400" height="136" style="stroke-width:2"/>
+          <g id="oxP"></g>
+        </g>
+        <g id="graphite" data-f="graphite">
+          <rect class="solid" x="-200" y="-68" width="400" height="136" style="stroke-width:2"/>
+          <g id="grP"></g>
+        </g>
+        <g id="sep">
+          <g data-f="liquid"><rect class="fluid" x="-200" y="-20" width="400" height="40"/></g>
+          <g data-f="sep">
+            <rect class="solid fill" x="-200" y="-6" width="400" height="12" style="stroke-width:1.5"/>
+            <path id="pores" class="fine"/>
+          </g>
+          <path class="fine" d="M-200 -20 H200 M-200 20 H200"/>
+        </g>
+        <g id="ceramic" data-f="ceramic">
+          <rect class="solid fill" x="-200" y="-20" width="400" height="40" style="stroke-width:2"/>
+          <path id="grains" class="fine"/>
+        </g>
+        <g id="lithium" data-f="lithium">
+          <rect class="solid fill" x="-200" y="-30" width="400" height="60" style="stroke-width:2"/>
+          <path class="fine" d="M-190 -20 H120 M-170 -8 H190 M-190 6 H60 M-120 18 H180"/>
+          <path class="fine" d="M-200 -24 H200" style="stroke:#6E6E6E"/>
+        </g>
+      </g>
+
+      <!-- lithium ions, drawn over everything -->
+      <g id="over">
+        <!-- needles (dendrites) grow from the graphite up through the separator -->
+        <g id="needles" data-f="needle" opacity="0">
+          <path id="nd1" class="solid fill" style="stroke-width:1.5" d="M-4 0 L-2 -14 L-9 -22 L-1 -19 L0 -30 L-5 -36 L1 -34 L2 -44 L4 -34 L10 -38 L4 -27 L5 -16 L11 -20 L5 -10 L4 0 Z"/>
+          <path id="nd2" class="solid fill" style="stroke-width:1.5" d="M-3 0 L-1 -14 L-7 -20 L0 -18 L1 -30 L3 -18 L8 -22 L3 -10 L3 0 Z"/>
+          <path id="nd3" class="solid fill" style="stroke-width:1.5" d="M-3 0 L-1 -14 L-7 -20 L0 -18 L1 -30 L3 -18 L8 -22 L3 -10 L3 0 Z"/>
+        </g>
+        <!-- the short: a jagged spark where the needle touches -->
+        <path id="zap" d="M294 302 l-8 -10 l9 -2 l-7 -12 M306 302 l8 -10 l-9 -2 l7 -12" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" opacity="0"/>
+        <g id="ions" data-f="ions" opacity="0"></g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/VEYA_lGR-OU" target="_blank" rel="noopener">Watch on YouTube: How a Solid-State Battery Works</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+  let seed = 41;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+  // metal oxide: round particles of mixed sizes, small carbon specks between them
+  (function () {
+    const g = $('oxP'), placed = [];
+    for (let i = 0; i < 900 && placed.length < 120; i++) {
+      const r = 5 + rnd() * 11, x = -196 + r + rnd() * (392 - 2 * r), y = -64 + r + rnd() * (128 - 2 * r);
+      if (placed.some((p) => Math.hypot(p[0] - x, p[1] - y) < p[2] + r + 2)) continue;
+      placed.push([x, y, r]);
+      el('circle', { class: 'solid fill', cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(1), style: 'stroke-width:1.3' }, g);
+    }
+    for (let i = 0; i < 60; i++) {
+      const x = -194 + rnd() * 388, y = -62 + rnd() * 124;
+      if (placed.some((p) => Math.hypot(p[0] - x, p[1] - y) < p[2] + 2)) continue;
+      el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 1.8, fill: '#6E6E6E' }, g);
+    }
+  })();
+  // graphite: flat flakes lying roughly sideways
+  (function () {
+    const g = $('grP'), placed = [];
+    for (let i = 0; i < 1200 && placed.length < 70; i++) {
+      const rx = 12 + rnd() * 12, ry = 4 + rnd() * 3, x = -196 + rx + rnd() * (392 - 2 * rx), y = -63 + ry + 3 + rnd() * (126 - 2 * ry - 6);
+      if (placed.some((p) => Math.abs(p[0] - x) < p[2] + rx + 2 && Math.abs(p[1] - y) < p[3] + ry + 3)) continue;
+      placed.push([x, y, rx, ry]);
+      el('ellipse', { class: 'solid fill', cx: x.toFixed(1), cy: y.toFixed(1), rx: rx.toFixed(1), ry: ry.toFixed(1), transform: `rotate(${(rnd() * 16 - 8).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`, style: 'stroke-width:1.3' }, g);
+    }
+  })();
+  // separator pores and ceramic grains
+  (function () {
+    let d = '';
+    for (let x = -196; x < 200; x += 7) d += `M${x} -5 V5 `;
+    $('pores').setAttribute('d', d);
+    let c = '';
+    for (let x = -180; x < 200; x += 26 + rnd() * 10) {
+      const m = (rnd() * 8 - 4).toFixed(1);
+      c += `M${x.toFixed(1)} -20 L${(x + 4).toFixed(1)} ${m} L${(x - 3).toFixed(1)} 20 `;
+      c += `M${(x + 4).toFixed(1)} ${m} L${(x + 18).toFixed(1)} ${(m * 1 + rnd() * 6 - 3).toFixed(1)} `;
+    }
+    $('grains').setAttribute('d', c);
+  })();
+  // lithium ions: short rounded marks
+  const IONX = [120, 168, 214, 252, 300, 338, 392, 440];
+  const ions = IONX.map((x, i) => el('rect', { class: 'solid fill', x: -4.5, y: -11, width: 9, height: 22, rx: 4.5, style: 'stroke-width:1.3' }, $('ions')));
+  const IONTOP = IONX.map((x, i) => 196 + ((i * 37) % 70));     // inside the metal oxide
+  const IONBOT = IONX.map((x, i) => 372 + ((i * 53) % 80));     // inside the graphite
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 30 1000 640',
+    video: { id: 'VEYA_lGR-OU', start: 11.5, end: 59.2, poster: 'poster.jpg' },
+    parts: [
+      { id: 'oxide',    start: [262, 812], hint: 'The metal oxide is the thick layer of round particles, just under the top foil.' },
+      { id: 'graphite', start: [262, 974], hint: 'The graphite flakes sit on the copper foil at the bottom.' },
+      { id: 'sep',      start: [740, 772], hint: 'The liquid and the thin sheet go between the two thick layers.' },
+      { id: 'ceramic',  start: [740, 864], hint: 'The ceramic sheet waits on the shelf at the right until it swaps in.' },
+      { id: 'lithium',  start: [740, 978], hint: 'The lithium metal sheet waits on the lower shelf at the right.' },
+    ],
+    slots: {
+      oxide:    { x: 280, y: 232, accepts: ['oxide'] },
+      sep:      { x: 280, y: 320, accepts: ['sep'] },
+      graphite: { x: 280, y: 408, accepts: ['graphite'] },
+      ceramic:  { x: 780, y: 284, accepts: ['ceramic'] },
+      lithium:  { x: 780, y: 404, accepts: ['lithium'] },
+    },
+    steps: [
+      { t: 11.53, name: 'Layers',     label: 'Inside',   caption: 'Graphite on one side, metal oxide on the other.', focus: { graphite: 'red', oxide: 'gold' } },
+      { t: 14.97, name: 'Liquid',     label: 'Inside',   caption: 'And between them? A liquid and a thin sheet.', focus: { liquid: 'red', sep: 'gold' } },
+      { t: 18.77, name: 'Charge',     label: 'Ions',     caption: 'Charge it, and lithium ions swim into the graphite.', focus: { ions: 'red', graphite: 'gold' } },
+      { t: 23.43, name: 'Use',        label: 'Ions',     caption: 'Use it, and they swim right back!', focus: { ions: 'red', oxide: 'gold' } },
+      { t: 26.6,  name: 'Needles',    label: 'Needles',  caption: 'But here’s the danger. Lithium can grow sharp needles.', focus: { needle: 'red', sep: 'gold' } },
+      { t: 31.23, name: 'Short',      label: 'Needles',  caption: 'If one gets across... the cell shorts!', focus: { needle: 'red', sep: 'gold' } },
+      { t: 34.63, name: 'Ceramic',    label: 'Ceramic',  caption: 'And here’s the clever fix! Swap the liquid for hard ceramic.', focus: { ceramic: 'red' } },
+      { t: 39.7,  name: 'Ions pass',  label: 'Ceramic',  caption: 'Ions still pass through, with no liquid to burn.', focus: { ceramic: 'red', ions: 'green' } },
+      { t: 43.53, name: 'Lithium',    label: 'Lithium',  caption: 'Now the graphite can go! Lithium metal takes its place,', focus: { lithium: 'red', ceramic: 'gold' } },
+      { t: 47.83, name: '10× charge', label: 'Lithium', caption: 'and holds about 10 times more charge per gram.', focus: { lithium: 'red', ceramic: 'gold', ions: 'green' } },
+      { t: 51.9,  name: 'Solid-state', label: 'Solid-state battery', caption: 'More energy, less space, no liquid to burn! That’s how a solid-state battery works!', focus: { ions: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to watch the ions swim and the needle grow.' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      // the old separator slides out left, the ceramic slides in from the shelf
+      const sepOut = live ? sm(t, 36.4, 37.4) : 0;
+      const cerIn = live ? sm(t, 37.3, 38.6) : 0;
+      const grOut = live ? sm(t, 43.7, 44.8) : 0;
+      const liIn = live ? sm(t, 46.2, 47.4) : 0;
+      const settle = live ? sm(t, 47.5, 48.7) : 0;
+      cfg.moveSlot('sep', -600 * sepOut, 0);
+      $('sep').style.opacity = 1 - sm(sepOut, 0.4, 1);
+      cfg.moveSlot('ceramic', -500 * cerIn, 36 * cerIn);
+      cfg.moveSlot('graphite', -600 * grOut, 0);
+      $('graphite').style.opacity = 1 - sm(grOut, 0.4, 1);
+      cfg.moveSlot('lithium', -500 * liIn, -34 * liIn);
+      // stack settles thinner: copper foil rises onto the lithium sheet (graphite 136 -> lithium 60)
+      const cuY = -76 * settle;
+      $('cu').setAttribute('transform', `translate(0 ${cuY})`);
+      $('pouch').setAttribute('d', `M66 136 H494 V${504 + cuY} H66`);
+
+      // needles: grow on "needles", the big one reaches across on "shorts"
+      const grow1 = sm(t, 28.4, 30.8) * 0.55 + sm(t, 31.4, 32.9) * 0.45;
+      const fade = 1 - sm(t, 34.4, 35.2);
+      const nOn = live ? sm(t, 26.8, 27.4) * fade : 0;
+      $('needles').setAttribute('opacity', nOn);
+      $('nd1').setAttribute('transform', `translate(300 340) scale(1.1 ${0.05 + 0.88 * grow1})`);
+      $('nd2').setAttribute('transform', `translate(176 340) scale(1 ${0.05 + 0.55 * sm(t, 28.6, 31)})`);
+      $('nd3').setAttribute('transform', `translate(408 340) scale(1 ${0.05 + 0.45 * sm(t, 29.2, 31.6)})`);
+      $('zap').setAttribute('opacity', live && t > 32.8 && t < 34.4 ? (Math.floor(t * 12) % 2 ? 1 : 0.4) : 0);
+
+      // lithium ions
+      let vis = 0;
+      if (live) vis = sm(t, 18.7, 19.2) * (1 - sm(t, 26.2, 26.7)) + sm(t, 39.4, 39.9) * (1 - sm(t, 43.4, 43.8)) + sm(t, 47.8, 48.3);
+      $('ions').setAttribute('opacity', Math.min(1, vis));
+      ions.forEach((r, i) => {
+        let k;
+        if (t < 26.7) k = sm(t, 19.1 + 0.4 * i, 20.9 + 0.4 * i) - sm(t, 23.6 + 0.3 * i, 25.0 + 0.3 * i);
+        else { const ph = (t - 39.6) / 4.2 + i / 8; const f = ph - Math.floor(ph); k = sm(1 - Math.abs(2 * f - 1), 0.1, 0.9); }
+        const bot = t > 46 ? 352 + ((i * 7) % 16) : IONBOT[i];
+        const y = IONTOP[i] + (bot - IONTOP[i]) * k;
+        r.setAttribute('transform', `translate(${IONX[i]} ${y.toFixed(1)})`);
+      });
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

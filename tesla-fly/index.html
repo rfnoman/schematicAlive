@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Tesla Roadster Flies on Air: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put the new Tesla Roadster's air thrusters together, press Run and watch how it could flip, land softly and hop over cars: two tanks of squeezed air, valves, pipes and nozzles. Independent explainer of Tesla's claims, with the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .plume { fill: var(--gray-2); stroke: none; opacity: .85; }
+  .gwisp { fill: none; stroke: var(--gray-1); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 26 18; transition: stroke .3s; }
+  .f-red .gwisp { stroke: var(--red); }
+  .tube { fill: none; stroke: #000; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .tube-in { fill: none; stroke: var(--gray-2); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-green .tube-in { stroke: var(--green); }
+  .tpulse { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 16 70; stroke-linecap: round; }
+  .inset { fill: rgba(255,255,255,.7); stroke: var(--gray-2); stroke-width: 1.5; }
+  .note { font-size: 22px; font-weight: 500; }
+  .claim { font-size: 13px; color: var(--gray-1); margin-top: 10px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How the Tesla Roadster Flies on Air",
+  "description": "The Roadster drove off an upside-down ramp, flipped and landed on its wheels. Tanks of air at 10,000 psi blow out of small nozzles, and that push turns and lifts the car. Independent explainer, not endorsed by Tesla.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT2M42S",
+  "embedUrl": "https://www.youtube.com/embed/oqTDSPbD0T0",
+  "contentUrl": "https://www.youtube.com/shorts/oqTDSPbD0T0"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">How It Flies</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Tesla Roadster air thruster workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- side map, top left: deck end, the drop, parked cars, start line -->
+        <g id="map">
+          <rect class="inset" x="30" y="46" width="232" height="226" rx="8"/>
+          <path class="ctx" d="M38 86 H90 V93 H38"/>
+          <path class="ctx2" d="M50 93 V250 M78 93 V250 M50 93 L78 250 M78 93 L50 250"/>
+          <path class="ctx" d="M38 250 H254"/>
+          <path class="ctx2" d="M150 250 v-8 l5 -5 h14 l5 5 v8 M178 250 v-8 l5 -5 h14 l5 5 v8 M206 250 v-8 l5 -5 h14 l5 5 v8"/>
+          <path class="ctx" d="M247 240 V256"/>
+          <path id="fallPath" class="motion" d="M90 99 Q118 106 120 244" opacity="0"/>
+          <path id="hopPath" class="motion" d="M128 244 Q180 120 234 244" opacity="0"/>
+          <g id="mini">
+            <path class="solid" style="stroke-width:1.5" d="M-20 -3 V-8 L-12 -10 L-4 -14 H6 L14 -9 L20 -7 V-3 Z"/>
+            <circle class="solid" style="stroke-width:1.2" cx="-12" cy="-3" r="4"/><circle class="solid" style="stroke-width:1.2" cx="12" cy="-3" r="4"/>
+          </g>
+        </g>
+
+        <!-- nozzle cut in half, top right (shown for the NOZZLE step) -->
+        <g id="nozzleView" opacity="0">
+          <rect class="inset" x="738" y="46" width="232" height="226" rx="8"/>
+          <g transform="translate(748 98) scale(0.52) translate(-540 -80)">
+          <path class="ctx" d="M540 140 H600 M540 178 H600"/>
+          <g data-f="gasjet">
+            <path class="gwisp" data-s="1" d="M545 150 H610 Q660 150 700 156"/>
+            <path class="gwisp" data-s="1" d="M545 168 H610 Q660 168 700 162"/>
+            <path class="gwisp" data-s="3" d="M700 156 H740 Q780 152 820 146"/>
+            <path class="gwisp" data-s="3" d="M700 162 H740 Q780 166 820 172"/>
+            <path id="nozPlume" class="plume fill"/>
+          </g>
+          <g data-f="wall">
+            <path class="solid fill" d="M600 120 H620 Q680 124 700 150 H720 Q760 146 790 124 H800 V140 Q760 150 735 155 H700 Q670 146 620 140 H600 Z"/>
+            <path class="solid fill" d="M600 198 H620 Q680 194 700 168 H720 Q760 172 790 194 H800 V178 Q760 168 735 163 H700 Q670 172 620 178 H600 Z"/>
+          </g>
+          <g data-f="push"><path class="solid fill" style="stroke-width:2" d="M700 92 H610 V80 L572 100 L610 120 V108 H700 Z"/></g>
+          </g>
+        </g>
+
+        <!-- ground -->
+        <path class="ctx" d="M0 600 H1000"/>
+        <path class="ctx2" d="M20 600 l-10 14 M80 600 l-10 14 M140 600 l-10 14 M200 600 l-10 14 M260 600 l-10 14 M320 600 l-10 14 M380 600 l-10 14 M440 600 l-10 14 M500 600 l-10 14 M560 600 l-10 14 M620 600 l-10 14 M680 600 l-10 14 M740 600 l-10 14 M800 600 l-10 14 M860 600 l-10 14 M920 600 l-10 14 M980 600 l-10 14"/>
+
+        <!-- the car seen from behind: body, tyres, pipes (turns and moves with the car) -->
+        <g id="carCtx">
+          <g id="bodyBack">
+            <path class="ctx" d="M-200 -10 V-60 Q-196 -76 -170 -80 L-110 -86 Q-70 -126 0 -128 Q70 -126 110 -86 L170 -80 Q196 -76 200 -60 V-10 Z"/>
+            <path class="ctx2" d="M-96 -88 Q-64 -118 0 -120 Q64 -118 96 -88 Z M-190 -70 h40 v12 h-40 Z M150 -70 h40 v12 h-40 Z M-60 -10 v-14 M-30 -10 v-14 M0 -10 v-14 M30 -10 v-14 M60 -10 v-14"/>
+          </g>
+          <path class="ctx" d="M-200 -10 H200 V0 H-200 Z"/>
+          <rect class="solid" x="-228" y="-58" width="40" height="80" rx="8"/>
+          <rect class="solid" x="188" y="-58" width="40" height="80" rx="8"/>
+          <path class="fine" d="M-228 -40 h40 M-228 -20 h40 M-228 0 h40 M188 -40 h40 M188 -20 h40 M188 0 h40"/>
+          <!-- pipes from the valve to the nozzles -->
+          <path class="tube" d="M0 -40 V-18 M-16 -46 H-150 Q-172 -46 -172 -26 V-8 M16 -46 H150 Q172 -46 172 -26 V-8"/>
+          <g data-f="flow"><path class="tube-in" d="M0 -40 V-18 M-16 -46 H-150 Q-172 -46 -172 -26 V-8 M16 -46 H150 Q172 -46 172 -26 V-8"/></g>
+          <path id="pulse" class="tpulse" d="M-16 -46 H-150 Q-172 -46 -172 -26 V-8 M16 -46 H150 Q172 -46 172 -26 V-8" opacity="0"/>
+          <!-- jets out of the down nozzles -->
+          <g data-f="jets">
+            <path id="jetL" class="plume fill"/>
+            <path id="jetR" class="plume fill"/>
+          </g>
+        </g>
+        <text id="note" class="note halo" x="36" y="300" style="font-size:18px" opacity="0"></text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="tankA" data-f="tanks">
+          <circle class="solid fill" r="32"/>
+          <circle class="fine" r="25"/>
+          <circle class="fine" r="10"/>
+          <rect class="solid fill" x="-6" y="-42" width="12" height="11" rx="2"/>
+          <path class="fine" d="M-32 -6 h-6 v12 h6 M32 -6 h6 v12 h-6"/>
+        </g>
+        <g id="tankB" data-f="tanks">
+          <circle class="solid fill" r="32"/>
+          <circle class="fine" r="25"/>
+          <circle class="fine" r="10"/>
+          <rect class="solid fill" x="-6" y="-42" width="12" height="11" rx="2"/>
+          <path class="fine" d="M-32 -6 h-6 v12 h6 M32 -6 h6 v12 h-6"/>
+        </g>
+
+        <g id="valve" data-f="valve">
+          <rect class="solid fill" x="-18" y="-14" width="36" height="26" rx="3"/>
+          <rect class="solid fill" x="-9" y="-30" width="18" height="16" rx="2"/>
+          <path class="fine" d="M-9 -24 h18 M-9 -19 h18 M-18 -2 h36"/>
+          <circle cx="-12" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/>
+          <path class="fine" d="M-3 -30 v-5 M3 -30 v-5"/>
+        </g>
+
+        <g id="rearNoz" data-f="nozzles">
+          <rect class="solid fill" x="-150" y="-8" width="300" height="16" rx="5"/>
+          <circle class="solid" cx="-120" r="9"/><circle class="fine" cx="-120" r="4"/>
+          <circle class="solid" cx="-45" r="9"/><circle class="fine" cx="-45" r="4"/>
+          <circle class="solid" cx="45" r="9"/><circle class="fine" cx="45" r="4"/>
+          <circle class="solid" cx="120" r="9"/><circle class="fine" cx="120" r="4"/>
+          <path class="fine" d="M-90 -8 v16 M90 -8 v16 M0 -8 v16"/>
+        </g>
+
+        <g id="nozA" data-f="nozzles">
+          <rect class="solid fill" x="-9" y="-10" width="18" height="14" rx="2"/>
+          <path class="solid fill" d="M-6 4 H6 L11 16 H-11 Z"/>
+          <path class="fine" d="M-9 -4 h18"/>
+        </g>
+        <g id="nozB" data-f="nozzles">
+          <rect class="solid fill" x="-9" y="-10" width="18" height="14" rx="2"/>
+          <path class="solid fill" d="M-6 4 H6 L11 16 H-11 Z"/>
+          <path class="fine" d="M-9 -4 h18"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/oqTDSPbD0T0" target="_blank" rel="noopener">Watch on YouTube: How the Tesla Roadster Flies on Air</a>
+    <a class="yt-link" href="https://youtu.be/7TVRQF6-Vhg" target="_blank" rel="noopener">Full video: the Tesla Roadster’s wall, flight and launch</a>
+    <ol id="steps" class="steps"></ol>
+    <p class="claim">At the reveal the hop over cars was done by a second car; here one car does it all. 10,000 psi is Tesla’s claim; about 2 s of full push is our estimate. The tanks, pipes and nozzles are our drawing, not Tesla’s design. Independent explainer, not endorsed by Tesla. Tesla and Roadster are trademarks of Tesla, Inc.</p>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const f1 = (v) => v.toFixed(1);
+  const D2R = Math.PI / 180;
+
+  const CAPS = [[0.27, 'The car rolls off the end,'], [2.13, 'upside down, with nothing below it.'], [4.73, 'Now the fans can’t help.'], [6.63, 'It falls, just like anything else would.'], [12.27, 'Small nozzles on one side fire a blast of air downwards.'], [16.9, 'The push on one side turns the car over,'], [19.47, 'until its wheels face the ground.'], [26.27, 'Then nozzles at every corner push down together.'], [29.53, 'They slow the fall, and the car lands softly on its tyres.'], [39.27, 'The push comes from air.'], [40.47, 'Two tanks inside the car hold air squeezed very hard.'], [44.23, 'Tesla says ten thousand psi: almost'], [47.97, 'seven hundred times normal air pressure.'], [51.4, 'A scuba diver’s tank holds about'], [53.27, 'two hundred times normal pressure.'], [56.1, 'These hold more than three times that.'], [65.27, 'When a valve opens,'], [66.7, 'the air rushes through pipes to the nozzles.'], [69.63, 'Four point backwards, one points down at each corner,'], [72.9, 'and two at the front turn the car.'], [81.27, 'Inside a nozzle, the passage gets narrow,'], [84.23, 'so the air speeds up.'], [86.3, 'Throwing air out one way pushes the car the other way.'], [89.97, 'It’s the same push that sends a'], [91.73, 'balloon flying when you let it go.'], [101.27, 'That is enough to jump.'], [103.13, 'At the reveal, a Roadster hopped'], [105.2, 'right over a row of parked Teslas.'], [107.97, 'To clear them, it must leave the ground'], [110.1, 'at about seven metres a second,'], [112.17, 'and it stays in the air for over a second.'], [115.1, 'The corner nozzles fire together, and the car jumps.'], [125.27, 'But the tanks run empty fast.'], [127.7, 'At full push, the air lasts only about two seconds.'], [131.17, 'So every jump is short.'], [133.37, 'For a car, though, a two second push'], [135.47, 'is plenty to flip, to jump, or to launch.'], [147.27, 'The car rolls up to the start line.'], [149.93, 'Here, the same air has one more job.']];
+  const NOTES = [[1.7, 33.17, 'Shown in slow motion'], [42.03, 65.0, 'Tesla claim: 10,000 psi'], [101.03, 107.0, 'Shown at the reveal (by a second car)'], [107.37, 111.2, 'Shown 2 times slower'], [128.37, 147.0, 'Our estimate: about 2 s']];
+
+  // ---- the car (rear view): centre height, roll angle; it falls upside down, flips, lands, hops
+  const GROUND_C = 525;                                   // centre height when standing on its tyres
+  const HOP = [115.3, 117.9];
+  function pose(t) {
+    let y = 285 + 60 * sm(t, 4.7, 14.0) + (GROUND_C - 345) * sm(t, 21.0, 33.0);   // falls, flips in the air, jets slow the drop
+    if (t > HOP[0] && t < HOP[1]) y -= 170 * Math.sin(Math.PI * (t - HOP[0]) / (HOP[1] - HOP[0]));
+    const ang = 180 - 180 * sm(t, 14.0, 21.0);
+    return { x: 500, y, ang };
+  }
+  // which down nozzles fire: [left, right] strength
+  function jets(t) {
+    const on = (a, b) => sm(t, a, a + 0.3) * (1 - sm(t, b - 0.3, b));
+    const both = Math.max(on(26.5, 33.2), on(115.0, 116.0));
+    return [Math.max(both, on(12.5, 20.6)), both];
+  }
+  // a ragged, flickering plume along +y from (x0, y0)
+  function plume(x0, y0, len, w0, w1, t, seed) {
+    if (len < 2) return '';
+    const n = 14, L = [], R = [];
+    for (let i = 0; i <= n; i++) {
+      const u = i / n, y = y0 + u * len;
+      const w = w0 + (w1 - w0) * u, j = 4 * u * Math.sin(t * 23 + i * 1.7 + seed) + 3 * u * Math.sin(t * 37 + i * 2.9 + seed);
+      L.push(`${f1(x0 - w + j)} ${f1(y)}`); R.unshift(`${f1(x0 + w + j * 0.7)} ${f1(y)}`);
+    }
+    return 'M' + L.join(' L') + ' L' + R.join(' L') + ' Z';
+  }
+  // the little car on the side map
+  function mini(t) {
+    let x, y, a = 0;
+    if (t < 4.7) { x = 62 + 28 * sm(t, 0, 4.7); y = 99; a = 180; }
+    else if (t < 33.2) { const u = Math.min(1, (t - 4.7) / 28.3); x = 90 + 30 * Math.sqrt(u); y = 99 + 145 * (0.45 * sm(t, 4.7, 14) + 0.55 * sm(t, 21, 33)); a = 180 - 180 * sm(t, 14, 21); }
+    else if (t < HOP[0]) { x = 120 + 8 * sm(t, 101, 113); y = 244; }
+    else if (t < HOP[1]) { const u = (t - HOP[0]) / (HOP[1] - HOP[0]); x = 128 + 106 * u; y = 244 - 248 * u * (1 - u); }
+    else { x = 234 + 13 * sm(t, 147.3, 152); y = 244; }
+    return { x, y, a };
+  }
+
+  const capEl = $('caption');
+  const cfg = {
+    svg,
+    builtViewBox: '0 36 1000 630',
+    video: { id: 'oqTDSPbD0T0', start: 0.27, end: 161.3, poster: 'poster.jpg' },
+    parts: [
+      { id: 'tankA',   start: [110, 800], hint: 'The two air tanks sit inside the car, side by side behind the seats.' },
+      { id: 'tankB',   start: [210, 800], hint: 'The two air tanks sit inside the car, side by side behind the seats.' },
+      { id: 'valve',   start: [340, 800], hint: 'The valve sits between the tanks, where the pipes start.' },
+      { id: 'rearNoz', start: [600, 800], hint: 'The rear nozzles go across the back of the car, low down.' },
+      { id: 'nozA',    start: [420, 960], hint: 'A down nozzle sits at each corner, under the floor, at the end of a pipe.' },
+      { id: 'nozB',    start: [560, 960], hint: 'A down nozzle sits at each corner, under the floor, at the end of a pipe.' },
+    ],
+    slots: {
+      tankL: { x: 438, y: 518, accepts: ['tankA', 'tankB'] },
+      tankR: { x: 562, y: 518, accepts: ['tankA', 'tankB'] },
+      valve: { x: 500, y: 520, accepts: ['valve'] },
+      rear:  { x: 500, y: 566, accepts: ['rearNoz'] },
+      nozL:  { x: 328, y: 580, accepts: ['nozA', 'nozB'], mirror: true },
+      nozR:  { x: 672, y: 580, accepts: ['nozA', 'nozB'] },
+    },
+    steps: [
+      { t: 0.27,   name: 'Off the end', label: 'How It Flies', caption: CAPS[0][1], focus: {} },
+      { t: 12.27,  name: 'Flip',     label: 'Flip',     caption: CAPS[4][1], focus: { jets: 'red' } },
+      { t: 26.27,  name: 'Landing',  label: 'Landing',  caption: CAPS[7][1], focus: { jets: 'red' } },
+      { t: 39.27,  name: 'Tanks',    label: 'Tanks',    caption: CAPS[9][1], focus: { tanks: 'red', valve: 'gold' } },
+      { t: 65.27,  name: 'Valves',   label: 'Valves',   caption: CAPS[16][1], focus: { valve: 'red', nozzles: 'gold', flow: 'green' } },
+      { t: 81.27,  name: 'Nozzle',   label: 'Nozzle',   caption: CAPS[20][1], focus: { gasjet: 'red', wall: 'gold', push: 'green' } },
+      { t: 101.27, name: 'Hop',      label: 'Hop',      caption: CAPS[25][1], focus: { jets: 'red' } },
+      { t: 125.27, name: 'Air',      label: 'Air',      caption: CAPS[32][1], focus: { tanks: 'red' } },
+      { t: 147.27, name: 'Start line', label: 'Air',    caption: CAPS[37][1], focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. On the start line, the same air has one more job: see it in the full video!' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      const P = live ? pose(t) : { x: 500, y: GROUND_C, ang: 0 };
+      $('parts').setAttribute('transform', live ? `translate(${f1(P.x - 500)} ${f1(P.y - GROUND_C)}) rotate(${f1(P.ang)} 500 ${GROUND_C})` : '');
+      $('carCtx').setAttribute('transform', `translate(${f1(P.x)} ${f1(P.y)}) rotate(${f1(P.ang)}) translate(0 53)`);
+      // body comes off to show the tanks, valves and pipes, then goes back on for the hop
+      const lift = live ? 110 * sm(t, 39.4, 41.2) * (1 - sm(t, 99.2, 101)) : 0;
+      $('bodyBack').setAttribute('transform', `translate(0 ${f1(-lift)})`);
+
+      const [jl, jr] = live && cfg.isPlaced('nozL') && cfg.isPlaced('nozR') ? jets(t) : [0, 0];
+      // upright, a jet stops at the ground
+      const room = Math.abs(P.ang) < 30 ? Math.max(0, 600 - (P.y + 53 + 16)) : 999;
+      $('jetL').setAttribute('d', plume(-172, 16, Math.min(120 * jl, room), 5, 22, t, 0));
+      $('jetR').setAttribute('d', plume(172, 16, Math.min(120 * jr, room), 5, 22, t, 2));
+      const flowing = live && t >= 66.7 && t < 79;
+      $('pulse').setAttribute('opacity', flowing ? 0.9 : 0);
+      $('pulse').style.strokeDashoffset = f1(-t * 160);
+
+      // nozzle close-up: slow in the wide part, fast in the narrow part
+      $('nozzleView').setAttribute('opacity', live && t >= 80.5 && t < 101 ? 1 : 0);
+      $('nozzleView').querySelectorAll('.gwisp').forEach((w) => { w.style.strokeDashoffset = f1(-t * 60 * w.dataset.s); });
+      $('nozPlume').setAttribute('d', plume(0, 0, 150, 12, 40, t, 1).replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, a, b) => `${f1(798 + +b)} ${f1(159 + +a)}`));
+
+      // side map
+      $('fallPath').setAttribute('opacity', live && t < 12 ? 1 : 0);
+      $('hopPath').setAttribute('opacity', live && t >= 101 && t < 125 ? 1 : 0);
+      const m = mini(live ? t : 0);
+      $('mini').setAttribute('transform', `translate(${f1(m.x)} ${f1(m.y)}) rotate(${f1(m.a)}) scale(0.7)`);
+
+      const n = NOTES.find((q) => t >= q[0] && t < q[1]);
+      $('note').textContent = n ? n[2] : '';
+      $('note').setAttribute('opacity', mode === 'running' && n ? 1 : 0);
+      if (mode === 'running') {
+        let c = null; for (const q of CAPS) if (t >= q[0] - 0.05) c = q[1];
+        if (c && capEl.textContent !== c) capEl.textContent = c;
+      }
+    },
+  };
+  SchematicPlay.mount(cfg);
+  document.querySelectorAll('#steps button').forEach((b, i) => {
+    const s = cfg.steps[i].t;
+    b.lastChild.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  });
+})();
+</script>
+</body>
+</html>

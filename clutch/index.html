@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Clutch Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a car clutch together, press Run and watch how a car stands still with the engine running: flywheel, friction disc, pressure plate, springs and release bearing. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How a Car Stands Still With the Engine Running",
+  "description": "A clutch sits between the engine and the gearbox. Strong springs press a friction disc against the spinning flywheel, so they turn together. Press the pedal and the springs are pulled back, the disc slips free and the wheels can stop. Let the pedal up slowly and the disc grips gently.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT33S",
+  "embedUrl": "https://www.youtube.com/embed/IYnsCoaR_yY",
+  "contentUrl": "https://www.youtube.com/shorts/IYnsCoaR_yY"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Clutch</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Clutch workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- engine and crankshaft -->
+        <path class="ctx2" d="M20 150 H170 V570 H20"/>
+        <path class="ctx2" d="M40 180 h110 M40 540 h110 M60 180 v360 M130 180 v360"/>
+        <text class="gauge-sub" x="95" y="595">ENGINE</text>
+        <rect class="ctx" x="150" y="344" width="64" height="32" rx="4"/>
+        <path id="crankMarks" class="fine"/>
+
+        <!-- gearbox input shaft (the disc slides on its splines) -->
+        <g data-f="shaft">
+          <rect class="solid fill" x="240" y="350" width="750" height="20" rx="4"/>
+        </g>
+        <path id="shaftMarks" class="fine"/>
+        <path class="ctx2" d="M540 230 H760 V490 H540 Z M540 260 h-14 v200 h14"/>
+        <text class="gauge-sub" x="650" y="515">GEARBOX</text>
+
+        <!-- guide tube for the release bearing -->
+        <path class="ctx" d="M436 336 H540 M436 384 H540"/>
+
+        <!-- clutch cover, bolted to the flywheel and turning with it -->
+        <path class="ctx" d="M252 172 H380 V318 M252 548 H380 V402"/>
+        <path class="ctx" d="M252 182 H372 V318 M252 538 H372 V402"/>
+        <circle class="ctx" cx="262" cy="177" r="4"/><circle class="ctx" cx="262" cy="543" r="4"/>
+
+        <!-- release levers, pivoting on the cover -->
+        <g id="leverT">
+          <path d="M341 247 L410 330" stroke="#000" stroke-width="9" stroke-linecap="round"/>
+          <path d="M341 247 L410 330" stroke="#F0F0F0" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g id="leverB">
+          <path d="M341 473 L410 390" stroke="#000" stroke-width="9" stroke-linecap="round"/>
+          <path d="M341 473 L410 390" stroke="#F0F0F0" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <circle class="solid" cx="382" cy="296" r="5"/><circle class="solid" cx="382" cy="424" r="5"/>
+        <path class="ctx" d="M380 296 h8 M380 424 h8"/>
+
+        <!-- release fork and pedal linkage -->
+        <g id="fork">
+          <path class="ctx" d="M452 480 V212"/>
+          <path class="ctx" d="M446 318 h12 M446 402 h12"/>
+          <circle class="ctx" cx="452" cy="212" r="5"/>
+        </g>
+        <circle class="solid" cx="452" cy="480" r="6"/>
+        <line id="rod" class="ctx" x1="452" y1="212" x2="879" y2="172"/>
+        <g id="pedal">
+          <path class="ctx" d="M874 92 L886 92 L866 330 L854 330 Z"/>
+          <rect class="ctx" x="820" y="328" width="64" height="16" rx="4"/>
+          <circle class="ctx" cx="879" cy="172" r="5"/>
+        </g>
+        <circle class="solid" cx="880" cy="92" r="8"/>
+        <text class="gauge-sub" x="800" y="97">CLUTCH PEDAL</text>
+
+        <!-- speed dials -->
+        <path class="ctx" d="M574 640 A46 46 0 0 1 666 640"/>
+        <line id="engNeedle" x1="620" y1="640" x2="620" y2="602" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="620" cy="640" r="6" class="solid"/>
+        <text class="gauge-sub" x="620" y="664">ENGINE</text>
+        <path class="ctx" d="M744 640 A46 46 0 0 1 836 640"/>
+        <line id="wheelNeedle" class="stroke-focus" data-f="shaft" x1="790" y1="640" x2="752" y2="640" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="790" cy="640" r="6" class="solid"/>
+        <text class="gauge-sub" x="790" y="664">WHEELS</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="flywheel" data-f="flywheel">
+          <rect class="solid fill" x="-20" y="-178" width="40" height="356" rx="6"/>
+          <rect class="solid" x="-20" y="-178" width="40" height="22" rx="4"/>
+          <rect class="solid" x="-20" y="156" width="40" height="22" rx="4"/>
+          <path id="ringTeeth" class="fine"/>
+          <path class="fine" d="M-20 -60 H20 M-20 60 H20"/>
+          <rect class="solid" x="-34" y="-26" width="18" height="52" rx="3"/>
+          <circle class="fine" cx="-6" cy="-36" r="5"/><circle class="fine" cx="-6" cy="36" r="5"/>
+        </g>
+
+        <g id="disc" data-f="disc">
+          <rect class="solid" x="-3" y="-150" width="6" height="300"/>
+          <rect class="solid fill" x="-12" y="-150" width="9" height="95" rx="2"/>
+          <rect class="solid fill" x="3" y="-150" width="9" height="95" rx="2"/>
+          <rect class="solid fill" x="-12" y="55" width="9" height="95" rx="2"/>
+          <rect class="solid fill" x="3" y="55" width="9" height="95" rx="2"/>
+          <path class="fine" d="M-12 -120 h24 M-12 -86 h24 M-12 86 h24 M-12 120 h24"/>
+          <rect class="solid" x="-7" y="-50" width="14" height="14" rx="3"/>
+          <rect class="solid" x="-7" y="36" width="14" height="14" rx="3"/>
+          <path class="fine" d="M-7 -43 h14 M-7 43 h14"/>
+          <rect class="solid" x="-24" y="-30" width="48" height="60" rx="4"/>
+          <path class="fine" d="M-24 -18 H24 M-24 -12 H24 M-24 12 H24 M-24 18 H24"/>
+        </g>
+
+        <g id="plate" data-f="plate">
+          <path class="solid fill" d="M-12 -150 H12 V-48 H-12 Z M-12 48 H12 V150 H-12 Z"/>
+          <path class="solid" d="M12 -118 H55 V-108 H12 Z M12 108 H55 V118 H12 Z"/>
+          <path class="fine" d="M-4 -150 V-48 M-4 48 V150"/>
+          <circle class="fine" cx="0" cy="-135" r="4"/><circle class="fine" cx="0" cy="135" r="4"/>
+        </g>
+
+        <g id="springA" data-f="springs">
+          <path class="spr solid fill" style="stroke-width:1.5"/>
+          <rect class="solid" x="-6" y="-20" width="6" height="40" rx="2"/>
+        </g>
+        <g id="springB" data-f="springs">
+          <path class="spr solid fill" style="stroke-width:1.5"/>
+          <rect class="solid" x="-6" y="-20" width="6" height="40" rx="2"/>
+        </g>
+
+        <g id="bearing" data-f="bearing">
+          <rect class="solid fill" x="-14" y="-44" width="28" height="22" rx="3"/>
+          <rect class="solid fill" x="-14" y="22" width="28" height="22" rx="3"/>
+          <circle class="solid" cx="0" cy="-33" r="6" style="stroke-width:1.5"/>
+          <circle class="solid" cx="0" cy="33" r="6" style="stroke-width:1.5"/>
+          <rect class="solid" x="10" y="-26" width="22" height="52" rx="3"/>
+          <rect x="10" y="-11" width="22" height="22" fill="#fff" stroke="#000" stroke-width="1.3"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/IYnsCoaR_yY" target="_blank" rel="noopener">Watch on YouTube: How a Car Stands Still With the Engine Running</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+  // a coil spring from x = -len to 0 (its right end sits on the cover)
+  const COILS = 6;
+  function springPath(len) {
+    const p = (len - 6) / COILS, w = 5;
+    let d = '';
+    for (let i = 0; i < COILS; i++) {
+      const x0 = -len + i * p;
+      d += `M${(x0).toFixed(1)} 18 L${(x0 + w).toFixed(1)} 18 L${(x0 + p * 0.5 + w).toFixed(1)} -18 L${(x0 + p * 0.5).toFixed(1)} -18 Z `;
+      d += `M${(x0 + p * 0.5).toFixed(1)} -18 L${(x0 + p * 0.5 + w).toFixed(1)} -18 L${(x0 + p + w).toFixed(1)} 18 L${(x0 + p).toFixed(1)} 18 Z `;
+    }
+    return d;
+  }
+  const SPRING0 = 74;                 // plate face (298) to cover wall (372)
+  svg.querySelectorAll('.spr').forEach((el) => el.setAttribute('d', springPath(SPRING0)));
+
+  // short marks that slide round a turning part, seen from the side
+  function spinMarks(el, r, n, ang, x0, x1, cy) {
+    let d = '';
+    for (let k = 0; k < n; k++) {
+      const a = ang + 2 * Math.PI * k / n;
+      if (Math.cos(a) < 0.1) continue;
+      d += `M${x0} ${(cy + r * Math.sin(a)).toFixed(1)} H${x1} `;
+    }
+    $(el).setAttribute('d', d);
+  }
+  spinMarks('ringTeeth', 167, 40, 0, -20, 20, 0);
+
+  // levers: the bearing pushes the inner tips left, the outer ends pull the plate right
+  const PIV = [382, 296], IN = [410, 330], RIN = Math.hypot(IN[0] - PIV[0], IN[1] - PIV[1]);
+  const A0 = Math.atan2(IN[1] - PIV[1], IN[0] - PIV[0]), LEV = 1.45;
+  const WE = 2.4;                      // engine speed in the drawing, rad/s
+  let discPhase = 0;
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 60 1000 620',
+    video: { id: 'IYnsCoaR_yY', start: 6.67, end: 32.4, poster: 'poster.jpg' },
+    parts: [
+      { id: 'flywheel', start: [170, 885], hint: 'The flywheel bolts onto the end of the engine’s crankshaft.' },
+      { id: 'disc',     start: [300, 885], hint: 'The friction disc sits on the gearbox shaft, right against the flywheel.' },
+      { id: 'plate',    start: [420, 885], hint: 'The pressure plate goes behind the disc, inside the cover.' },
+      { id: 'springA',  start: [620, 800], hint: 'The springs sit between the pressure plate and the cover.' },
+      { id: 'springB',  start: [620, 960], hint: 'The springs sit between the pressure plate and the cover.' },
+      { id: 'bearing',  start: [820, 885], hint: 'The release bearing slides on the gearbox shaft, against the lever tips.' },
+    ],
+    slots: {
+      flywheel: { x: 230, y: 360, accepts: ['flywheel'] },
+      disc:     { x: 262, y: 360, accepts: ['disc'] },
+      plate:    { x: 286, y: 360, accepts: ['plate'] },
+      springT:  { x: 372, y: 225, accepts: ['springA', 'springB'] },
+      springB:  { x: 372, y: 495, accepts: ['springA', 'springB'] },
+      bearing:  { x: 424, y: 360, accepts: ['bearing'] },
+    },
+    steps: [
+      { t: 6.67,  name: 'Clutch',     label: 'Grip',       caption: 'A clutch sits between the engine and the gearbox.', focus: { disc: 'red' } },
+      { t: 10.2,  name: 'Springs',    label: 'Grip',       caption: 'Strong springs press a friction disc against the spinning flywheel, so they turn together.', focus: { disc: 'red', springs: 'gold' } },
+      { t: 16.17, name: 'Pedal down', label: 'Pedal down', caption: 'Press the clutch pedal, and the springs are pulled back.', focus: { disc: 'red', bearing: 'gold' } },
+      { t: 19.3,  name: 'Slip free',  label: 'Pedal down', caption: 'The disc slips free, and the wheels can stop.', focus: { disc: 'red', bearing: 'gold' } },
+      { t: 22.73, name: 'Pedal up',   label: 'Pedal up',   caption: 'Let the pedal up slowly, and the disc grips gently, so the car pulls away smoothly.', focus: { disc: 'red', shaft: 'green' } },
+      { t: 29.07, name: 'Clutch',     label: 'Clutch',     caption: 'That’s how a clutch works.', focus: { shaft: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. Want to see every system inside a car? Watch the full video!' },
+
+    animate(t, dt, mode) {
+      const run = mode !== 'build';
+      // pedal: down at "Press the clutch pedal", let up slowly at "Let the pedal up slowly"
+      const press = run ? sm(t, 16.3, 17.4) * (1 - sm(t, 22.9, 25.6)) : 0;
+      const d = 10 * press;                                // bearing travel
+      const ph = Math.acos(Math.max(-1, Math.min(1, (IN[0] - PIV[0] - d) / RIN))) - A0;
+      const plateDx = LEV * d;                             // the levers pull the plate back
+      const discDx = plateDx * 0.4;                        // the freed disc floats on its splines
+
+      cfg.moveSlot('bearing', -d, 0);
+      cfg.moveSlot('plate', plateDx, 0);
+      cfg.moveSlot('disc', discDx, 0);
+      const sl = SPRING0 - plateDx;
+      svg.querySelectorAll('#parts .spr').forEach((el) => el.setAttribute('d', springPath(sl)));
+      $('leverT').setAttribute('transform', `rotate(${ph * 180 / Math.PI} ${PIV[0]} ${PIV[1]})`);
+      $('leverB').setAttribute('transform', `rotate(${-ph * 180 / Math.PI} ${PIV[0]} 424)`);
+
+      // fork and pedal: the fork's top swings left, the pedal arm pushes the rod
+      const fa = -Math.asin(Math.min(1, d / 120)) * 180 / Math.PI;
+      $('fork').setAttribute('transform', `rotate(${fa} 452 480)`);
+      const fr = fa * Math.PI / 180;
+      const fx = 452 + 268 * Math.sin(fr), fy = 480 - 268 * Math.cos(fr);
+      const pa = 16 * press, pr = pa * Math.PI / 180;
+      $('pedal').setAttribute('transform', `rotate(${pa} 880 92)`);
+      $('rod').setAttribute('x1', fx); $('rod').setAttribute('y1', fy);
+      $('rod').setAttribute('x2', 880 - 80 * Math.sin(pr)); $('rod').setAttribute('y2', 92 + 80 * Math.cos(pr));
+
+      // speeds: the engine never stops; the disc (and the wheels) follow the grip
+      const we = run ? WE : 0;
+      const grip = run ? 1 - sm(t, 17.4, 20.6) + sm(t, 23.6, 27.4) : 0;
+      const built = ['flywheel', 'disc', 'plate', 'springT', 'springB', 'bearing'].every(cfg.isPlaced);
+      const wd = built ? we * grip : 0;
+      discPhase += wd * dt;
+      const ae = we * t;
+      spinMarks('ringTeeth', 167, 40, ae, -20, 20, 0);
+      spinMarks('crankMarks', 12, 6, ae, 156, 208, 360);
+      spinMarks('shaftMarks', 8, 6, discPhase, 300, 980, 360);
+
+      const ga = (v) => Math.PI * (1 - v);
+      const ev = run ? 0.4 + 0.02 * Math.sin(t * 3) : 0;
+      $('engNeedle').setAttribute('x2', 620 + 38 * Math.cos(ga(ev)));
+      $('engNeedle').setAttribute('y2', 640 - 38 * Math.sin(ga(ev)));
+      const wv = 0.4 * (built ? grip : 0);
+      $('wheelNeedle').setAttribute('x2', 790 + 38 * Math.cos(ga(wv)));
+      $('wheelNeedle').setAttribute('y2', 640 - 38 * Math.sin(ga(wv)));
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

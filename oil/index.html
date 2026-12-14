@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Engine Oil Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put an engine's oil system together, press Run and watch how oil protects the engine: the oil pump, the passages to the crankshaft and camshafts, the thin oil film and the drain back to the pan. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .pipe.thin { stroke-width: 15; }
+  .fluid-line.thin { stroke-width: 8; }
+  .flow { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 10 22; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Engine Oil Protects Your Engine",
+  "description": "An oil pump pulls oil up from the pan at the bottom of the engine and pushes it through small passages to the crankshaft and the camshafts. A thin film of oil keeps the metal parts from touching, so they don't wear out. Then the oil drips back down into the pan and goes round again.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT32S",
+  "embedUrl": "https://www.youtube.com/embed/GRMYF4vjGfk",
+  "contentUrl": "https://www.youtube.com/shorts/GRMYF4vjGfk"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Engine Oil</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Engine oil workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- engine block, head and pan, cut open -->
+        <path class="solid" d="M330 60 H610 V232 H560 V400 L640 420 V548 H300 V420 L380 400 V232 H330 Z"/>
+        <path d="M381 232 H559 V400 L620 418 V546 H320 V418 L381 400 Z" fill="#fff"/>
+        <path class="fine" d="M330 216 H380 M560 216 H610 M300 434 H380 M560 434 H640"/>
+        <circle class="fine" cx="342" cy="200" r="4"/><circle class="fine" cx="598" cy="200" r="4"/>
+        <path class="solid" d="M300 548 H640 V600 Q640 642 600 642 H340 Q300 642 300 600 Z"/>
+        <path d="M306 552 H634 V598 Q634 636 598 636 H342 Q306 636 306 598 Z" fill="#fff"/>
+        <g data-f="oil"><path id="pool" class="fluid" d="M306 600 H634 Q634 636 598 636 H342 Q306 636 306 600 Z"/></g>
+        <path class="fine" d="M318 548 v-8 M622 548 v-8 M460 642 v6 h20 v-6"/>
+
+        <!-- cam bearings and valves in the head -->
+        <circle class="ctx" cx="420" cy="130" r="38"/><circle class="ctx" cx="520" cy="130" r="38"/>
+        <rect x="381" y="168" width="178" height="62" fill="#fff"/>
+        <g id="valveA"><path class="solid" d="M416 150 h8 v72 h20 v8 h-48 v-8 h20 Z" style="stroke-width:2"/></g>
+        <g id="valveB"><path class="solid" d="M516 150 h8 v72 h20 v8 h-48 v-8 h20 Z" style="stroke-width:2"/></g>
+        <path class="ctx2" d="M404 180 h32 M404 190 h32 M404 200 h32 M504 180 h32 M504 190 h32 M504 200 h32"/>
+
+        <!-- piston and connecting rod (moved by the crankshaft) -->
+        <g id="pistonG">
+          <rect class="solid" x="383" y="-30" width="174" height="62" rx="4"/>
+          <path class="fine" d="M383 -20 H557 M383 -12 H557 M383 -4 H557"/>
+          <circle class="solid" cx="470" cy="0" r="11"/>
+        </g>
+        <line id="rod" x1="470" y1="330" x2="470" y2="430" stroke="#000" stroke-width="16" stroke-linecap="round"/>
+        <line id="rod2" x1="470" y1="330" x2="470" y2="430" stroke="#F0F0F0" stroke-width="10" stroke-linecap="round"/>
+        <circle class="ctx" cx="470" cy="470" r="30"/>
+
+        <!-- oil pump housing (cover taken off) -->
+        <rect class="solid" x="112" y="405" width="180" height="130" rx="10"/>
+        <circle class="fine" cx="126" cy="419" r="5"/><circle class="fine" cx="278" cy="419" r="5"/>
+        <circle class="fine" cx="126" cy="521" r="5"/><circle class="fine" cx="278" cy="521" r="5"/>
+        <path d="M170 429 A41 41 0 0 1 202 445 A41 41 0 0 1 234 429 A41 41 0 0 1 234 511 A41 41 0 0 1 202 495 A41 41 0 0 1 170 511 A41 41 0 0 1 170 429 Z" fill="#fff" stroke="#000" stroke-width="1.3"/>
+        <g data-f="oil"><path class="fluid" d="M170 429 A41 41 0 0 1 202 445 A41 41 0 0 1 234 429 A41 41 0 0 1 234 511 A41 41 0 0 1 202 495 A41 41 0 0 1 170 511 A41 41 0 0 1 170 429 Z"/></g>
+        <text class="gauge-sub" x="140" y="560">OIL PUMP</text>
+
+        <!-- pickup and passages -->
+        <path class="pipe thin" d="M202 535 V612 H372"/>
+        <path class="pipe thin" d="M202 405 V390 H352 V76 H520 V92 M420 76 V92"/>
+        <path class="pipe thin" d="M352 390 V470 H440"/>
+        <g data-f="oil">
+          <path class="fluid-line thin" d="M202 535 V612 H372"/>
+          <path id="pass1" class="fluid-line thin" d="M202 405 V390 H352 V76 H520 V92" pathLength="100"/>
+          <path id="pass2" class="fluid-line thin" d="M420 76 V92" pathLength="100"/>
+          <path id="pass3" class="fluid-line thin" d="M352 390 V470 H440" pathLength="100"/>
+        </g>
+        <path id="flowPick" class="flow" d="M372 612 H202 V535" opacity="0"/>
+        <path id="flowP" class="flow" d="M202 405 V390 H352 V76 H520 V92 M352 390 V470 H440" opacity="0"/>
+        <rect class="ctx" x="360" y="600" width="26" height="24" rx="3"/>
+        <path class="ctx2" d="M366 600 v24 M373 600 v24 M380 600 v24"/>
+
+        <!-- oil running back down -->
+        <g data-f="drain">
+          <path id="drain1" class="fluid-line" style="stroke-width:6" d="M588 106 V404 Q602 480 596 598" opacity="0"/>
+          <path id="drain2" class="fluid-line" style="stroke-width:5" d="M440 512 Q434 556 442 598" opacity="0"/>
+          <path id="drain3" class="fluid-line" style="stroke-width:5" d="M500 512 Q508 556 500 598" opacity="0"/>
+        </g>
+        <path id="flowD" class="flow" d="M588 106 V404 Q602 480 596 598 M440 512 Q434 556 442 598 M500 512 Q508 556 500 598" opacity="0"/>
+
+        <!-- close-up of a crank bearing -->
+        <path class="ctx2" d="M500 452 L688 360" stroke-dasharray="6 6"/>
+        <circle class="ctx" cx="820" cy="320" r="150"/>
+        <circle class="solid" cx="820" cy="320" r="124"/>
+        <path class="ctx2" d="M700 290 l20 -20 M706 320 l34 -34 M712 350 l40 -40 M928 290 l-20 -20 M934 320 l-34 -34 M928 350 l-34 -34"/>
+        <circle class="solid" cx="820" cy="320" r="108" style="fill:#fff"/>
+        <path class="fine" d="M696 320 H712 M928 320 H944"/>
+        <g data-f="film"><path class="fluid" fill-rule="evenodd" d="M712 320 a108 108 0 1 0 216 0 a108 108 0 1 0 -216 0 Z M722 320 a98 98 0 1 1 196 0 a98 98 0 1 1 -196 0 Z"/></g>
+        <path id="flowF" class="flow" d="M717 320 a103 103 0 1 0 206 0 a103 103 0 1 0 -206 0" opacity="0"/>
+        <text class="gauge-sub" x="820" y="496">OIL GAP DRAWN ABOUT 60 TIMES BIGGER</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="drive" data-f="drive">
+          <path class="gear solid fill" style="stroke-width:2"/>
+          <circle class="fine" r="20"/>
+          <rect x="-6" y="-6" width="12" height="12" fill="#000"/>
+        </g>
+        <g id="driven" data-f="driven">
+          <path class="gear solid fill" style="stroke-width:2"/>
+          <circle class="fine" r="20"/>
+          <circle r="6" class="solid"/>
+        </g>
+
+        <g id="crank" data-f="crank">
+          <path class="solid fill" d="M-52 6 A52 52 0 0 0 52 6 L22 -10 L14 -40 A14 14 0 0 0 -14 -40 L-22 -10 Z"/>
+          <circle class="solid" cx="0" cy="-40" r="14"/>
+          <circle class="solid" cx="0" cy="0" r="22"/>
+          <circle class="fine" cx="0" cy="0" r="7"/>
+          <path class="fine" d="M-40 26 A44 44 0 0 0 40 26"/>
+          <circle cx="0" cy="-40" r="3" fill="#000"/>
+        </g>
+
+        <g id="camA" data-f="cams">
+          <path class="cam solid fill"/>
+          <circle class="fine" r="9"/>
+          <circle r="3" fill="#000"/>
+        </g>
+        <g id="camB" data-f="cams">
+          <path class="cam solid fill"/>
+          <circle class="fine" r="9"/>
+          <circle r="3" fill="#000"/>
+        </g>
+
+        <g id="journal" data-f="journal">
+          <circle class="solid fill" r="96"/>
+          <circle class="fine" r="80"/>
+          <path class="fine" d="M0 -96 V-56"/>
+          <circle class="solid" cx="0" cy="-60" r="7" style="fill:#fff"/>
+          <circle class="fine" r="30"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/GRMYF4vjGfk" target="_blank" rel="noopener">Watch on YouTube: How Engine Oil Protects Your Engine</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+  // pump gears: two equal 10-tooth gears, pitch radius 32, centres 64 apart
+  const R = 32, N = 10;
+  (function () {
+    let d = '';
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * 2 * Math.PI, w = Math.PI / N;
+      const pts = [[R - 6, a - w * 0.55], [R + 7, a - w * 0.28], [R + 7, a + w * 0.28], [R - 6, a + w * 0.55]];
+      pts.forEach(([r, b], j) => { d += (i === 0 && j === 0 ? 'M' : 'L') + (r * Math.sin(b)).toFixed(1) + ' ' + (-r * Math.cos(b)).toFixed(1) + ' '; });
+    }
+    svg.querySelectorAll('.gear').forEach((el) => el.setAttribute('d', d + 'Z'));
+  })();
+
+  // cam: base circle 20 with one lobe (lift 13), drawn with the lobe pointing up
+  const camR = (a) => 20 + 13 * Math.pow(Math.max(0, Math.cos(a)), 2.5);
+  (function () {
+    let d = '';
+    for (let i = 0; i <= 72; i++) {
+      const a = i / 72 * 2 * Math.PI, r = camR(a);
+      d += (i ? 'L' : 'M') + (r * Math.sin(a)).toFixed(1) + ' ' + (-r * Math.cos(a)).toFixed(1) + ' ';
+    }
+    svg.querySelectorAll('.cam').forEach((el) => el.setAttribute('d', d + 'Z'));
+  })();
+
+  // crank (470, 470), throw 40, rod 140
+  const CX = 470, CY = 470, CT = 40, CL = 140;
+  const pinY = (th) => CY - (CT * Math.cos(th) + Math.sqrt(CL * CL - Math.pow(CT * Math.sin(th), 2)));
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 630',
+    video: { id: 'GRMYF4vjGfk', start: 5.93, end: 30.9, poster: 'poster.jpg' },
+    parts: [
+      { id: 'journal', start: [190, 890], hint: 'The journal turns inside the bearing in the close-up circle.' },
+      { id: 'drive',   start: [390, 800], hint: 'The oil pump’s two gears go in the pump housing on the left, side by side.' },
+      { id: 'driven',  start: [390, 970], hint: 'The oil pump’s two gears go in the pump housing on the left, side by side.' },
+      { id: 'crank',   start: [580, 890], hint: 'The crankshaft turns at the bottom of the engine, under the piston.' },
+      { id: 'camA',    start: [790, 800], hint: 'The camshafts sit at the top of the engine, over the valves.' },
+      { id: 'camB',    start: [790, 970], hint: 'The camshafts sit at the top of the engine, over the valves.' },
+    ],
+    slots: {
+      drive:   { x: 170, y: 470, accepts: ['drive'] },
+      driven:  { x: 234, y: 470, accepts: ['driven'] },
+      crank:   { x: CX, y: CY, accepts: ['crank'] },
+      camL:    { x: 420, y: 130, accepts: ['camA', 'camB'] },
+      camR:    { x: 520, y: 130, accepts: ['camA', 'camB'] },
+      journal: { x: 820, y: 320, accepts: ['journal'] },
+    },
+    steps: [
+      { t: 5.93,  name: 'Oil pump',   label: 'Oil pump', caption: 'An oil pump pulls oil up from the pan at the bottom of the engine.', focus: { drive: 'red', driven: 'gold', oil: 'green' } },
+      { t: 11.6,  name: 'Passages',   label: 'Passages', caption: 'It pushes the oil through small passages to the crankshaft and the camshafts.', focus: { oil: 'red', crank: 'gold' } },
+      { t: 17.27, name: 'Oil film',   label: 'Oil film', caption: 'A thin film of oil keeps the metal parts from touching, so they don’t wear out.', focus: { film: 'red', journal: 'gold' } },
+      { t: 22.73, name: 'Drain',      label: 'Drain',    caption: 'Then the oil drips back down into the pan, and goes round again.', focus: { drain: 'green', oil: 'green' } },
+      { t: 27.73, name: 'Engine oil', label: 'Engine oil', caption: 'That’s how oil protects the engine.', focus: { oil: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. Want to see every system inside a car? Watch the full video!' },
+
+    animate(t, dt, mode) {
+      const run = mode !== 'build';
+      const built = ['drive', 'driven', 'crank', 'camL', 'camR', 'journal'].every(cfg.isPlaced);
+      const go = run && built;
+
+      // crankshaft, rod, piston; camshafts turn at half crank speed and open the valves
+      const th = run ? 2.6 * t : 0;
+      cfg.moveSlot('crank', 0, 0, th * 180 / Math.PI);
+      const py = pinY(th), cpx = CX + CT * Math.sin(th), cpy = CY - CT * Math.cos(th);
+      $('pistonG').setAttribute('transform', `translate(0 ${py})`);
+      ['rod', 'rod2'].forEach((id) => { const r = $(id); r.setAttribute('x1', 470); r.setAttribute('y1', py); r.setAttribute('x2', cpx); r.setAttribute('y2', cpy); });
+      const camA = th / 2, camB = th / 2 + Math.PI * 0.9;
+      cfg.moveSlot('camL', 0, 0, camA * 180 / Math.PI);
+      cfg.moveSlot('camR', 0, 0, camB * 180 / Math.PI);
+      // valve lift = how far the cam reaches down past its base circle
+      const lift = (a) => camR(Math.PI - a) - 20;
+      $('valveA').setAttribute('transform', `translate(0 ${cfg.isPlaced('camL') ? lift(camA) : 0})`);
+      $('valveB').setAttribute('transform', `translate(0 ${cfg.isPlaced('camR') ? lift(camB) : 0})`);
+
+      // pump: the gears turn opposite ways and carry oil round the outside, bottom to top
+      const pa = run ? 95 * t : 0;
+      cfg.moveSlot('drive', 0, 0, pa);
+      cfg.moveSlot('driven', 0, 0, 18 - pa);
+
+      // oil fills the passages while "It pushes the oil" plays, then keeps flowing
+      const f1 = sm(t, 11.7, 13.6), f2 = sm(t, 13.4, 14.2), f3 = sm(t, 12.6, 14.0);
+      const show = (id, f) => { const el = $(id); el.style.strokeDasharray = '100 100'; el.style.strokeDashoffset = go ? 100 * (1 - f) : 100; };
+      show('pass1', f1); show('pass2', f2); show('pass3', f3);
+      $('flowPick').setAttribute('opacity', go && t > 6.4 ? 0.9 : 0);
+      $('flowPick').style.strokeDashoffset = -(t * 50) % 32;
+      $('flowP').setAttribute('opacity', go && t > 14.2 ? 0.9 : 0);
+      $('flowP').style.strokeDashoffset = -(t * 50) % 32;
+
+      // film: the journal turns with the crank on its film of oil
+      cfg.moveSlot('journal', 0, 0, th * 180 / Math.PI);
+      $('flowF').setAttribute('opacity', go ? 0.9 : 0);
+      $('flowF').style.strokeDashoffset = -(t * 60) % 32;
+
+      // drain: oil runs back down to the pan once it has gone round
+      const dr = go ? sm(t, 14.5, 16.5) : 0;
+      ['drain1', 'drain2', 'drain3'].forEach((id) => $(id).setAttribute('opacity', dr));
+      $('flowD').setAttribute('opacity', 0.9 * dr);
+      $('flowD').style.strokeDashoffset = -(t * 40) % 32;
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

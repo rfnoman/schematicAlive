@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Smart Glasses Project an Image: build it, run it | Schematic Alive</title>
+<meta name="description" content="Fit the projector, lens, glass and grooves of a pair of smart glasses, press Run and follow the light: from a tiny display, bent into the glass, trapped, and let out right in front of your eye. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Smart Glasses Project an Image",
+  "description": "A tiny projector hides in the arm. Tiny grooves bend its light sideways into the glass, where it hits the surface at such a slant that it can't escape and bounces along, trapped. By your eye, more grooves let a little light out at every bounce, and your eye sees the picture as if it's far away.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT56S",
+  "embedUrl": "https://www.youtube.com/embed/BAjrADk4FZg",
+  "contentUrl": "https://www.youtube.com/shorts/BAjrADk4FZg"
+}
+</script>
+<style>
+  .lt { fill: none; stroke: var(--gray-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-green .lt { stroke: var(--green); }
+  .f-red .lt { stroke: var(--red); }
+  .f-gold .lt { stroke: var(--gold); }
+  .lt.dash { stroke-dasharray: 12 9; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Smart Glasses</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Smart glasses workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: frame, arm and the eye, seen from above ===== -->
+      <g id="context">
+        <text class="gauge-sub" x="640" y="178">GLASS AND GROOVES DRAWN BIGGER</text>
+        <!-- frame rim round the lens: nose end and the end piece at the temple -->
+        <path class="ctx" d="M84 192 H60 Q44 192 44 208 V232 Q44 248 60 248 H84"/>
+        <path class="ctx2" d="M52 214 v12"/>
+        <path class="ctx" d="M896 192 H944 V262 H914"/>
+        <circle class="ctx" cx="930" cy="250" r="7"/>
+        <!-- the arm, running back toward the ear, with the projector housing inside -->
+        <path class="ctx" d="M914 262 V660 M806 248 V660"/>
+        <path class="ctx2" d="M818 252 V600 H902 V252"/>
+        <circle class="ctx2" cx="812" cy="300" r="3"/><circle class="ctx2" cx="908" cy="300" r="3"/>
+        <circle class="ctx2" cx="812" cy="590" r="3"/><circle class="ctx2" cx="908" cy="590" r="3"/>
+        <!-- heat sink fins under the display -->
+        <path class="ctx" d="M826 570 v22 M836 570 v22 M846 570 v22 M856 570 v22 M866 570 v22 M876 570 v22 M886 570 v22 M896 570 v22"/>
+        <!-- battery further down the arm -->
+        <rect class="ctx2" x="822" y="612" width="76" height="44" rx="4"/>
+        <path class="ctx2" d="M834 626 h40 M834 636 h28"/>
+
+        <!-- the eye: eyeball, cornea, iris, retina -->
+        <circle class="ctx" cx="320" cy="500" r="92"/>
+        <path class="ctx" d="M276 418 Q320 396 364 418"/>
+        <path class="ctx2" d="M262 426 h28 M350 426 h28"/>
+        <path class="ctx2" d="M262 560 Q320 604 378 560"/>
+        <path class="ctx2" d="M306 592 v40 M334 592 v40"/>
+        <g data-f="eyelens"><ellipse class="solid fill" cx="320" cy="438" rx="30" ry="11" style="stroke-width:2"/></g>
+        <text class="gauge-sub" x="320" y="650">YOUR EYE</text>
+
+        <!-- the picture seems to float far in front -->
+        <g id="floatscr" data-f="floatscr" opacity="0">
+          <rect class="solid fill" x="232" y="52" width="176" height="74" rx="8" style="stroke-width:2"/>
+          <path class="fine" d="M252 74 h100 M252 90 h76 M252 106 h120" style="stroke-width:4"/>
+        </g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts ===== -->
+      <g id="parts">
+        <g id="waveguide" data-f="waveguide">
+          <rect class="solid fill" x="-410" y="-20" width="820" height="40" rx="3" style="stroke-width:2.5"/>
+          <path class="fine" d="M-380 -12 l14 -6 M-360 -12 l14 -6 M320 14 l14 -6 M340 14 l14 -6" style="stroke:#6E6E6E"/>
+        </g>
+        <g id="ingrating" data-f="ingrating">
+          <rect class="solid fill" x="-32" y="-4" width="64" height="8" style="stroke-width:1.5"/>
+          <path class="fine" d="M-28 -4 v8 M-23 -4 v8 M-18 -4 v8 M-13 -4 v8 M-8 -4 v8 M-3 -4 v8 M2 -4 v8 M7 -4 v8 M12 -4 v8 M17 -4 v8 M22 -4 v8 M27 -4 v8"/>
+        </g>
+        <g id="outgrating" data-f="outgrating">
+          <rect class="solid fill" x="-130" y="-4" width="260" height="8" style="stroke-width:1.5"/>
+          <path id="ogLines" class="fine"/>
+        </g>
+        <g id="lenses" data-f="lenses">
+          <rect class="solid" x="-32" y="-82" width="10" height="164" rx="2" style="stroke-width:2"/>
+          <rect class="solid" x="22" y="-82" width="10" height="164" rx="2" style="stroke-width:2"/>
+          <path class="fine" d="M-27 -70 v10 M-27 60 v10 M27 -70 v10 M27 60 v10"/>
+          <ellipse class="solid fill" cx="0" cy="-40" rx="22" ry="9" style="stroke-width:2"/>
+          <ellipse class="solid fill" cx="0" cy="34" rx="22" ry="9" style="stroke-width:2"/>
+          <path class="dark" d="M-22 -52 h6 v4 h-6 Z M16 -52 h6 v4 h-6 Z M-22 22 h6 v4 h-6 Z M16 22 h6 v4 h-6 Z"/>
+        </g>
+        <g id="display">
+          <rect class="solid" x="-40" y="10" width="80" height="10" rx="2" style="stroke-width:2"/>
+          <rect class="dark" x="-34" y="12" width="10" height="6"/>
+          <rect class="dark" x="22" y="12" width="12" height="6"/>
+          <path class="fine" d="M40 15 h14 q6 0 6 6 v20"/>
+          <g data-f="display"><rect class="solid fill" x="-26" y="-10" width="52" height="20" rx="2" style="stroke-width:2"/></g>
+          <path class="fine" d="M-18 -10 v20 M-6 -10 v20 M6 -10 v20 M18 -10 v20"/>
+        </g>
+      </g>
+
+      <!-- ===== light, drawn over the parts ===== -->
+      <g id="over">
+        <g id="beam" data-f="beam" opacity="0"><path id="beamP" class="lt dash" d="M842 528 V244 M854 528 V244 M866 528 V244 M878 528 V244"/></g>
+        <g id="straight" data-f="beam" opacity="0"><path class="lt dash" d="M842 196 V100 M854 196 V100 M866 196 V100 M878 196 V100"/>
+          <path class="lt" d="M834 112 l8 -12 l8 12 M870 112 l8 -12 l8 12"/></g>
+        <g id="ray" data-f="ray" opacity="0"><path id="rayP" class="lt"/></g>
+        <g id="outlight" data-f="outlight" opacity="0">
+          <path id="outP" class="lt dash" d="M230 242 V474 M290 242 V418 M350 242 V418 M410 242 V474"/>
+          <path id="focusP" class="lt" d="M290 438 L320 588 L350 438" opacity="0"/>
+        </g>
+        <g id="world" data-f="world" opacity="0">
+          <path class="lt" d="M260 44 V424 M320 44 V404 M380 44 V424"/>
+          <path class="lt" d="M252 412 l8 12 l8 -12 M312 392 l8 12 l8 -12 M372 412 l8 12 l8 -12"/>
+        </g>
+        <g id="virtual" data-f="virtual" opacity="0"><path class="lt dash" d="M290 430 V130 M350 430 V130"/></g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/BAjrADk4FZg" target="_blank" rel="noopener">Watch on YouTube: How Smart Glasses Project an Image</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const on = (t, a, b, f = 0.35) => sm(t, a, a + f) * (1 - sm(t, b - f, b));
+
+  // out-coupling grooves
+  let og = '';
+  for (let x = -126; x <= 126; x += 5) og += `M${x} -4 v8 `;
+  $('ogLines').setAttribute('d', og);
+
+  // the trapped ray: from the in-coupling grooves it zigzags between the two faces of the glass
+  // (steeper than the critical angle, so it can't get out) toward the nose side
+  let rp = 'M860 200';
+  for (let i = 1, x = 830; x >= 230; i++, x -= 30) rp += ` L${x} ${i % 2 ? 240 : 200}`;
+  $('rayP').setAttribute('d', rp);
+  const rayLen = 21 * 50;
+  $('rayP').style.strokeDasharray = `46 14`;
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 30 1000 640',
+    video: { id: 'BAjrADk4FZg', start: 10.0, end: 55.4, poster: 'poster.jpg' },
+    parts: [
+      { id: 'display',    start: [130, 830], hint: 'The display sits at the bottom of the projector, in the arm.' },
+      { id: 'lenses',     start: [300, 858], hint: 'The lens sits in the arm, between the display and the glass.' },
+      { id: 'ingrating',  start: [520, 790], hint: 'These grooves go on the glass right above the projector.' },
+      { id: 'outgrating', start: [720, 880], hint: 'These grooves go on the glass in front of the eye.' },
+      { id: 'waveguide',  start: [500, 1030], hint: 'The glass runs across the front, from the nose to the arm.' },
+    ],
+    slots: {
+      waveguide:  { x: 490, y: 220, accepts: ['waveguide'] },
+      ingrating:  { x: 860, y: 196, accepts: ['ingrating'] },
+      outgrating: { x: 320, y: 196, accepts: ['outgrating'] },
+      lenses:     { x: 860, y: 392, accepts: ['lenses'] },
+      display:    { x: 860, y: 540, accepts: ['display'] },
+    },
+    steps: [
+      { t: 10.07, name: 'Projector', label: 'Projector', caption: 'Hidden in here is a tiny projector!', focus: { display: 'red', lenses: 'gold' } },
+      { t: 12.63, name: 'Display',   label: 'Projector', caption: 'A display makes the picture, and a lens sends it out.', focus: { display: 'red', lenses: 'gold', beam: 'green' } },
+      { t: 16.73, name: 'Straight',  label: 'Grooves',   caption: 'Light would shoot straight through.', focus: { beam: 'green' } },
+      { t: 19.37, name: 'Grooves',   label: 'Grooves',   caption: 'So tiny grooves bend it sideways, into the glass!', focus: { ingrating: 'red', beam: 'green', ray: 'green' } },
+      { t: 24.0,  name: 'Slant',     label: 'Trapped',   caption: 'And here’s the clever part! It hits the surface at such a slant, it can’t escape.', focus: { ray: 'red', waveguide: 'gold' } },
+      { t: 29.97, name: 'Trapped',   label: 'Trapped',   caption: 'It bounces along, trapped!', focus: { ray: 'red', waveguide: 'gold' } },
+      { t: 32.63, name: 'Out',       label: 'Out',       caption: 'By your eye, more grooves let a little light out at every bounce, so you always catch it.', focus: { outgrating: 'red', outlight: 'green', ray: 'green' } },
+      { t: 38.77, name: 'See-through', label: 'See-through', caption: 'And the glass stays clear, so the real world shines through too!', focus: { world: 'red', outlight: 'green' } },
+      { t: 43.37, name: 'Eye',       label: 'Eye',       caption: 'Your eye sees it as if it’s far away. So the picture seems to float in front of you!', focus: { virtual: 'red', eyelens: 'gold', outlight: 'green' } },
+      { t: 49.27, name: 'Floating',  label: 'Smart glasses', caption: 'A tiny projector and trapped light! That’s how smart glasses project an image.', focus: { floatscr: 'green' } },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to follow the light from the arm to your eye.' },
+
+    animate(t, dt, mode) {
+      const live = mode !== 'build';
+      const T = live ? t : 0;
+      const flow = -T * 40;
+      // display lights, light rises through the lens
+      $('beam').setAttribute('opacity', sm(T, 12.8, 13.4));
+      $('beamP').style.strokeDashoffset = -flow;
+      // without grooves it would shoot straight through
+      $('straight').setAttribute('opacity', on(T, 16.8, 19.4));
+      document.querySelector('#straight .dash').style.strokeDashoffset = -flow;
+      // grooves bend it into the glass: the ray runs along, bounce after bounce
+      const reach = sm(T, 19.6, 22.4);
+      $('ray').setAttribute('opacity', T > 19.5 ? 1 : 0);
+      const rp = $('rayP');
+      if (reach < 1) { rp.style.strokeDasharray = `${rayLen * reach} ${rayLen}`; rp.style.strokeDashoffset = 0; }
+      else { rp.style.strokeDasharray = '46 14'; rp.style.strokeDashoffset = flow; }
+      // out-coupling: a little light leaves at each bounce, toward the eye
+      $('outlight').setAttribute('opacity', sm(T, 33.2, 33.8));
+      $('outP').style.strokeDashoffset = flow;
+      // world light passes straight through the glass
+      $('world').setAttribute('opacity', on(T, 38.9, 43.3));
+      // the eye: its lens brings both copies to one point; traced back, they come from far away
+      $('focusP').setAttribute('opacity', sm(T, 43.5, 44.1));
+      $('virtual').setAttribute('opacity', sm(T, 44.3, 45) * (1 - sm(T, 49.1, 49.6)));
+      $('floatscr').setAttribute('opacity', sm(T, 46, 46.8));
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

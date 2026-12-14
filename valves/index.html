@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Engine Valves Work: build a valve train, run it | Schematic Alive</title>
+<meta name="description" content="Put an engine's valve train together, camshaft, valve, spring, cam pulleys and crank pulley, press Run and watch the timing belt keep the valves in step with the pistons, two crank turns for one cam turn. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Engine Valves Keep Perfect Time",
+  "description": "Each valve has to open at exactly the right moment, up to 50 times a second. A camshaft with egg-shaped lobes pushes each valve open and a spring snaps it shut. A timing belt links the camshafts to the crankshaft; the cam pulleys are twice as big, so the camshafts turn once for every two turns of the crank.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT33S",
+  "embedUrl": "https://www.youtube.com/embed/HTJF7CXIzjg",
+  "contentUrl": "https://www.youtube.com/shorts/HTJF7CXIzjg"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Valve Timing</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Valve timing workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- LEFT: cylinder head cut open (intake valve on the left, exhaust valve on the right) -->
+        <text class="gauge-sub" x="270" y="56">CYLINDER HEAD, CUT OPEN</text>
+        <path class="ctx" d="M100 74 H440 V186 H100 Z"/>
+        <path class="ctx2" d="M150 74 V186 M250 74 V186 M290 74 V186 M390 74 V186"/>
+        <!-- exhaust side, drawn in gray -->
+        <g id="camE"><path id="camEPath" class="ctx"/><circle class="ctx" r="8"/></g>
+        <!-- piston below, moving with the crank -->
+        <path class="ctx" d="M120 410 V650 M420 410 V650"/>
+        <g id="pistonL">
+          <path class="ctx" d="M126 0 H414 V70 H126 Z M126 10 H414 M126 18 H414"/>
+          <circle class="ctx" cx="270" cy="40" r="12"/>
+          <path class="ctx2" d="M262 52 L250 200 M278 52 L290 200"/>
+        </g>
+        <!-- head casting with the intake and exhaust ports -->
+        <path class="solid" d="M100 300 H440 V410 H100 Z"/>
+        <path d="M100 318 H138 Q190 318 230 404 H168 Q150 364 100 362 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+        <path d="M440 318 H402 Q350 318 310 404 H372 Q390 364 440 362 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+        <rect x="190" y="300" width="20" height="40" fill="#fff" stroke="#000" stroke-width="1.3"/>
+        <rect x="330" y="300" width="20" height="40" fill="#fff" stroke="#000" stroke-width="1.3"/>
+        <path class="fine" d="M100 410 H440 M100 406 H440"/>
+        <circle class="fine" cx="116" cy="390" r="4"/><circle class="fine" cx="424" cy="390" r="4"/>
+        <g id="valveE">
+          <path class="ctx" d="M316 154 h48 v26 h-48 Z M335 180 V390 M345 180 V390 M335 390 L310 404 H370 L345 390"/>
+        </g>
+
+        <!-- RIGHT: front of the engine, timing belt drive -->
+        <text class="gauge-sub" x="740" y="56">FRONT OF THE ENGINE</text>
+        <path class="ctx2" d="M530 70 H950 V640 H530 Z"/>
+        <path class="ctx2" d="M540 80 h10 M930 80 h10 M540 630 h10 M930 630 h10"/>
+        <!-- fixed timing marks on the case -->
+        <path class="dark" d="M624 56 h12 l-6 10 z M844 56 h12 l-6 10 z M734 512 h12 l-6 10 z"/>
+        <text id="countCrank" class="gauge-sub" x="740" y="618" opacity="0">CRANK TURNS: 0</text>
+        <text id="countCam" class="gauge-sub" x="740" y="250" opacity="0">CAM TURNS: 0</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="camPulleyA" data-f="campulley">
+          <path class="solid fill gear" style="stroke-width:2"/>
+          <circle class="fine" r="52"/>
+          <circle class="solid" r="20"/>
+          <circle class="fine" r="7"/>
+          <circle class="fine" cx="0" cy="-36" r="6"/><circle class="fine" cx="31" cy="18" r="6"/><circle class="fine" cx="-31" cy="18" r="6"/>
+          <path d="M-6 -40 h12 l-6 -10 z" fill="#000"/>
+        </g>
+        <g id="camPulleyB" data-f="campulley2">
+          <path class="solid fill gear" style="stroke-width:2"/>
+          <circle class="fine" r="52"/>
+          <circle class="solid" r="20"/>
+          <circle class="fine" r="7"/>
+          <circle class="fine" cx="0" cy="-36" r="6"/><circle class="fine" cx="31" cy="18" r="6"/><circle class="fine" cx="-31" cy="18" r="6"/>
+          <path d="M-6 -40 h12 l-6 -10 z" fill="#000"/>
+        </g>
+        <g id="crankPulley" data-f="crankpulley">
+          <path id="crankGear" class="solid fill" style="stroke-width:2"/>
+          <circle class="solid" r="14"/>
+          <rect x="-3" y="-14" width="6" height="7" fill="#000"/>
+          <path d="M-4 -26 h8 l-4 7 z" fill="#000"/>
+        </g>
+
+        <g id="spring" data-f="spring">
+          <path id="springBack" fill="none" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+          <path id="springFace" class="fluid-line" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect class="solid" x="-26" y="-4" width="52" height="6" rx="2"/>
+        </g>
+
+        <g id="valve" data-f="valve">
+          <rect class="solid fill" x="-24" y="0" width="48" height="26" rx="3"/>
+          <path class="fine" d="M-24 6 H24"/>
+          <rect class="solid" x="-26" y="26" width="52" height="7" rx="2"/>
+          <path class="solid fill" d="M-5 33 H5 V236 L34 250 H-34 L-5 236 Z"/>
+          <path class="fine" d="M-30 247 H30"/>
+        </g>
+
+        <g id="cam" data-f="lobe">
+          <path id="camPath" class="solid fill"/>
+          <circle class="solid" r="12"/>
+          <rect x="-2.5" y="-12" width="5" height="6" fill="#000"/>
+        </g>
+      </g>
+      <!-- the belt wraps over the pulley teeth -->
+      <g id="over">
+        <g data-f="belt">
+          <path id="beltBack" fill="none" stroke="#000" stroke-width="14" stroke-linejoin="round"/>
+          <path id="beltFace" class="fluid-line" stroke-width="9" stroke-linejoin="round"/>
+        </g>
+        <path id="beltTeeth" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="5 8.7"/>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/HTJF7CXIzjg" target="_blank" rel="noopener">Watch on YouTube: How Engine Valves Keep Perfect Time</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const D2R = Math.PI / 180;
+
+  // ---- cam lobe: base circle 34, the egg-shaped bump adds up to 26 over a quarter turn of the cam
+  const BASE = 34, LIFT = 26, PROF = [];
+  for (let i = 0; i < 360; i += 2) {
+    const a = i * D2R, off = Math.min(i, 360 - i);           // degrees away from the tip of the lobe
+    const r = BASE + (off < 60 ? LIFT * Math.pow(Math.cos(1.5 * off * D2R), 2) : 0);
+    PROF.push([a, r]);
+  }
+  const camD = (k) => PROF.map(([a, r], i) => (i ? 'L' : 'M') + (k * r * Math.sin(a)).toFixed(1) + ' ' + (k * r * Math.cos(a)).toFixed(1)).join(' ') + 'Z';
+  $('camPath').setAttribute('d', camD(1));
+  $('camEPath').setAttribute('d', camD(1));
+  // flat tappet under the cam: lift = lowest point of the turned profile minus the base circle
+  function tappet(camDeg) {
+    let m = 0;
+    for (const [a, r] of PROF) m = Math.max(m, r * Math.cos(a + camDeg * D2R));
+    return m - BASE;
+  }
+
+  // ---- toothed pulleys: one tooth size, crank 16 teeth, cam 32 teeth (twice as big)
+  const PITCH_R_CRANK = 35, PITCH_R_CAM = 70;
+  function gearPath(R, N) {
+    let d = '';
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * 2 * Math.PI, w = Math.PI / N;
+      [[R - 5, a - w * 0.6], [R + 3, a - w * 0.3], [R + 3, a + w * 0.3], [R - 5, a + w * 0.6]]
+        .forEach(([r, b], j) => { d += (i === 0 && j === 0 ? 'M' : 'L') + (r * Math.sin(b)).toFixed(1) + ' ' + (-r * Math.cos(b)).toFixed(1) + ' '; });
+    }
+    return d + 'Z';
+  }
+  svg.querySelectorAll('.gear').forEach((g) => g.setAttribute('d', gearPath(PITCH_R_CAM - 4, 32)));
+  $('crankGear').setAttribute('d', gearPath(PITCH_R_CRANK - 4, 16));
+
+  // ---- belt round the three pulleys (outer tangents, clockwise)
+  const P = [[630, 140, PITCH_R_CAM], [850, 140, PITCH_R_CAM], [740, 560, PITCH_R_CRANK]];
+  (function belt() {
+    const tang = (c1, c2) => {
+      const dx = c2[0] - c1[0], dy = c2[1] - c1[1], D = Math.hypot(dx, dy);
+      const ux = dx / D, uy = dy / D, s = (c1[2] - c2[2]) / D, c = Math.sqrt(1 - s * s);
+      const nx = uy * c + ux * s, ny = -ux * c + uy * s;       // outward normal
+      return [[c1[0] + c1[2] * nx, c1[1] + c1[2] * ny], [c2[0] + c2[2] * nx, c2[1] + c2[2] * ny]];
+    };
+    const T = P.map((c, i) => tang(c, P[(i + 1) % 3]));
+    let d = `M${T[0][0][0].toFixed(1)} ${T[0][0][1].toFixed(1)}`;
+    for (let i = 0; i < 3; i++) {
+      const [, b] = T[i], next = T[(i + 1) % 3][0], c = P[(i + 1) % 3];
+      const a1 = Math.atan2(b[1] - c[1], b[0] - c[0]), a2 = Math.atan2(next[1] - c[1], next[0] - c[0]);
+      let da = a2 - a1; while (da < 0) da += 2 * Math.PI;
+      d += ` L${b[0].toFixed(1)} ${b[1].toFixed(1)} A${c[2]} ${c[2]} 0 ${da > Math.PI ? 1 : 0} 1 ${next[0].toFixed(1)} ${next[1].toFixed(1)}`;
+    }
+    ['beltBack', 'beltFace', 'beltTeeth'].forEach((id) => $(id).setAttribute('d', d + ' Z'));
+  })();
+
+  // ---- spring between the head (y 300) and the retainer under the bucket
+  function springD(len) {
+    let d = 'M0 0';
+    const n = 8;
+    for (let i = 1; i <= n; i++) d += ` L${i % 2 ? -20 : 20} ${(-len * (i - 0.5) / n).toFixed(1)}`;
+    return d + ` L0 ${-len}`;
+  }
+
+  // ---- crank angle (degrees): starts with the camshaft step and keeps turning
+  const W = 2160 / 15.5;                                   // marks line up again at the 2 TO 1 step
+  const crankDeg = (t) => { const u = t - 6.3; return u <= 0 ? 0 : W * (u < 1 ? u * u / 2 : u - 0.5); };
+  const T21 = crankDeg(22.3);
+
+  const cfg = {
+    svg,
+    builtViewBox: '60 40 920 620',
+    video: { id: 'HTJF7CXIzjg', start: 6.3, end: 32.7, poster: 'poster.jpg' },
+    parts: [
+      { id: 'cam',         start: [120, 800], hint: 'The camshaft turns above the valve, at the top of the head.' },
+      { id: 'valve',       start: [250, 790], hint: 'The valve hangs from the cam, through the head, down to the cylinder.' },
+      { id: 'spring',      start: [380, 980], hint: 'The spring sits round the valve stem, on top of the head.' },
+      { id: 'camPulleyA',  start: [500, 850], hint: 'The big pulleys sit on the ends of the camshafts, at the top.' },
+      { id: 'camPulleyB',  start: [690, 960], hint: 'The big pulleys sit on the ends of the camshafts, at the top.' },
+      { id: 'crankPulley', start: [880, 800], hint: 'The small pulley sits on the crankshaft, at the bottom.' },
+    ],
+    slots: {
+      cam:         { x: 200, y: 120, accepts: ['cam'] },
+      valve:       { x: 200, y: 154, accepts: ['valve'] },
+      spring:      { x: 200, y: 300, accepts: ['spring'] },
+      camL:        { x: 630, y: 140, accepts: ['camPulleyA', 'camPulleyB'] },
+      camR:        { x: 850, y: 140, accepts: ['camPulleyA', 'camPulleyB'] },
+      crankPulley: { x: 740, y: 560, accepts: ['crankPulley'] },
+    },
+    steps: [
+      { t: 6.3,  name: 'Camshaft',    label: 'CAMSHAFT',    caption: 'Above them, a camshaft turns, with egg-shaped bumps called lobes.', focus: { lobe: 'red' } },
+      { t: 11.3, name: 'Valve',       label: 'VALVE',       caption: 'Each lobe pushes its valve open, and a spring snaps it shut again.', focus: { valve: 'red', spring: 'gold' } },
+      { t: 16.6, name: 'Timing belt', label: 'TIMING BELT', caption: 'A timing belt links the camshafts to the crankshaft, so they always stay in step.', focus: { belt: 'red' } },
+      { t: 22.3, name: '2 to 1',      label: '2 TO 1',      caption: 'The cam pulleys are twice as big, so the camshafts turn once for every two turns of the crank.', focus: { campulley: 'red', crankpulley: 'gold' } },
+      { t: 30.0, name: 'In time',     label: 'Valve Timing', caption: 'That’s how the valves keep time.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. How does fuel get into the engine? Find out in the full video!' },
+
+    animate(t, dt, mode) {
+      const on = mode !== 'build';
+      const th = on ? crankDeg(t) : 0;
+      const camDeg = th / 2;                                   // the camshaft turns at half crank speed
+      // intake lobe points straight down (valve fully open) 90 crank degrees after the top
+      const iDeg = camDeg - 45, eDeg = camDeg - 315;
+      const li = tappet(iDeg), le = tappet(eDeg);
+      cfg.moveSlot('cam', 0, 0, iDeg);
+      $('camE').setAttribute('transform', `translate(340 120) rotate(${eDeg})`);
+      cfg.moveSlot('valve', 0, li);
+      $('valveE').setAttribute('transform', `translate(0 ${le})`);
+      const len = 300 - (154 + 33 + li);
+      $('springBack').setAttribute('d', springD(len));
+      $('springFace').setAttribute('d', springD(len));
+
+      // piston follows the crank: radius 60, rod 190, crown at y 430 at the top
+      const a = th * D2R, s = 60 * (1 - Math.cos(a)) + 190 - Math.sqrt(190 * 190 - Math.pow(60 * Math.sin(a), 2));
+      $('pistonL').setAttribute('transform', `translate(0 ${436 + s})`);
+
+      // belt drive
+      cfg.moveSlot('crankPulley', 0, 0, th);
+      cfg.moveSlot('camL', 0, 0, camDeg);
+      cfg.moveSlot('camR', 0, 0, camDeg);
+      $('beltTeeth').style.strokeDashoffset = -(th * D2R * PITCH_R_CRANK) % 13.7;
+
+      // count the turns during the 2 TO 1 step
+      const show = on && t >= 22.3 && t < 30 ? 1 : 0;
+      const turnsC = Math.max(0, Math.floor((th - T21) / 360 + 1e-6));
+      $('countCrank').setAttribute('opacity', show);
+      $('countCam').setAttribute('opacity', show);
+      $('countCrank').textContent = `CRANK TURNS: ${turnsC}`;
+      $('countCam').textContent = `CAM TURNS: ${String(Math.max(0, Math.floor((th - T21) / 360 + 1e-6)) / 2)}`;
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

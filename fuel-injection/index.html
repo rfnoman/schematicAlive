@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Fuel Injection Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a car's fuel injection together, fuel pump, fuel rail, injector, air sensor and computer, press Run and watch fuel spray into the engine as a fine mist. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Fuel Gets Into Your Engine",
+  "description": "A pump in the tank pushes fuel to the fuel rail. At each cylinder sits an injector, a tiny valve with an electric magnet inside. The car's computer switches it on for a few thousandths of a second and fuel sprays out as a fine mist. Sensors measure the air coming in, so the computer adds just the right amount of fuel.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT34S",
+  "embedUrl": "https://www.youtube.com/embed/OlFFngyiPTQ",
+  "contentUrl": "https://www.youtube.com/shorts/OlFFngyiPTQ"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Fuel Injection</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Fuel injection workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- fuel tank with fuel in it -->
+        <path class="ctx" d="M712 470 H948 Q962 470 962 484 V626 Q962 640 948 640 H712 Q698 640 698 626 V484 Q698 470 712 470 Z"/>
+        <g data-f="fuel"><rect class="fluid" x="702" y="532" width="256" height="104" rx="10"/></g>
+        <path class="ctx2" d="M720 532 q10 -4 20 0 t20 0 M880 532 q10 -4 20 0 t20 0"/>
+        <path class="ctx2" d="M698 500 H962"/>
+        <text class="gauge-sub" x="880" y="500">FUEL TANK</text>
+
+        <!-- fuel line from the pump up to the rail -->
+        <path class="pipe" d="M790 486 V300 H940 V110 H902" style="stroke-width:12"/>
+        <g data-f="fuel"><path class="fluid-line" d="M790 486 V300 H940 V110 H902" style="stroke-width:6"/></g>
+        <path id="flowPulse" class="pulse" d="M790 486 V300 H940 V110 H902"/>
+        <path class="fine" d="M782 420 h16 M782 428 h16 M932 200 h16 M932 208 h16"/>
+
+        <!-- the other three injectors on the rail -->
+        <path class="ctx2" d="M600 124 h20 v80 l-5 12 h-10 l-5 -12 Z M740 124 h20 v80 l-5 12 h-10 l-5 -12 Z M880 124 h20 v80 l-5 12 h-10 l-5 -12 Z"/>
+
+        <!-- air filter, intake pipe and port down to the intake valve -->
+        <rect class="ctx" x="30" y="330" width="44" height="110" rx="6"/>
+        <path class="ctx2" d="M38 340 v90 M46 340 v90 M54 340 v90 M62 340 v90"/>
+        <path class="ctx" d="M74 350 H490 Q560 350 604 466 M74 420 H450 Q510 420 538 466"/>
+        <path class="ctx2" d="M300 344 v82 M308 344 v82"/>
+        <!-- cylinder head, intake valve, cylinder and piston -->
+        <path class="ctx" d="M496 336 H720 V470 M720 470 H610 M534 470 H500 V420"/>
+        <path class="ctx" d="M572 300 V452 M584 300 V452 M572 452 L546 466 H610 L584 452"/>
+        <path class="ctx" d="M520 476 V650 M700 476 V650"/>
+        <path class="ctx2" d="M526 560 H694 V620 H526 Z M526 570 H694 M526 578 H694"/>
+        <text class="gauge-sub" x="610" y="530">CYLINDER</text>
+
+        <!-- air coming in -->
+        <g id="air" data-f="air" opacity="0">
+          <path id="airLine" class="motion" d="M86 385 H470 Q540 392 572 460" stroke-dasharray="14 12"/>
+          <path class="motion" d="M560 452 L572 462 L578 446"/>
+        </g>
+
+        <!-- wires: air sensor to computer, computer to injector -->
+        <path class="fine" d="M150 296 V282 H240 V262" style="stroke-width:3"/>
+        <path class="fine" d="M362 196 H400 V172 H424" style="stroke-width:3"/>
+        <g data-f="signal">
+          <path id="sig1" class="motion" d="M150 296 V282 H240 V262" stroke-dasharray="16 400" opacity="0"/>
+          <path id="sig2" class="motion" d="M362 196 H400 V172 H424" stroke-dasharray="16 400" opacity="0"/>
+        </g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="rail">
+          <rect class="solid" x="-270" y="-15" width="540" height="30" rx="8"/>
+          <g data-f="fuel"><rect class="fluid" x="-264" y="-8" width="528" height="16" rx="4"/></g>
+          <rect class="solid" x="-280" y="-12" width="12" height="24" rx="3"/>
+          <rect class="solid" x="-176" y="12" width="32" height="10" rx="2"/>
+          <path class="fine" d="M-200 -15 v30 M-60 -15 v30 M80 -15 v30 M220 -15 v30"/>
+          <!-- mounting brackets with bolts -->
+          <path class="solid" d="M-110 -15 v-16 h28 v16 M30 -15 v-16 h28 v16 M170 -15 v-16 h28 v16"/>
+          <circle class="fine" cx="-96" cy="-24" r="4"/><circle class="fine" cx="44" cy="-24" r="4"/><circle class="fine" cx="184" cy="-24" r="4"/>
+        </g>
+
+        <g id="pump" data-f="pump">
+          <rect class="solid fill" x="-26" y="-62" width="52" height="124" rx="8"/>
+          <rect x="-16" y="-44" width="32" height="60" rx="3" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <path id="pumpMarks" class="fine"/>
+          <rect class="solid" x="-7" y="-76" width="14" height="16" rx="2"/>
+          <path class="fine" d="M-26 -52 H26 M-26 30 H26 M-26 38 H26"/>
+          <rect class="solid" x="16" y="-58" width="16" height="12" rx="2"/>
+          <!-- strainer sock at the bottom -->
+          <path class="solid" d="M-32 62 H32 L28 74 H-28 Z"/>
+          <path class="fine" d="M-24 62 l4 12 M-14 62 l4 12 M-4 62 l4 12 M6 62 l4 12 M16 62 l4 12"/>
+        </g>
+
+        <g id="injector">
+          <g data-f="injector">
+            <path class="solid fill" d="M-14 -108 H14 V-90 H22 V78 L10 104 H-10 L-22 78 V-90 H-14 Z"/>
+            <rect class="solid fill" x="-48" y="-72" width="26" height="22" rx="3"/>
+          </g>
+          <path class="fine" d="M-14 -100 H14 M-22 -84 H22 M-22 70 H22 M-42 -66 v10 M-34 -66 v10"/>
+          <!-- cut open: fuel channel, magnet coil, spring and needle -->
+          <rect x="-15" y="-80" width="30" height="168" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <g data-f="fuel"><rect class="fluid" x="-5" y="-108" width="10" height="190"/></g>
+          <g data-f="coil">
+            <rect class="solid fill" x="-15" y="-36" width="9" height="52" style="stroke-width:1.5"/>
+            <rect class="solid fill" x="6" y="-36" width="9" height="52" style="stroke-width:1.5"/>
+            <path class="fine" d="M-15 -26 h9 M-15 -16 h9 M-15 -6 h9 M-15 4 h9 M6 -26 h9 M6 -16 h9 M6 -6 h9 M6 4 h9"/>
+          </g>
+          <path class="fine" d="M-4 -70 L4 -64 L-4 -58 L4 -52 L-4 -46 L4 -40"/>
+          <g id="needle" data-f="needle">
+            <path class="solid fill" d="M-5 -36 H5 V90 L0 98 L-5 90 Z" style="stroke-width:1.5"/>
+          </g>
+        </g>
+
+        <g id="sensor" data-f="sensor">
+          <rect class="solid fill" x="-34" y="-42" width="68" height="42" rx="4"/>
+          <rect class="solid" x="-12" y="-54" width="24" height="12" rx="2"/>
+          <path class="fine" d="M-26 -34 h52 M-26 -28 h40 M-26 -10 h52"/>
+          <rect class="solid fill" x="-5" y="0" width="10" height="34"/>
+          <path class="fine" d="M-10 24 h20 M-10 30 h20"/>
+        </g>
+
+        <g id="computer" data-f="computer">
+          <rect class="solid fill" x="-80" y="-45" width="160" height="90" rx="6"/>
+          <path class="fine" d="M-64 -45 V45 M-56 -45 V45 M-48 -45 V45 M-40 -45 V45"/>
+          <rect class="solid" x="-22" y="-28" width="40" height="28" rx="2"/>
+          <path class="fine" d="M-22 -22 h-6 M-22 -14 h-6 M-22 -6 h-6 M18 -22 h6 M18 -14 h6 M18 -6 h6"/>
+          <rect class="solid" x="34" y="-20" width="30" height="40" rx="3"/>
+          <path class="fine" d="M40 -12 h18 M40 -4 h18 M40 4 h18 M40 12 h18"/>
+          <path class="fine" d="M-22 14 h48 M-22 22 h36 M-22 30 h44"/>
+          <circle class="fine" cx="-72" cy="-37" r="3"/><circle class="fine" cx="72" cy="-37" r="3"/><circle class="fine" cx="-72" cy="37" r="3"/><circle class="fine" cx="72" cy="37" r="3"/>
+        </g>
+      </g>
+
+      <!-- fuel mist out of the nozzle -->
+      <g id="over">
+        <g id="mist" data-f="mist" opacity="0">
+          <path class="fluid" d="M-3 0 Q-14 30 -26 62 Q-20 70 -12 66 Q-4 74 2 66 Q10 72 16 64 Q22 66 26 58 Q14 30 3 0 Z" opacity="0.8"/>
+          <path class="fluid" d="M-2 8 Q-8 30 -16 46 Q-8 52 0 48 Q8 52 14 44 Q8 28 2 8 Z" opacity="0.9"/>
+          <path class="fluid" d="M-20 76 q4 -6 8 0 t8 0 M-4 80 q4 -6 8 0 t8 0" opacity="0.6"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/OlFFngyiPTQ" target="_blank" rel="noopener">Watch on YouTube: How Fuel Gets Into Your Engine</a>
+    <a class="yt-link" href="https://youtu.be/gcKSmrLhywU" target="_blank" rel="noopener">Full video: every system inside a car</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+  // the computer switches the injector on in short pulses (shown 200 times slower)
+  const P0 = 11.0, PERIOD = 1.6, OPEN = 0.5;
+  const pulseAge = (t) => (t < P0 ? -1 : (t - P0) % PERIOD);
+
+  function marks(ang) {                                    // rotor marks of the turning pump motor
+    let d = '';
+    for (let i = 0; i < 8; i++) {
+      const a = ang + i * Math.PI / 4;
+      if (Math.cos(a) < 0.1) continue;
+      const y = (-14 + 28 * Math.sin(a)).toFixed(1);
+      d += `M-16 ${y} H16 `;
+    }
+    return d || 'M0 0';
+  }
+
+  const cfg = {
+    svg,
+    builtViewBox: '20 40 960 620',
+    video: { id: 'OlFFngyiPTQ', start: 5.3, end: 33.3, poster: 'poster.jpg' },
+    parts: [
+      { id: 'pump',     start: [100, 870],  hint: 'The pump sits inside the fuel tank, at the bottom right.' },
+      { id: 'rail',     start: [480, 760],  hint: 'The fuel rail runs along the top, over the injectors.' },
+      { id: 'injector', start: [300, 930],  hint: 'The injector hangs under the rail, its tip in the air pipe.' },
+      { id: 'sensor',   start: [520, 920],  hint: 'The air sensor sits on the air pipe, right after the air filter.' },
+      { id: 'computer', start: [800, 950],  hint: 'The computer sits between the air sensor and the injector, wired to both.' },
+    ],
+    slots: {
+      rail:     { x: 630, y: 110, accepts: ['rail'] },
+      pump:     { x: 790, y: 562, accepts: ['pump'] },
+      injector: { x: 470, y: 234, accepts: ['injector'] },
+      sensor:   { x: 150, y: 350, accepts: ['sensor'] },
+      computer: { x: 280, y: 215, accepts: ['computer'] },
+    },
+    steps: [
+      { t: 5.3,  name: 'Pump',     label: 'PUMP',     caption: 'A pump in the tank pushes fuel forward to a pipe called the fuel rail.', focus: { pump: 'red', fuel: 'green' } },
+      { t: 10.3, name: 'Injector', label: 'INJECTOR', caption: 'At each cylinder sits an injector, a tiny valve with an electric magnet inside.', focus: { coil: 'red', needle: 'gold', fuel: 'green' } },
+      { t: 16.5, name: 'Spray',    label: 'SPRAY',    caption: 'The car’s computer switches it on for a few thousandths of a second, and fuel sprays out as a fine mist.', focus: { mist: 'red', injector: 'gold', air: 'green' } },
+      { t: 23.7, name: 'Sensor',   label: 'SENSOR',   caption: 'Sensors measure the air coming in, so the computer adds just the right amount of fuel.', focus: { sensor: 'red', computer: 'gold', signal: 'green' } },
+      { t: 29.9, name: 'Done',     label: 'Fuel Injection', caption: 'That’s how fuel injection works.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. How does the fuel get its spark? Find out in the full video!' },
+
+    animate(t, dt, mode) {
+      const on = mode !== 'build';
+      // pump motor turns from the pump step on; fuel pulses along the line while it's explained
+      const pumpAng = on ? Math.max(0, t - 5.5) * 9 : 0;
+      $('pumpMarks').setAttribute('d', marks(pumpAng));
+      const flowOn = on && t >= 5.6 && t < 10.2;
+      $('flowPulse').style.opacity = flowOn ? 0.85 : 0;
+      $('flowPulse').style.strokeDashoffset = -((t * 180) % 144);
+
+      // injector: the magnet pulls the needle up while the computer's pulse is on
+      const a = on ? pulseAge(t) : -1;
+      const open = a >= 0 ? sm(a, 0, 0.08) * (1 - sm(a, OPEN, OPEN + 0.08)) : 0;
+      $('needle').setAttribute('transform', `translate(0 ${-7 * open})`);
+      // signal from the computer just before each opening
+      const sa = on ? pulseAge(t + 0.35) : -1;
+      $('sig2').style.opacity = sa >= 0 && sa < 0.35 && t >= 16.2 ? 1 : 0;
+      $('sig2').style.strokeDashoffset = 16 - (sa / 0.35) * 110;
+
+      // mist: sprays while the needle is up, then drifts toward the valve and fades
+      const mistOp = a >= 0 && t >= 16.3 ? sm(a, 0.02, 0.12) * (1 - sm(a, 0.6, 1.3)) : 0;
+      const grow = 0.8 + 0.8 * Math.min(1, Math.max(0, a) / 0.9);
+      $('mist').setAttribute('opacity', mistOp);
+      $('mist').setAttribute('transform', `translate(470 340) rotate(-34) scale(${grow.toFixed(3)})`);
+
+      // air into the engine
+      const airOn = on && t >= 16.4 ? 1 : 0;
+      $('air').setAttribute('opacity', airOn);
+      $('airLine').style.strokeDashoffset = -((t * 50) % 26);
+
+      // sensor reports the air to the computer
+      const s1 = (t - 23.8) % 0.9;
+      $('sig1').style.opacity = on && t >= 23.8 && t < 29.8 && s1 < 0.5 ? 1 : 0;
+      $('sig1').style.strokeDashoffset = 16 - (s1 / 0.5) * 140;
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

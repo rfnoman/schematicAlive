@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Fridge Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a fridge together, press Run and see how it carries heat out of the box: freezer box, compressor piston, the grid on the back, the thin capillary tube and the thermostat. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wisp { fill: none; stroke: var(--gray-2); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 70 12 24 12; opacity: .8; transition: stroke .3s; }
+  .f-green .wisp { stroke: var(--green); }
+  .wire { fill: none; stroke: #000; stroke-width: 1.6; transition: stroke .3s; }
+  .f-gold .wire { stroke: var(--gold); stroke-width: 2.4; }
+  .tube-o { fill: none; stroke: #000; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .tube-i { fill: none; stroke: var(--gray-3); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-red .tube-i { stroke: var(--red); }
+  .flow { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 18 70; opacity: 0; }
+  #over { pointer-events: none; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Your Fridge Doesn't Make Cold. Here's What It Does",
+  "description": "A fridge doesn't make cold. It carries heat out of the box. Refrigerant boils in the freezer box, a piston squeezes the gas hot, the grid on the back gives the heat to the kitchen, and a very thin tube makes it ice cold again.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT50S",
+  "embedUrl": "https://www.youtube.com/embed/k892FEHaDZ8",
+  "contentUrl": "https://www.youtube.com/shorts/k892FEHaDZ8"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Fridge</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Fridge workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- cabinet cut open from the side: door on the left, back on the right -->
+        <path class="ctx" d="M200 60 H560 V525 H435 V620 H200 Z"/>
+        <path class="ctx2" d="M218 78 H542 V507 H417 V602 H218 Z"/>
+        <path class="ctx2" d="M200 60 l18 18 M560 60 l-18 18 M560 525 l-18 -18 M200 620 l18 -18"/>
+        <rect class="ctx" x="176" y="60" width="24" height="560" rx="4"/>
+        <path class="ctx2" d="M180 72 V608"/>
+        <rect class="ctx" x="158" y="250" width="18" height="110" rx="5"/>
+        <path class="ctx2" d="M200 230 h-6 M200 470 h-6"/>
+        <rect class="ctx" x="214" y="620" width="22" height="18" rx="3"/>
+        <rect class="ctx" x="400" y="620" width="22" height="18" rx="3"/>
+        <path class="ctx2" d="M40 640 H990"/>
+        <!-- shelves and food -->
+        <path class="ctx" d="M218 320 H542 M218 440 H542"/>
+        <path class="ctx2" d="M218 326 H542 M218 446 H542"/>
+        <rect class="ctx2" x="236" y="250" width="58" height="70" rx="4"/>
+        <path class="ctx2" d="M236 266 h58 M248 250 l10 -12 h14 l10 12"/>
+        <path class="ctx2" d="M330 320 q0 -34 50 -34 q50 0 50 34 M326 286 h108"/>
+        <path class="ctx2" d="M470 440 V380 q0 -12 10 -18 V340 h14 v22 q10 6 10 18 V440"/>
+        <rect class="ctx2" x="250" y="400" width="120" height="40" rx="6"/>
+        <path class="ctx2" d="M226 480 H410 V598 H226 Z M226 494 H410"/>
+        <path class="ctx2" d="M300 540 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0"/>
+        <text id="onoff" class="gauge-sub" x="262" y="282">ON</text>
+
+        <!-- refrigerant pipes: suction (gas), capillary (thin), discharge (hot) -->
+        <path class="pipe" style="stroke-width:12" d="M534 170 H575 V600 H550"/>
+        <path class="pipe" style="stroke-width:8" d="M630 456 H590 V120 H534"/>
+        <path class="pipe" style="stroke-width:11" d="M550 618 H785 V124 H695 V140"/>
+        <g data-f="ref">
+          <path class="fluid-line" style="stroke-width:6" d="M534 170 H575 V600 H550"/>
+          <path class="fluid-line" style="stroke-width:3" d="M630 456 H590 V120 H534"/>
+          <path class="fluid-line" style="stroke-width:5" d="M550 618 H785 V124 H695 V140"/>
+        </g>
+        <path class="flow" d="M534 170 H575 V600 H550"/>
+        <path class="flow" style="stroke-width:2" d="M630 456 H590 V120 H534"/>
+        <path class="flow" d="M550 618 H785 V124 H695 V140"/>
+        <rect class="solid" x="604" y="446" width="20" height="20" rx="3" style="stroke-width:2"/>
+        <path class="fine" d="M560 260 h40 M560 420 h40"/>
+        <text id="note45" class="gauge-sub" x="695" y="492" opacity="0">ABOUT 45 °C</text>
+        <text id="note25" class="gauge-sub" x="382" y="146" opacity="0">ABOUT −25 °C</text>
+
+        <!-- compressor, cut open -->
+        <rect class="ctx" x="812" y="384" width="172" height="270" rx="10"/>
+        <text class="gauge-sub" x="898" y="374">COMPRESSOR, CUT OPEN</text>
+        <text id="noteSlow" class="gauge-sub" x="898" y="674" opacity="0">SHOWN 50 TIMES SLOWER</text>
+        <path class="pipe" style="stroke-width:8" d="M826 416 H870 V430"/>
+        <path class="pipe" style="stroke-width:8" d="M926 430 V416 H972"/>
+        <g data-f="ref"><rect id="gasPocket" class="fluid" x="873" y="442" width="50" height="60"/></g>
+        <rect class="solid" x="862" y="428" width="72" height="14" rx="2"/>
+        <path class="fine" d="M878 435 h12 M906 435 h12"/>
+        <path class="fine" d="M884 442 l-12 4 M912 428 l12 -4" style="stroke-width:2"/>
+        <rect class="solid" x="864" y="442" width="9" height="104"/>
+        <rect class="solid" x="923" y="442" width="9" height="104"/>
+        <path class="fine" d="M864 470 h9 M864 500 h9 M923 470 h9 M923 500 h9"/>
+        <line id="rodO" x1="898" y1="520" x2="898" y2="590" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+        <line id="rodI" x1="898" y1="520" x2="898" y2="590" stroke="#F0F0F0" stroke-width="6" stroke-linecap="round"/>
+        <g data-f="motor">
+          <g id="crank">
+            <circle class="solid fill" cx="0" cy="0" r="30"/>
+            <circle class="fine" r="8"/>
+            <path class="fine" d="M-22 -10 a24 24 0 0 0 0 20"/>
+          </g>
+          <rect class="solid fill" x="836" y="626" width="124" height="22" rx="3" style="stroke-width:2"/>
+          <path class="fine" d="M848 626 v22 M862 626 v22 M876 626 v22 M920 626 v22 M934 626 v22 M948 626 v22"/>
+        </g>
+        <circle id="crankPin" cx="898" cy="572" r="6" fill="#000"/>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts ===== -->
+      <g id="parts">
+        <g id="cond" data-f="condref">
+          <g data-f="wires"><path id="condWires" class="wire"/></g>
+          <path id="condTube" class="pipe" style="stroke-width:10"/>
+          <path id="condFluid" class="fluid-line" style="stroke-width:5"/>
+          <rect class="solid" x="-72" y="-162" width="144" height="8" rx="2" style="stroke-width:2"/>
+          <rect class="solid" x="-72" y="154" width="144" height="8" rx="2" style="stroke-width:2"/>
+          <circle class="fine" cx="-62" cy="-158" r="2.5"/><circle class="fine" cx="62" cy="-158" r="2.5"/>
+          <circle class="fine" cx="-62" cy="158" r="2.5"/><circle class="fine" cx="62" cy="158" r="2.5"/>
+        </g>
+
+        <g id="evap" data-f="freezer">
+          <path class="solid fill" d="M-152 -60 H152 V60 H-152 V44 H136 V-44 H-152 Z"/>
+          <g data-f="evapref">
+            <path class="pipe" style="stroke-width:8" d="M-144 -52 H144 V52 H-144"/>
+            <path class="fluid-line" style="stroke-width:4" d="M-144 -52 H144 V52 H-144"/>
+          </g>
+          <path class="fine" d="M-120 -60 v-4 M-80 -60 v-4 M-40 -60 v-4 M0 -60 v-4 M40 -60 v-4 M80 -60 v-4 M120 -60 v-4"/>
+          <rect class="ctx2" x="-110" y="12" width="90" height="30" rx="3"/>
+          <path class="ctx2" d="M-80 12 v30 M-50 12 v30"/>
+          <path class="fine" d="M-152 -44 v88"/>
+        </g>
+
+        <g id="comp" data-f="comp">
+          <path class="solid fill" d="M-50 36 V-4 Q-50 -38 0 -38 Q50 -38 50 -4 V36 Z"/>
+          <path class="fine" d="M-50 4 H50"/>
+          <rect class="solid" x="-58" y="34" width="116" height="7" rx="2" style="stroke-width:2"/>
+          <rect class="dark" x="-20" y="-30" width="22" height="14" rx="2"/>
+          <path class="fine" d="M14 -30 q10 4 12 16"/>
+          <circle class="fine" cx="-46" cy="37" r="2"/><circle class="fine" cx="46" cy="37" r="2"/>
+        </g>
+
+        <g id="piston" data-f="piston">
+          <rect class="solid fill" x="-24" y="-16" width="48" height="32" rx="3"/>
+          <path class="fine" d="M-24 -9 h48 M-24 -4 h48"/>
+          <circle cx="0" cy="6" r="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        </g>
+
+        <g id="cap" data-f="cap">
+          <path id="capCoilO" class="tube-o"/>
+          <path id="capCoilI" class="tube-i"/>
+        </g>
+
+        <g id="thermo" data-f="thermo">
+          <rect class="solid fill" x="-30" y="-16" width="60" height="32" rx="5"/>
+          <circle cx="-8" cy="0" r="10" fill="#fff" stroke="#000" stroke-width="2"/>
+          <path class="fine" d="M-8 0 l6 -6"/>
+          <path class="fine" d="M10 -8 h14 M10 -2 h14 M10 4 h10"/>
+          <path class="fine" d="M30 -6 q20 0 20 -30"/>
+        </g>
+      </g>
+
+      <g id="over">
+        <g id="coldair" data-f="coldair" opacity="0">
+          <path class="wisp" d="M290 222 C300 260 278 290 300 330 S274 400 298 445 S288 510 300 560"/>
+          <path class="wisp" d="M360 220 C370 252 348 290 374 330 S348 400 374 450 S360 520 376 570"/>
+          <path class="wisp" d="M440 220 C452 256 426 290 454 330 S430 400 460 460 S440 520 458 580"/>
+        </g>
+        <g id="warmair" data-f="warmair" opacity="0">
+          <path class="wisp" d="M650 470 C640 400 660 330 646 260 S662 160 650 60"/>
+          <path class="wisp" d="M696 470 C706 400 686 330 700 260 S684 150 698 50"/>
+          <path class="wisp" d="M742 470 C732 400 752 330 738 260 S754 160 742 60"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/k892FEHaDZ8" target="_blank" rel="noopener">Watch on YouTube: Your Fridge Doesn't Make Cold. Here's What It Does</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+  // ---- geometry drawn once, before the engine copies the parts into outlines
+  (function draw() {
+    // condenser: one serpentine tube (in at the top, out at the bottom) with thin steel wires across it
+    let d = 'M0 -160 V-150 H-50 ';
+    for (let i = 0; i < 9; i++) {
+      if (i % 2 === 0) d += `a17 17 0 0 0 0 34 H50 `;
+      else d += `a17 17 0 0 1 0 34 H-50 `;
+    }
+    d += 'V160';
+    $('condTube').setAttribute('d', d);
+    $('condFluid').setAttribute('d', d);
+    let w = '';
+    for (let x = -60; x <= 60; x += 8) w += `M${x} -156 V156 `;
+    $('condWires').setAttribute('d', w);
+
+    // capillary tube: a long thin tube, wound in a coil
+    let c = 'M0 -70 ';
+    for (let i = 0; i < 12; i++) { const y0 = -64 + i * 11; c += `L12 ${y0} Q14 ${y0 + 3} 0 ${y0 + 5} Q-14 ${y0 + 7} -12 ${y0 + 9} L0 ${y0 + 11} `; }
+    c += 'V70';
+    $('capCoilO').setAttribute('d', c); $('capCoilI').setAttribute('d', c);
+  })();
+
+  const CX = 898, CY = 590, CR = 18, ROD = 72;   // crank centre, throw, rod length (compressor cut-away)
+  const stopT = 45.6;                             // thermostat switches the compressor off
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 30 1000 655',
+    video: { id: 'k892FEHaDZ8', start: 8.9, end: 49.2, poster: 'poster.jpg' },
+    parts: [
+      { id: 'cond',   start: [110, 905], hint: 'The grid of tube and wires stands on the back of the fridge.' },
+      { id: 'evap',   start: [400, 805], hint: 'The freezer box goes at the top, inside the cabinet.' },
+      { id: 'comp',   start: [330, 985], hint: 'The compressor sits low at the back, in the corner under the cabinet.' },
+      { id: 'piston', start: [520, 985], hint: 'The piston slides in the cylinder of the cut-open compressor, on the right.' },
+      { id: 'thermo', start: [690, 985], hint: 'The thermostat sits inside the cabinet, under the freezer box at the front.' },
+      { id: 'cap',    start: [880, 880], hint: 'The thin coiled tube runs up the back, beside the gas pipe.' },
+    ],
+    slots: {
+      evap:   { x: 382, y: 150, accepts: ['evap'] },
+      thermo: { x: 262, y: 246, accepts: ['thermo'] },
+      comp:   { x: 500, y: 598, accepts: ['comp'] },
+      cond:   { x: 695, y: 300, accepts: ['cond'] },
+      cap:    { x: 590, y: 300, accepts: ['cap'] },
+      piston: { x: 898, y: 515, accepts: ['piston'] },
+    },
+    steps: [
+      { t: 8.9,  name: 'Boil',      label: 'Boil',    caption: 'In the freezer box, a liquid called refrigerant boils at −25 °C.', focus: { evapref: 'red', freezer: 'gold' } },
+      { t: 13.6, name: 'Cold air',  label: 'Boil',    caption: 'Boiling soaks up heat, so the air gets cold and sinks onto the food.', focus: { evapref: 'red', freezer: 'gold', coldair: 'green' } },
+      { t: 20.3, name: 'Gas down',  label: 'Squeeze', caption: 'The gas is sucked down to the compressor.', focus: { piston: 'red', motor: 'gold', ref: 'green' } },
+      { t: 23.1, name: 'Piston',    label: 'Squeeze', caption: 'A piston squeezes it into a small space, so it gets very hot.', focus: { piston: 'red', motor: 'gold', ref: 'green' } },
+      { t: 28.1, name: 'Grid',      label: 'Release', caption: 'The hot gas runs through the grid on the back.', focus: { condref: 'red', wires: 'gold', warmair: 'green' } },
+      { t: 31.2, name: 'Liquid',    label: 'Release', caption: 'It gives its heat to the kitchen and turns back into a liquid.', focus: { condref: 'red', wires: 'gold', warmair: 'green' } },
+      { t: 35.5, name: 'Thin tube', label: 'Expand',  caption: 'Then the liquid squeezes through a very thin tube.', focus: { cap: 'red', ref: 'green' } },
+      { t: 38.8, name: 'Ice cold',  label: 'Expand',  caption: 'Its pressure drops, so it turns ice cold again.', focus: { cap: 'red', ref: 'green' } },
+      { t: 42.6, name: 'Thermostat', label: 'Fridge', caption: 'A thermostat switches it on and off to keep the food cold.', focus: { thermo: 'red' } },
+      { t: 46.5, name: 'That’s how', label: 'Fridge', caption: 'That’s how a fridge works.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step. Then feel the back of your own fridge: that warmth is the heat it carried out.' },
+
+    animate(t, dt, mode) {
+      const on = mode === 'build' ? 0 : 1;
+      // compressor time: runs until the thermostat switches it off, then coasts to a stop
+      const te = !on ? 0 : t < stopT ? t : stopT + 0.35 * (1 - Math.exp(-(t - stopT) / 0.35));
+      const running = on * (1 - sm(t, stopT, stopT + 0.8));
+      // crank, rod and piston (about 1 turn a second, 50 times slower than real)
+      const th = te * 2 * Math.PI;
+      const px = CX + CR * Math.sin(th), py = CY - CR * Math.cos(th);
+      const pinY = py - Math.sqrt(ROD * ROD - (px - CX) ** 2);
+      $('crank').setAttribute('transform', `translate(${CX} ${CY}) rotate(${th * 180 / Math.PI})`);
+      $('crankPin').setAttribute('cx', px); $('crankPin').setAttribute('cy', py);
+      const hasP = cfg.isPlaced('piston');
+      ['rodO', 'rodI'].forEach((id) => { const e = $(id); e.setAttribute('x1', px); e.setAttribute('y1', py); e.setAttribute('x2', CX); e.setAttribute('y2', pinY); e.style.opacity = hasP ? 1 : 0.25; });
+      cfg.moveSlot('piston', 0, pinY - 6 - 515);
+      $('gasPocket').setAttribute('height', Math.max(2, (hasP ? pinY - 6 - 16 : 546) - 442));
+      // refrigerant moving round the loop
+      svg.querySelectorAll('.flow').forEach((f) => { f.style.opacity = 0.9 * running; f.style.strokeDashoffset = -te * 60; });
+      // air: cold air sinks while the freezer is cold, warm air rises off the grid
+      $('coldair').setAttribute('opacity', on);
+      $('warmair').setAttribute('opacity', on * sm(t, 26, 28));
+      svg.querySelectorAll('#coldair .wisp').forEach((w) => w.style.strokeDashoffset = -(on ? t : 0) * 40);
+      svg.querySelectorAll('#warmair .wisp').forEach((w) => w.style.strokeDashoffset = -(on ? t : 0) * 50);
+      // notes from the video
+      const show = (id, a, b) => $(id).setAttribute('opacity', on * sm(t, a, a + 0.3) * (1 - sm(t, b - 0.3, b)));
+      show('note45', 29.2, 35.3); show('note25', 41.0, 42.4); show('noteSlow', 22.4, 27.9);
+      $('onoff').textContent = on && t >= stopT ? 'OFF' : 'ON';
+      $('onoff').setAttribute('opacity', on);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

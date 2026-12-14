@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Wi-Fi Router Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put a Wi-Fi router together, press Run and watch how the internet reaches your phone with no wire: the cable, packets, the processor and its memory, the radio chip and the antennas. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wire { fill: none; stroke: var(--gray-1); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-gold .wire { stroke: var(--gold); }
+  .trace { fill: none; stroke: var(--gray-2); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .sig { fill: none; stroke: var(--green); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 16 40; }
+  .arc { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; }
+  .cable { fill: none; stroke: var(--ink); stroke-width: 16; stroke-linecap: round; }
+  .cablei { fill: none; stroke: var(--gray-3); stroke-width: 10; stroke-linecap: round; transition: stroke .3s; }
+  .f-red .cablei { stroke: var(--red); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Does Wi-Fi Reach Your Phone With No Wire?",
+  "description": "The internet arrives through a cable as fast electric pulses, in small bundles called packets. A processor reads the address on each packet, a radio chip turns it into radio waves, and the antennas send them across the room at the speed of light. Your phone answers with waves of its own.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT53S",
+  "embedUrl": "https://www.youtube.com/embed/uxI_NFOhIMc",
+  "contentUrl": "https://www.youtube.com/shorts/uxI_NFOhIMc"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Wi-Fi Router</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Wi-Fi router workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: the router base with its cover off, seen from above ===== -->
+      <g id="context">
+        <rect class="ctx" x="80" y="250" width="560" height="320" rx="18"/>
+        <rect class="ctx2" x="100" y="270" width="520" height="270" rx="6"/>
+        <circle class="ctx2" cx="116" cy="286" r="6"/><circle class="ctx2" cx="604" cy="286" r="6"/>
+        <circle class="ctx2" cx="116" cy="524" r="6"/><circle class="ctx2" cx="604" cy="524" r="6"/>
+        <!-- small parts on the board -->
+        <rect class="ctx2" x="420" y="300" width="22" height="22" rx="11"/><rect class="ctx2" x="452" y="300" width="22" height="22" rx="11"/>
+        <rect class="ctx2" x="245" y="300" width="40" height="20" rx="3"/>
+        <rect class="ctx2" x="420" y="470" width="30" height="14" rx="2"/>
+        <path class="ctx2" d="M560 500 h12 M560 508 h12 M560 516 h12"/>
+        <!-- the 2.4 GHz radio and its antennas (same job, not shown working) -->
+        <rect class="ctx" x="150" y="300" width="60" height="50" rx="3"/>
+        <path class="ctx2" d="M160 310 h40 M160 320 h40 M160 330 h40"/>
+        <path class="ctx2" d="M160 250 V90 M240 250 V90"/>
+        <rect class="ctx2" x="150" y="240" width="20" height="22" rx="3"/><rect class="ctx2" x="230" y="240" width="20" height="22" rx="3"/>
+        <!-- traces: cable in -> processor -> radio, processor <-> memory -->
+        <path class="trace" d="M140 545 V440 H280"/>
+        <path class="trace" d="M380 420 H478"/>
+        <path class="trace" d="M280 395 H218"/>
+        <!-- ports on the back edge -->
+        <g data-f="wan">
+          <rect class="solid fill" x="114" y="540" width="52" height="44" rx="3"/>
+          <rect x="124" y="556" width="32" height="20" fill="#fff" stroke="#000" stroke-width="1.3"/>
+        </g>
+        <rect class="solid" x="200" y="540" width="52" height="44" rx="3"/><rect class="solid" x="258" y="540" width="52" height="44" rx="3"/>
+        <rect class="solid" x="316" y="540" width="52" height="44" rx="3"/><rect class="solid" x="374" y="540" width="52" height="44" rx="3"/>
+        <path class="fine" d="M210 556 h32 M268 556 h32 M326 556 h32 M384 556 h32"/>
+        <circle class="solid" cx="470" cy="562" r="14"/><circle cx="470" cy="562" r="4" fill="#000"/>
+        <text class="gauge-sub" x="140" y="604">WAN</text>
+        <text class="gauge-sub" x="313" y="604">LAN</text>
+        <!-- coax cables from the 5 GHz radio to its antennas -->
+        <g data-f="coax">
+          <path class="wire" d="M538 390 C530 340 520 310 520 262"/>
+          <path class="wire" d="M556 390 C580 340 600 310 600 262"/>
+        </g>
+        <text class="gauge-sub" x="560" y="485">5 GHZ RADIO</text>
+        <text class="gauge-sub" x="330" y="485">PROCESSOR</text>
+        <text class="gauge-sub" x="190" y="460">MEMORY</text>
+        <text id="note" class="gauge-sub" x="800" y="560" opacity="0">SHOWN BILLIONS OF TIMES SLOWER</text>
+        <text class="gauge-sub" x="840" y="290">PHONE</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts (drawn in place, shifted to their own origin) ===== -->
+      <g id="parts">
+        <g id="cable" data-f="cable">
+          <g transform="translate(-140 -615)">
+            <path class="cable" d="M140 620 V650 Q140 668 110 668"/>
+            <path class="cablei" d="M140 620 V650 Q140 668 110 668"/>
+            <rect class="solid fill" x="122" y="570" width="36" height="56" rx="4"/>
+            <path class="fine" d="M128 580 h24 M128 586 h24"/>
+            <rect class="solid" x="132" y="562" width="16" height="10" rx="2" style="stroke-width:2"/>
+          </g>
+        </g>
+
+        <g id="memory" data-f="memory">
+          <g transform="translate(-190 -400)">
+            <rect class="solid fill" x="165" y="360" width="50" height="80" rx="3"/>
+            <path class="fine" d="M165 368 h-6 M165 378 h-6 M165 388 h-6 M165 398 h-6 M165 408 h-6 M165 418 h-6 M165 428 h-6 M215 368 h6 M215 378 h6 M215 388 h6 M215 398 h6 M215 408 h6 M215 418 h6 M215 428 h6"/>
+            <circle class="fine" cx="173" cy="368" r="3"/>
+          </g>
+        </g>
+
+        <g id="processor" data-f="cpu">
+          <g transform="translate(-330 -410)">
+            <rect class="solid" x="280" y="360" width="100" height="100" rx="4"/>
+            <rect class="solid fill" x="296" y="376" width="68" height="68" rx="3"/>
+            <path class="fine" d="M290 366 v-8 M302 366 v-8 M314 366 v-8 M326 366 v-8 M338 366 v-8 M350 366 v-8 M362 366 v-8 M374 366 v-8 M290 454 v8 M302 454 v8 M314 454 v8 M326 454 v8 M338 454 v8 M350 454 v8 M362 454 v8 M374 454 v8"/>
+            <circle class="fine" cx="306" cy="386" r="3"/>
+          </g>
+        </g>
+
+        <g id="radio" data-f="radio">
+          <g transform="translate(-520 -420)">
+            <rect class="solid" x="480" y="380" width="80" height="80" rx="3"/>
+            <rect class="solid fill" x="500" y="400" width="40" height="40" rx="2"/>
+            <path class="fine" d="M484 384 h72 v72 h-72 Z" style="stroke-dasharray:3 5"/>
+          </g>
+        </g>
+
+        <g id="antennas" data-f="antennas">
+          <g transform="translate(-560 -170)">
+            <rect class="solid fill" x="510" y="80" width="20" height="160" rx="9"/>
+            <rect class="solid fill" x="590" y="80" width="20" height="160" rx="9"/>
+            <path class="fine" d="M510 200 h20 M590 200 h20 M514 96 h12 M594 96 h12"/>
+            <rect class="solid" x="508" y="236" width="24" height="26" rx="4"/>
+            <rect class="solid" x="588" y="236" width="24" height="26" rx="4"/>
+            <circle class="fine" cx="520" cy="249" r="4"/><circle class="fine" cx="600" cy="249" r="4"/>
+          </g>
+        </g>
+
+        <g id="phone" data-f="phone">
+          <g transform="translate(-840 -410)">
+            <rect class="solid fill" x="790" y="310" width="100" height="200" rx="18"/>
+            <rect x="798" y="320" width="84" height="180" rx="12" fill="#fff" stroke="#000" stroke-width="1.3"/>
+            <rect class="dark" x="826" y="326" width="28" height="7" rx="3.5"/>
+            <path class="fine" d="M818 490 h44"/>
+            <path class="fine" d="M808 345 h30 M808 355 h50 M808 365 h40"/>
+          </g>
+        </g>
+      </g>
+
+      <g id="over">
+        <path id="pIn" class="sig" opacity="0" d="M140 668 V440 H280"/>
+        <path id="pMem" class="sig" opacity="0" d="M280 395 H218" style="stroke-dasharray:10 14"/>
+        <path id="pOut" class="sig" opacity="0" d="M380 420 H478"/>
+        <path id="pCoax" class="sig" opacity="0" d="M538 390 C530 340 520 310 520 262 M556 390 C580 340 600 310 600 262"/>
+        <g id="arcsOut" data-f="waves"></g>
+        <g id="arcsBack" data-f="waves"></g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/uxI_NFOhIMc" target="_blank" rel="noopener">Watch on YouTube: How Does Wi-Fi Reach Your Phone With No Wire?</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+  const OUT = [560, 130], BACK = [840, 380];
+  const arcsOut = [0, 1, 2, 3].map(() => el($('arcsOut'), 'path', { class: 'arc' }));
+  const arcsBack = [0, 1, 2, 3].map(() => el($('arcsBack'), 'path', { class: 'arc' }));
+  function arc(c, r, mid, half) {
+    const a1 = (mid - half) * Math.PI / 180, a2 = (mid + half) * Math.PI / 180;
+    return `M${(c[0] + r * Math.cos(a1)).toFixed(1)} ${(c[1] + r * Math.sin(a1)).toFixed(1)} A${r} ${r} 0 0 1 ${(c[0] + r * Math.cos(a2)).toFixed(1)} ${(c[1] + r * Math.sin(a2)).toFixed(1)}`;
+  }
+  // waves travel from one antenna to the other, fading out as they arrive
+  function waves(list, c, mid, t, on, reach) {
+    list.forEach((p, k) => {
+      const r = 30 + (((t * 90) + k * (reach / 4)) % reach);
+      p.setAttribute('d', arc(c, r, mid, 26));
+      p.setAttribute('opacity', on ? Math.min(1, (reach + 30 - r) / 60) : 0);
+    });
+  }
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 40 1000 630',
+    video: { id: 'uxI_NFOhIMc', start: 9.6, end: 52.4, poster: 'poster.jpg' },
+    parts: [
+      { id: 'cable',     start: [100, 840], hint: 'The internet cable plugs into the WAN port on the back edge.' },
+      { id: 'memory',    start: [230, 820], hint: 'The memory chip sits beside the processor.' },
+      { id: 'processor', start: [400, 830], hint: 'The processor is the big chip in the middle of the board.' },
+      { id: 'radio',     start: [570, 830], hint: 'The 5 GHz radio chip sits under its shield, near the right-hand antennas.' },
+      { id: 'antennas',  start: [720, 880], hint: 'The two antennas stand on the back corner, wired to the radio chip.' },
+      { id: 'phone',     start: [890, 880], hint: 'The phone lies on the desk, to the right of the router.' },
+    ],
+    slots: {
+      cable:     { x: 140, y: 615, accepts: ['cable'] },
+      memory:    { x: 190, y: 400, accepts: ['memory'] },
+      processor: { x: 330, y: 410, accepts: ['processor'] },
+      radio:     { x: 520, y: 420, accepts: ['radio'] },
+      antennas:  { x: 560, y: 170, accepts: ['antennas'] },
+      phone:     { x: 840, y: 410, accepts: ['phone'] },
+    },
+    steps: [
+      { t: 9.6,  name: 'Cable',   label: 'Cable', caption: 'The internet arrives through this cable as fast electric pulses.', focus: { cable: 'red', wan: 'gold', packets: 'green' } },
+      { t: 14.1, name: 'Packets', label: 'Cable', caption: 'They come in small bundles called packets.', focus: { cable: 'red', wan: 'gold', packets: 'green' } },
+      { t: 17.4, name: 'Address', label: 'Route', caption: 'A processor reads the address on each packet.', focus: { cpu: 'red', memory: 'gold', packets: 'green' } },
+      { t: 21.0, name: 'Memory',  label: 'Route', caption: 'It checks a list in its memory to decide which device it’s for.', focus: { cpu: 'red', memory: 'gold', packets: 'green' } },
+      { t: 25.5, name: 'Radio',   label: 'Radio', caption: 'A radio chip turns each packet into radio waves. Tiny changes in the waves carry the ones and zeros.', focus: { radio: 'red', coax: 'gold', packets: 'green' } },
+      { t: 33.5, name: 'Send',    label: 'Send',  caption: 'The antennas send them across the room at the speed of light. Your phone’s antenna catches them.', focus: { antennas: 'red', phone: 'gold', waves: 'green' } },
+      { t: 40.0, name: 'Reply',   label: 'Reply', caption: 'Your phone answers with waves of its own. The router catches them and sends them out through the cable.', focus: { phone: 'red', antennas: 'gold', waves: 'green' } },
+      { t: 47.1, name: 'Recap',   label: 'Wi-Fi router', caption: 'Cable in, addresses read, radio out. That’s how a Wi-Fi router works.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to follow a packet once more.' },
+
+    animate(t, dt, mode) {
+      const built = mode !== 'build';
+      // the plug clicks into the WAN port
+      cfg.moveSlot('cable', 0, built ? 46 * (1 - sm(t, 9.8, 10.6)) : 0);
+
+      const back = t >= 43.2 && t < 47.1;                 // reply packets run the other way
+      const flow = (id, on, speed) => {
+        $(id).setAttribute('opacity', built && on ? 0.95 : 0);
+        $(id).style.strokeDashoffset = (back ? 1 : -1) * ((t * speed) % 56);
+      };
+      flow('pIn', (t >= 10.6 && t < 21.0) || back, 120);
+      flow('pMem', t >= 21.2 && t < 25.5, 60);
+      flow('pOut', (t >= 23.0 && t < 33.5) || back, 120);
+      flow('pCoax', (t >= 25.6 && t < 33.5) || back, 120);
+      $('pMem').style.strokeDashoffset = -((t * 60) % 24);
+
+      const send = built && t >= 33.6 && t < 40.0;
+      const reply = built && t >= 40.1 && t < 45.5;
+      waves(arcsOut, OUT, 45, t, send, 300);
+      waves(arcsBack, BACK, 225, t, reply, 300);
+      $('note').setAttribute('opacity', send || reply ? 1 : 0);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

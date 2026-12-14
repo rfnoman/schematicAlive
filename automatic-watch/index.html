@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an Automatic Watch Works: build it, run it | Schematic Alive</title>
+<meta name="description" content="Put an automatic watch movement together, press Run and see how it runs without a battery: rotor, mainspring barrel, gear train, escape wheel, pallet fork and balance wheel. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .spring { fill: none; stroke: #000; stroke-width: 1.6; transition: stroke .3s; }
+  .f-red .spring { stroke: var(--red); stroke-width: 2.6; }
+  .hair { fill: none; stroke: #000; stroke-width: 1; transition: stroke .3s; }
+  .f-gold .hair { stroke: var(--gold); stroke-width: 1.8; }
+  .arm-o { fill: none; stroke: #000; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .arm-i { fill: none; stroke: var(--gray-3); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .f-red .arm-i { stroke: var(--red); }
+  .jewel { fill: #fff; stroke: #000; stroke-width: 1.2; }
+  #over { pointer-events: none; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How an Automatic Watch Winds Itself",
+  "description": "This watch has no battery. A heavy half-disc, the rotor, swings as your wrist moves and winds a long steel spring. The spring turns a chain of gears, a little fork lets them move one tiny step at a time, and the balance wheel swings back and forth 8 times a second: the watch's heartbeat.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT50S",
+  "embedUrl": "https://www.youtube.com/embed/XNH3dTPAqxg",
+  "contentUrl": "https://www.youtube.com/shorts/XNH3dTPAqxg"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Automatic Watch</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Automatic watch workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context ===== -->
+      <g id="context">
+        <!-- case back, open: the movement seen through the glass -->
+        <circle class="ctx" cx="300" cy="350" r="300"/>
+        <circle class="ctx" cx="300" cy="350" r="288"/>
+        <circle class="ctx2" cx="300" cy="350" r="280"/>
+        <path id="caseScrews" class="ctx2"/>
+        <rect class="ctx" x="596" y="334" width="20" height="32" rx="4"/>
+        <path class="ctx2" d="M600 338 v24 M604 338 v24 M608 338 v24 M612 338 v24"/>
+        <!-- bridges (outlines) and their screws -->
+        <path id="bridges" class="ctx2"/>
+        <g id="screws"></g>
+        <text class="gauge-sub" x="300" y="672">MOVEMENT, SEEN THROUGH THE GLASS BACK</text>
+        <text id="noteSlow" class="gauge-sub" x="300" y="44" opacity="0">SHOWN 8 TIMES SLOWER</text>
+
+        <!-- dial side -->
+        <path class="ctx2" d="M752 40 V160 M848 40 V160 M752 500 V640 M848 500 V640"/>
+        <path class="ctx2" d="M760 60 V160 M840 60 V160 M760 500 V620 M840 500 V620" stroke-dasharray="5 5"/>
+        <rect class="ctx" x="732" y="160" width="136" height="40" rx="10"/>
+        <rect class="ctx" x="732" y="460" width="136" height="40" rx="10"/>
+        <circle class="solid" cx="800" cy="330" r="160"/>
+        <circle cx="800" cy="330" r="146" fill="#fff" stroke="#000" stroke-width="2"/>
+        <rect class="solid" x="958" y="316" width="20" height="28" rx="4" style="stroke-width:2"/>
+        <path class="fine" d="M962 318 v24 M967 318 v24 M972 318 v24"/>
+        <path id="dialMarks" class="fine"/>
+        <path id="dialIdx" fill="#000"/>
+        <path class="solid" d="M800 330 L757 307 L760 301 Z" style="stroke-width:2" transform="rotate(0)"/>
+        <path class="solid" d="M800 330 L876 268 L880 274 Z" style="stroke-width:2"/>
+        <g id="second" data-f="second">
+          <path class="solid fill" d="M798 360 L798 200 L800 194 L802 200 L802 360 Z" style="stroke-width:1.2"/>
+          <circle class="solid fill" cx="800" cy="372" r="7" style="stroke-width:1.5"/>
+        </g>
+        <circle class="solid" cx="800" cy="330" r="7"/>
+        <text class="gauge-sub" x="800" y="672">DIAL SIDE</text>
+        <text id="noteSteps" class="gauge-sub" x="800" y="528" opacity="0">8 TINY STEPS EVERY SECOND</text>
+
+        <path id="swing" class="motion" d="M170 600 A280 280 0 0 0 430 600 M170 600 l2 -16 M170 600 l15 6 M430 600 l-2 -16 M430 600 l-15 6" opacity="0"/>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts (drawn by the script below, around their own origins) ===== -->
+      <g id="parts">
+        <g id="barrel" data-f="barrel">
+          <path id="barrelGear" class="solid fill" fill-rule="evenodd" style="stroke-width:1.5"/>
+          <circle r="57" fill="#fff" stroke="#000" stroke-width="1.5"/>
+          <g data-f="spring"><path id="mainspring" class="spring"/></g>
+          <g id="ratchet"><path id="ratchetGear" class="solid" style="stroke-width:1.2"/><circle class="jewel" r="5"/><path class="fine" d="M-3 -3 l6 6"/></g>
+        </g>
+
+        <g id="train" data-f="train"></g>
+
+        <g id="escape" data-f="escape">
+          <path id="escGear" class="solid fill" fill-rule="evenodd" style="stroke-width:1.3"/>
+          <circle class="jewel" r="4"/>
+        </g>
+
+        <g id="fork" data-f="fork">
+          <path id="forkArm" class="arm-o"/>
+          <path id="forkArmI" class="arm-i"/>
+          <g id="pallets"></g>
+          <circle class="solid" r="7" style="stroke-width:1.5"/><circle class="jewel" r="3"/>
+        </g>
+
+        <g id="balance" data-f="balance">
+          <path class="solid fill" fill-rule="evenodd" d="M-46 0 a46 46 0 1 0 92 0 a46 46 0 1 0 -92 0 Z M-39 0 a39 39 0 1 1 78 0 a39 39 0 1 1 -78 0 Z" style="stroke-width:2"/>
+          <path class="solid fill" d="M-3 -40 H3 V-4 H-3 Z M-3 -40 H3 V-4 H-3 Z" transform="rotate(0)" style="stroke-width:1.2"/>
+          <path class="solid fill" d="M-3 -40 H3 V-4 H-3 Z" transform="rotate(120)" style="stroke-width:1.2"/>
+          <path class="solid fill" d="M-3 -40 H3 V-4 H-3 Z" transform="rotate(240)" style="stroke-width:1.2"/>
+          <g id="balScrews"></g>
+          <g data-f="hairspring"><g id="hairWrap"><path id="hair" class="hair"/></g></g>
+          <circle class="solid" r="7" style="stroke-width:1.5"/>
+          <circle id="rollerPin" class="jewel" r="2.6"/>
+          <circle class="jewel" r="2.5"/>
+        </g>
+
+        <g id="rotor" data-f="rotor">
+          <path class="solid fill" d="M-252 0 A252 252 0 0 0 252 0 H34 A34 34 0 0 0 -34 0 Z"/>
+          <path class="fine" d="M-222 0 A222 222 0 0 0 222 0"/>
+          <path class="fine" d="M-170 0 A170 170 0 0 0 170 0 M-120 0 A120 120 0 0 0 120 0" style="opacity:.45"/>
+          <circle class="solid" r="26" style="stroke-width:2"/>
+          <path id="bearingBalls" class="fine"/>
+          <circle class="jewel" r="8"/>
+          <circle class="fine" cx="-150" cy="150" r="4"/><circle class="fine" cx="150" cy="150" r="4"/><circle class="fine" cx="0" cy="200" r="4"/>
+          <path class="fine" d="M-153 147 l6 6 M147 147 l6 6 M-3 197 l6 6"/>
+        </g>
+      </g>
+      <g id="over"></g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/XNH3dTPAqxg" target="_blank" rel="noopener">Watch on YouTube: How an Automatic Watch Winds Itself</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const f1 = (n) => n.toFixed(1);
+  const rad = Math.PI / 180;
+  const at = (p, d, a) => [p[0] + d * Math.cos(a * rad), p[1] + d * Math.sin(a * rad)];
+
+  // ---- the gear train, with a common tooth count layout of a 28,800-beat movement
+  //   barrel 96 -> centre pinion 12, centre 80 -> third pinion 10, third 75 -> fourth pinion 10,
+  //   fourth 84 -> escape pinion 7, escape wheel 20 teeth.  Fourth wheel: 1 turn a minute.
+  const M = { bar: 1.4, cen: 1.2, thi: 1.0, fou: 1.3 };            // tooth size (module) of each mesh
+  const R = { bar: 48 * M.bar, cp: 6 * M.bar, cen: 40 * M.cen, tp: 5 * M.cen, thi: 37.5 * M.thi, fp: 5 * M.thi, fou: 42 * M.fou, ep: 3.5 * M.fou, esc: 34 };
+  const C = [300, 350], S = 1.4;                   // movement centre; drawing scale of the wheels
+  const A_EP = 110, A_PB = 150;                     // directions escape -> fork pivot -> balance
+  const u = {};                                     // layout in wheel units, relative to the centre wheel
+  u.BAR = at([0, 0], R.bar + R.cp, 215);
+  u.THI = at([0, 0], R.cen + R.tp, -20);
+  u.FOU = at(u.THI, R.thi + R.fp, 40);
+  u.ESC = at(u.FOU, R.fou + R.ep, 80);
+  u.PIV = at(u.ESC, 52, A_EP);
+  u.BAL = at(u.PIV, 58, A_PB);
+  const G = (p) => [C[0] + S * p[0], C[1] + S * p[1]];
+  const BAR = G(u.BAR), THI = G(u.THI), FOU = G(u.FOU), ESC = G(u.ESC), PIV = G(u.PIV), BAL = G(u.BAL);
+  const ROT = C;
+
+  function gear(N, Rp, m, cx = 0, cy = 0) {           // toothed outline about (cx, cy), tooth 0 at angle 0
+    const h = 2.2 * m; let d = '';
+    for (let i = 0; i < N; i++) {
+      const a = 2 * Math.PI * i / N, w = Math.PI / N;
+      [[Rp - h * 0.55, a - w * 0.55], [Rp + h * 0.45, a - w * 0.28], [Rp + h * 0.45, a + w * 0.28], [Rp - h * 0.55, a + w * 0.55]]
+        .forEach(([r, b], j) => d += `${i === 0 && j === 0 ? 'M' : 'L'}${f1(cx + r * Math.cos(b))} ${f1(cy + r * Math.sin(b))} `);
+    }
+    return d + 'Z ';
+  }
+  const ring = (r, cx = 0, cy = 0) => `M${f1(cx - r)} ${f1(cy)} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0 Z `;
+  // a wheel with crossings (arms): toothed rim, cut-out windows
+  function wheel(N, Rp, m, arms) {
+    let d = gear(N, Rp, m) + ring(Rp - 2.2 * m - 3);
+    let a = `<circle r="${f1(Rp - 2.2 * m - 3)}" fill="none" stroke="none"/>`;
+    for (let k = 0; k < arms; k++) a += `<rect class="solid fill" x="${f1(-2.5)}" y="${f1(-(Rp - 2.2 * m - 2))}" width="5" height="${f1(Rp - 2.2 * m - 4)}" transform="rotate(${k * 360 / arms})" style="stroke-width:1"/>`;
+    return `<path class="solid fill" fill-rule="evenodd" style="stroke-width:1.3" d="${d}"/>${a}<circle class="solid fill" r="${f1(Math.max(5, Rp * 0.16))}" style="stroke-width:1.3"/>`;
+  }
+  const pinion = (N, r) => `<path class="solid" style="stroke-width:1" d="${gear(N, r, Math.max(0.9, r / N * 2))}"/><circle class="jewel" r="${f1(Math.min(3, r * 0.45))}"/>`;
+
+  // phase so that a wheel tooth sits in a pinion gap on the line between the arbors
+  const meshPh = (from, to, Np) => { const g = Math.atan2(to[1] - from[1], to[0] - from[0]) / rad; return { w: g, p: g + 180 + 180 / Np }; };
+  const phBC = meshPh(BAR, C, 12), phCT = meshPh(C, THI, 10), phTF = meshPh(THI, FOU, 10), phFE = meshPh(FOU, ESC, 7);
+
+  (function draw() {
+    $('barrelGear').setAttribute('d', gear(96, R.bar, M.bar) + ring(R.bar - 5));
+    let rg = '';
+    for (let i = 0; i < 30; i++) { const a = i / 30 * 2 * Math.PI, b = a + 2 * Math.PI / 30; rg += `${i ? 'L' : 'M'}${f1(19 * Math.cos(a))} ${f1(19 * Math.sin(a))} L${f1(22.5 * Math.cos(a + 0.03))} ${f1(22.5 * Math.sin(a + 0.03))} L${f1(19 * Math.cos(b))} ${f1(19 * Math.sin(b))} `; }
+    $('ratchetGear').setAttribute('d', rg + 'Z');
+    // train: centre, third and fourth wheels with their pinions, each on its own arbor
+    const T = u.THI, F = u.FOU;
+    $('train').innerHTML =
+      `<g id="wCen" transform="rotate(${phCT.w})">${wheel(80, R.cen, M.cen, 4)}</g>` +
+      `<g id="wThi" transform="translate(${f1(T[0])} ${f1(T[1])}) rotate(${phTF.w})">${wheel(75, R.thi, M.thi, 4)}</g>` +
+      `<g id="wFou" transform="translate(${f1(F[0])} ${f1(F[1])}) rotate(${phFE.w})">${wheel(84, R.fou, M.fou, 5)}</g>` +
+      `<g id="pCen" transform="rotate(${phBC.p})">${pinion(12, R.cp)}</g>` +
+      `<g id="pThi" transform="translate(${f1(T[0])} ${f1(T[1])}) rotate(${phCT.p})">${pinion(10, R.tp)}</g>` +
+      `<g id="pFou" transform="translate(${f1(F[0])} ${f1(F[1])}) rotate(${phTF.p})">${pinion(10, R.fp)}</g>`;
+    // escape wheel: 20 club teeth, arms, and its 7-leaf pinion
+    let e = '';
+    for (let i = 0; i < 20; i++) {
+      const a = 2 * Math.PI * i / 20, p = 2 * Math.PI / 20, P = (r, b) => `${f1(r * Math.cos(b))} ${f1(r * Math.sin(b))}`;
+      e += `${i ? 'L' : 'M'}${P(28, a)} L${P(34, a + p * 0.55)} L${P(34.5, a + p * 0.75)} L${P(29, a + p * 0.85)} L${P(28, a + p)} `;
+    }
+    e += 'Z ' + ring(24);
+    $('escGear').setAttribute('d', e);
+    const esc = $('escape');
+    for (let k = 0; k < 5; k++) esc.insertAdjacentHTML('beforeend', `<rect class="solid fill" x="-2" y="-25" width="4" height="22" transform="rotate(${k * 72})" style="stroke-width:1"/>`);
+    esc.insertAdjacentHTML('beforeend', `<g transform="rotate(${phFE.p})">${pinion(7, R.ep)}</g>`);
+    // pallet fork: arms to the two pallet stones on the escape wheel, lever with horns to the balance
+    const pv = (p) => [p[0] - u.PIV[0], p[1] - u.PIV[1]];
+    const Ein = pv(at(u.ESC, 36, A_EP - 38)), Eout = pv(at(u.ESC, 36, A_EP + 38)), Bn = pv(at(u.BAL, 13, A_PB + 180));
+    const arm = `M${f1(Ein[0])} ${f1(Ein[1])} L0 0 L${f1(Eout[0])} ${f1(Eout[1])} M0 0 L${f1(Bn[0])} ${f1(Bn[1])}`;
+    $('forkArm').setAttribute('d', arm); $('forkArmI').setAttribute('d', arm);
+    const h1 = at(Bn, 8, A_PB - 40), h2 = at(Bn, 8, A_PB + 40);
+    $('pallets').innerHTML = [Ein, Eout].map((q) => `<rect class="dark" x="${f1(q[0] - 4)}" y="${f1(q[1] - 4)}" width="8" height="8" rx="1" transform="rotate(${A_EP} ${f1(q[0])} ${f1(q[1])})"/>`).join('') +
+      `<path class="fine" style="stroke-width:2" d="M${f1(Bn[0])} ${f1(Bn[1])} L${f1(h1[0])} ${f1(h1[1])} M${f1(Bn[0])} ${f1(Bn[1])} L${f1(h2[0])} ${f1(h2[1])}"/>`;
+    // balance: timing screws on the rim, roller pin facing the fork
+    let bs = '';
+    for (let i = 0; i < 12; i++) { const a = i * 30 * rad; bs += `<circle class="solid" cx="${f1(42.5 * Math.cos(a))}" cy="${f1(42.5 * Math.sin(a))}" r="2.6" style="stroke-width:1"/>`; }
+    $('balScrews').innerHTML = bs;
+    const rp = at([0, 0], 8, A_PB + 180); $('rollerPin').setAttribute('cx', f1(rp[0])); $('rollerPin').setAttribute('cy', f1(rp[1]));
+    // rotor ball bearing
+    let bb = '';
+    for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * Math.PI; bb += ring(3, 17 * Math.cos(a), 17 * Math.sin(a)); }
+    $('bearingBalls').setAttribute('d', bb);
+    // case screws, bridge screws and jewels
+    let cs = '';
+    for (let i = 0; i < 6; i++) { const a = (i * 60 + 30) * rad; cs += ring(6, 300 + 294 * Math.cos(a), 350 + 294 * Math.sin(a)); }
+    $('caseScrews').setAttribute('d', cs);
+    // bridges: barrel bridge, train bridge, balance cock (outlines) with their screws
+    const cap = (p, q, r) => { const a = Math.atan2(q[1] - p[1], q[0] - p[0]), n = [Math.sin(a) * r, -Math.cos(a) * r];
+      return `M${f1(p[0] + n[0])} ${f1(p[1] + n[1])} L${f1(q[0] + n[0])} ${f1(q[1] + n[1])} A${r} ${r} 0 0 1 ${f1(q[0] - n[0])} ${f1(q[1] - n[1])} L${f1(p[0] - n[0])} ${f1(p[1] - n[1])} A${r} ${r} 0 0 1 ${f1(p[0] + n[0])} ${f1(p[1] + n[1])} Z `; };
+    const toC = Math.atan2(C[1] - BAL[1], C[0] - BAL[0]) / rad;
+    $('bridges').setAttribute('d', cap(BAR, at(BAR, 80, 160), 40) + cap(THI, ESC, 30) + cap(BAL, at(BAL, 85, toC), 28));
+    $('screws').innerHTML = [at(BAR, 80, 160), at(BAR, 72, 250), at(THI, 34, 230), at(ESC, 40, 30), at(BAL, 85, toC)]
+      .map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="7" fill="#fff" stroke="#6E6E6E" stroke-width="1.5"/><path d="M${f1(x - 5)} ${f1(y - 2)} l10 4" stroke="#6E6E6E" stroke-width="1.5"/>`).join('');
+    // wheels are drawn in wheel units, then scaled up as a whole
+    ['barrel', 'train', 'escape', 'fork', 'balance'].forEach((id) => {
+      const el = $(id), g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('transform', `scale(${S})`);
+      while (el.firstChild) g.appendChild(el.firstChild);
+      el.appendChild(g);
+    });
+    // dial: minute track and baton indices (double at twelve)
+    let mk = '';
+    for (let i = 0; i < 60; i++) { const a = i * 6 * rad, s = Math.sin(a), c = -Math.cos(a); mk += `M${f1(800 + 140 * s)} ${f1(330 + 140 * c)} L${f1(800 + 134 * s)} ${f1(330 + 134 * c)} `; }
+    $('dialMarks').setAttribute('d', mk);
+    // indices as separate rotated rects
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    for (let i = 0; i < 12; i++) {
+      const offs = i === 0 ? [-6, 6] : [0];
+      offs.forEach((o) => g.insertAdjacentHTML('beforeend', `<rect x="${796 + o}" y="200" width="8" height="30" rx="1.5" fill="#000" transform="rotate(${i * 30} 800 330)"/>`));
+    }
+    $('dialIdx').replaceWith(g);
+  })();
+
+  // ---- time: the movement runs in real time, 8 times slower in the close-up steps
+  const rate = (t) => 1 - (7 / 8) * sm(t, 22.2, 22.8) * (1 - sm(t, 35.6, 36.3));
+  const DT = 0.01, TAU = [0];
+  for (let i = 1; i <= 6000; i++) TAU.push(TAU[i - 1] + rate(i * DT) * DT);
+  const tauAt = (t) => { const i = Math.max(0, Math.min(5999, Math.floor(t / DT))); return TAU[i] + (TAU[i + 1] - TAU[i]) * Math.max(0, Math.min(1, t / DT - i)); };
+
+  function springD(w) {          // mainspring: an Archimedean coil, packed round the arbor as it is wound
+    const turns = 9, r0 = 11, r1 = 54 - 30 * w; let d = '';
+    for (let i = 0; i <= turns * 36; i++) { const th = i / 36 * 2 * Math.PI, r = r0 + (r1 - r0) * i / (turns * 36); d += `${i ? 'L' : 'M'}${f1(r * Math.cos(th))} ${f1(r * Math.sin(th))} `; }
+    return d + `L54 0`;
+  }
+  function hairD(b) {            // hairspring: inner end turns with the balance, outer end held still
+    const turns = 8, r0 = 9, r1 = 33; let d = '';
+    for (let i = 0; i <= turns * 30; i++) { const f = i / (turns * 30), th = f * turns * 2 * Math.PI + b * (1 - f), r = r0 + (r1 - r0) * f; d += `${i ? 'L' : 'M'}${f1(r * Math.cos(th))} ${f1(r * Math.sin(th))} `; }
+    return d;
+  }
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 25 1000 660',
+    video: { id: 'XNH3dTPAqxg', start: 7.9, end: 49.4, poster: 'poster.jpg' },
+    parts: [
+      { id: 'rotor',   start: [290, 752], hint: 'The rotor pivots on the centre of the movement and swings over it.' },
+      { id: 'barrel',  start: [680, 810], hint: 'The barrel, with the spring inside, is the big wheel at the upper left.' },
+      { id: 'train',   start: [600, 978], hint: 'The gear train turns round the centre of the movement.' },
+      { id: 'escape',  start: [880, 760], hint: 'The escape wheel is the small wheel with hooked teeth, at the end of the gear train.' },
+      { id: 'fork',    start: [880, 905], hint: 'The fork sits between the escape wheel and the balance wheel.' },
+      { id: 'balance', start: [920, 1010], hint: 'The balance wheel sits at the lower right, at the end of the fork.' },
+    ],
+    slots: {
+      barrel:  { x: BAR[0], y: BAR[1], accepts: ['barrel'] },
+      train:   { x: C[0], y: C[1], accepts: ['train'] },
+      escape:  { x: ESC[0], y: ESC[1], accepts: ['escape'] },
+      fork:    { x: PIV[0], y: PIV[1], accepts: ['fork'] },
+      balance: { x: BAL[0], y: BAL[1], accepts: ['balance'] },
+      rotor:   { x: ROT[0], y: ROT[1], accepts: ['rotor'] },
+    },
+    steps: [
+      { t: 7.9,  name: 'Rotor',       label: 'Rotor',   caption: 'This heavy half-disc is the rotor.', focus: { rotor: 'red', swing: 'green' } },
+      { t: 10.5, name: 'Swing',       label: 'Rotor',   caption: 'Every time your wrist moves, it swings.', focus: { rotor: 'red', swing: 'green' } },
+      { t: 13.6, name: 'Wind',        label: 'Wind',    caption: 'Its swinging winds a long steel spring tighter and tighter.', focus: { spring: 'red', barrel: 'gold' } },
+      { t: 17.7, name: 'Gears',       label: 'Gears',   caption: 'The spring slowly unwinds and turns a chain of gears.', focus: { train: 'red', barrel: 'gold' } },
+      { t: 22.0, name: 'Not freely',  label: 'Escape',  caption: 'But the gears can’t spin freely.', focus: { fork: 'red', escape: 'gold' } },
+      { t: 24.3, name: 'Fork',        label: 'Escape',  caption: 'A little fork lets them move one tiny step at a time.', focus: { fork: 'red', escape: 'gold' } },
+      { t: 28.4, name: 'Balance',     label: 'Balance', caption: 'The fork is rocked by the balance wheel, which swings back and forth 8 times a second.', focus: { balance: 'red', hairspring: 'gold' } },
+      { t: 34.1, name: 'Heartbeat',   label: 'Balance', caption: 'That’s the watch’s heartbeat.', focus: { balance: 'red', hairspring: 'gold' } },
+      { t: 36.3, name: 'Second hand', label: 'Hands',   caption: 'Each beat moves the second hand a tiny step, so it glides smoothly around.', focus: { second: 'red' } },
+      { t: 42.0, name: 'No battery',  label: 'Automatic watch', caption: 'No battery. Just your wrist, a spring and a heartbeat.', focus: {} },
+      { t: 46.0, name: 'That’s how', label: 'Automatic watch', caption: 'That’s how an automatic watch runs itself.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to watch the fork and the balance wheel in slow motion.' },
+
+    animate(t, dt, mode) {
+      const on = mode === 'build' ? 0 : 1;
+      const tau = on ? tauAt(t) : 0;
+      // balance: 4 swings each way a second = 8 beats; the escapement releases one step per beat
+      const A = 220, bAng = on ? A * Math.sin(2 * Math.PI * 4 * tau) : 0;
+      const ub = 8 * tau + 0.08, adv = Math.floor(ub) + sm(ub - Math.floor(ub), 0, 0.16);
+      const E = on ? 9 * adv : 0;                                   // escape wheel: half a tooth (9 degrees) per beat
+      const fou = -E * 7 / 84, thi = -fou * 10 / 75, cen = -thi * 10 / 80, bar = -cen * 12 / 96;
+      cfg.moveSlot('balance', 0, 0, bAng);
+      $('hairWrap').setAttribute('transform', `rotate(${f1(-bAng)})`);
+      $('hair').setAttribute('d', hairD(bAng * rad));
+      cfg.moveSlot('fork', 0, 0, 7 * Math.max(-1, Math.min(1, bAng / (0.3 * A))));
+      cfg.moveSlot('escape', 0, 0, E);
+      const T = u.THI, F = u.FOU;
+      $('wCen').setAttribute('transform', `rotate(${f1(phCT.w + cen)})`);
+      $('pCen').setAttribute('transform', `rotate(${f1(phBC.p + cen)})`);
+      $('wThi').setAttribute('transform', `translate(${f1(T[0])} ${f1(T[1])}) rotate(${f1(phTF.w + thi)})`);
+      $('pThi').setAttribute('transform', `translate(${f1(T[0])} ${f1(T[1])}) rotate(${f1(phCT.p + thi)})`);
+      $('wFou').setAttribute('transform', `translate(${f1(F[0])} ${f1(F[1])}) rotate(${f1(phFE.w + fou)})`);
+      $('pFou').setAttribute('transform', `translate(${f1(F[0])} ${f1(F[1])}) rotate(${f1(phTF.p + fou)})`);
+      // barrel turns very slowly; the rotor winds the spring through the ratchet on its arbor
+      cfg.moveSlot('barrel', 0, 0, phBC.w + bar);
+      const w = on ? 0.3 + 0.12 * sm(t, 8, 13.4) + 0.5 * sm(t, 13.8, 17.3) - 0.12 * sm(t, 17.8, 21.5) + 0.1 * sm(t, 43.2, 46) : 0.3;
+      $('mainspring').setAttribute('d', springD(w));
+      $('ratchet').setAttribute('transform', `rotate(${f1(w * 1100 - (phBC.w + bar))})`);
+      // rotor: swings with the wrist, slides away to show the wheels, comes back at the end
+      const swing = (62 * Math.sin(2 * Math.PI * (t - 7.9) / 1.7)) * sm(t, 7.9, 8.6) * (1 - sm(t, 12.9, 13.4))
+                  + (40 * Math.sin(2 * Math.PI * (t - 43.2) / 1.7)) * sm(t, 43.2, 43.8) * (1 - sm(t, 46.4, 47.2));
+      const away = sm(t, 13.4, 14.3) * (1 - sm(t, 41.6, 42.6));
+      cfg.moveSlot('rotor', on ? -720 * away : 0, 0, on ? swing : 0);
+      $('swing').setAttribute('opacity', on * sm(t, 7.9, 8.3) * (1 - sm(t, 13.0, 13.4)));
+      // dial: the seconds hand rides on the fourth wheel (one turn a minute), seen from the front
+      $('second').setAttribute('transform', `rotate(${f1(-fou)} 800 330)`);
+      const show = (id, a, b) => $(id).setAttribute('opacity', on * sm(t, a, a + 0.3) * (1 - sm(t, b - 0.3, b)));
+      show('noteSlow', 22.5, 36.0); show('noteSteps', 37.5, 41.7);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

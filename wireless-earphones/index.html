@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Wireless Earphones Work: build one, run it | Schematic Alive</title>
+<meta name="description" content="Put a wireless earphone together, press Run and watch how the sound gets in with no wire: the antenna, the chip and battery, a coil next to a magnet, the thin sheet that shakes the air, and the charging contacts. With the narrated Schematic Alive video.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wire { fill: none; stroke: var(--gray-1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .sig { fill: none; stroke: var(--green); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 12 26; }
+  .arc { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; }
+  .sheet { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+  .sheeti { fill: none; stroke: var(--gray-3); stroke-width: 3.5; stroke-linecap: round; transition: stroke .3s; }
+  .f-red .sheeti { stroke: var(--red); }
+  .f-gold .sheeti { stroke: var(--gold); }
+  .pin { fill: var(--gray-3); stroke: var(--ink); stroke-width: 2; transition: fill .3s; }
+  .f-gold .pin { fill: var(--gold); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How Wireless Earphones Really Work",
+  "description": "Your phone sends the song as radio waves and a thin antenna in the stem catches them. A tiny chip turns the signal into a current that rises and falls like the sound. That current flows through a coil next to a strong magnet, which pushes and pulls the coil and the thin sheet glued to it, shaking the air in your ear.",
+  "thumbnailUrl": "poster.jpg",
+  "duration": "PT55S",
+  "embedUrl": "https://www.youtube.com/embed/gQGakfsYLQ0",
+  "contentUrl": "https://www.youtube.com/shorts/gQGakfsYLQ0"
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Schematic Alive</a>
+  <h1 class="halo">Wireless Earphones</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Wireless earphone workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: the earphone shell cut in half, the ear, the charging case ===== -->
+      <g id="context">
+        <!-- charging case (rises at the end) -->
+        <g id="case" opacity="0">
+          <path class="ctx" d="M300 560 V676 H520 V560"/>
+          <path class="ctx2" d="M316 560 V660 H404 V560"/>
+          <rect class="ctx" x="430" y="590" width="70" height="70" rx="6"/>
+          <path class="ctx2" d="M440 606 h50 M440 618 h50"/>
+          <text class="gauge-sub" x="465" y="584">BATTERY</text>
+          <path class="wire" d="M430 640 H360 V628"/>
+          <rect class="ctx2" x="318" y="570" width="10" height="24" rx="2"/><rect class="ctx2" x="392" y="570" width="10" height="24" rx="2"/>
+          <g data-f="contacts">
+            <rect class="pin" x="343" y="606" width="10" height="24" rx="3"/>
+            <rect class="pin" x="367" y="606" width="10" height="24" rx="3"/>
+          </g>
+          <text class="gauge-sub" x="600" y="630">CHARGING CASE</text>
+        </g>
+
+        <!-- ear canal -->
+        <path class="ctx2" d="M40 176 C110 172 150 168 172 166 M40 252 C110 252 150 254 172 256"/>
+        <text class="gauge-sub" x="95" y="290">YOUR EAR</text>
+        <!-- ear tip and nozzle -->
+        <path class="ctx" d="M232 172 H196 V248 H232"/>
+        <path class="ctx2" d="M196 160 C176 170 170 190 170 210 C170 232 176 250 196 262"/>
+        <path class="ctx2" d="M206 176 v68" style="stroke-dasharray:3 4"/>
+        <!-- head shell -->
+        <path class="ctx" d="M232 172 A120 120 0 1 1 388 318 V600 Q388 612 376 612 H344 Q332 612 332 600 V322 A120 120 0 0 1 232 248"/>
+        <path class="ctx2" d="M246 168 A106 106 0 1 1 376 310 V596 M344 596 V318 A106 106 0 0 1 246 252"/>
+        <!-- driver frame -->
+        <path class="ctx" d="M258 142 V156 M258 264 V278 M258 142 H350 V278 H258"/>
+        <circle class="ctx2" cx="270" cy="148" r="3"/><circle class="ctx2" cx="270" cy="272" r="3"/>
+        <!-- charging contacts on the stem tip -->
+        <g data-f="contacts">
+          <rect class="pin" x="342" y="598" width="12" height="8" rx="2"/>
+          <rect class="pin" x="366" y="598" width="12" height="8" rx="2"/>
+        </g>
+        <!-- wires -->
+        <path class="wire" d="M358 330 C362 300 420 290 430 262"/>
+        <path class="wire" d="M385 262 C392 256 410 258 424 250"/>
+        <path class="wire" d="M430 160 C420 120 330 120 300 170"/>
+        <text class="gauge-sub" x="600" y="295">FROM YOUR PHONE</text>
+        <text id="note" class="gauge-sub" x="160" y="80" opacity="0">SHOWN 70 TIMES SLOWER</text>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts (drawn in place, shifted to their own origin) ===== -->
+      <g id="parts">
+        <g id="magnet" data-f="magnet">
+          <g transform="translate(-310 -210)">
+            <path class="solid" d="M276 158 H346 V262 H276 V250 H334 V170 H276 Z"/>
+            <rect class="solid fill" x="292" y="186" width="42" height="48" rx="2"/>
+            <rect class="dark" x="286" y="186" width="6" height="48"/>
+            <path class="fine" d="M300 186 v48 M316 186 v48"/>
+          </g>
+        </g>
+
+        <g id="coil" data-f="coil">
+          <g transform="translate(-280 -210)">
+            <path class="fine" d="M256 176 H296 M256 244 H296" style="stroke-width:2"/>
+            <rect class="solid fill" x="266" y="172" width="30" height="11" rx="2" style="stroke-width:2"/>
+            <rect class="solid fill" x="266" y="237" width="30" height="11" rx="2" style="stroke-width:2"/>
+            <path class="fine" d="M272 172 v11 M278 172 v11 M284 172 v11 M290 172 v11 M272 237 v11 M278 237 v11 M284 237 v11 M290 237 v11"/>
+          </g>
+        </g>
+
+        <g id="sheet" data-f="sheet">
+          <g transform="translate(-250 -210)">
+            <path class="sheet" d="M256 150 Q230 210 256 270"/>
+            <path class="sheeti" d="M256 150 Q230 210 256 270"/>
+            <path class="fine" d="M256 150 q-4 -6 2 -8 M256 270 q-4 6 2 8"/>
+          </g>
+        </g>
+
+        <g id="chip">
+          <g transform="translate(-436 -210)">
+            <rect class="solid" x="420" y="152" width="10" height="116" rx="2" style="stroke-width:2"/>
+            <g data-f="chip"><rect class="solid fill" x="432" y="188" width="18" height="38" rx="2" style="stroke-width:2"/></g>
+            <path class="fine" d="M450 194 h4 M450 202 h4 M450 210 h4 M450 218 h4"/>
+            <rect class="dark" x="432" y="236" width="10" height="14" rx="2"/>
+            <rect class="dark" x="432" y="164" width="10" height="14" rx="2"/>
+          </g>
+        </g>
+
+        <g id="battery" data-f="battery">
+          <g transform="translate(-358 -435)">
+            <rect class="solid fill" x="342" y="334" width="32" height="206" rx="8"/>
+            <rect class="solid" x="352" y="326" width="12" height="9" rx="2" style="stroke-width:2"/>
+            <path class="fine" d="M348 360 h20 M348 368 h12 M358 380 v10 M353 385 h10"/>
+          </g>
+        </g>
+
+        <g id="antenna" data-f="antenna">
+          <g transform="translate(-384 -410)">
+            <rect class="solid fill" x="380" y="262" width="8" height="294" rx="2" style="stroke-width:2"/>
+            <rect class="solid" x="377" y="256" width="14" height="10" rx="2" style="stroke-width:2"/>
+          </g>
+        </g>
+      </g>
+
+      <g id="over">
+        <path id="pAnt" class="sig" opacity="0" d="M384 556 V264 C392 256 410 258 424 250"/>
+        <path id="pCoil" class="sig" opacity="0" d="M430 160 C420 120 330 120 300 170"/>
+        <path id="pBatt" class="sig" opacity="0" d="M358 330 C362 300 420 290 430 262" style="stroke-dasharray:8 18"/>
+        <path id="pCharge" class="sig" opacity="0" d="M360 640 V542"/>
+        <g id="radioArcs"></g>
+        <g id="soundArcs"></g>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/gQGakfsYLQ0" target="_blank" rel="noopener">Watch on YouTube: How Wireless Earphones Really Work</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<script src="../assets/engine.js"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+  const radio = [0, 1, 2, 3].map(() => el($('radioArcs'), 'path', { class: 'arc' }));
+  const sound = [0, 1, 2].map(() => el($('soundArcs'), 'path', { class: 'arc' }));
+  function arc(cx, cy, r, mid, half) {
+    const a1 = (mid - half) * Math.PI / 180, a2 = (mid + half) * Math.PI / 180;
+    return `M${(cx + r * Math.cos(a1)).toFixed(1)} ${(cy + r * Math.sin(a1)).toFixed(1)} A${r} ${r} 0 0 1 ${(cx + r * Math.cos(a2)).toFixed(1)} ${(cy + r * Math.sin(a2)).toFixed(1)}`;
+  }
+
+  const cfg = {
+    svg,
+    builtViewBox: '20 40 680 640',
+    video: { id: 'gQGakfsYLQ0', start: 9.9, end: 54.0, poster: 'poster.jpg' },
+    parts: [
+      { id: 'sheet',   start: [130, 860], hint: 'The thin sheet sits at the front of the speaker, facing the ear tip.' },
+      { id: 'coil',    start: [250, 860], hint: 'The coil sits in the narrow gap around the magnet, glued to the sheet.' },
+      { id: 'magnet',  start: [390, 860], hint: 'The magnet and its steel cup sit at the back of the speaker.' },
+      { id: 'chip',    start: [530, 860], hint: 'The chip board stands at the back of the head, beside the speaker.' },
+      { id: 'battery', start: [660, 880], hint: 'The long battery fills the stem.' },
+      { id: 'antenna', start: [850, 880], hint: 'The thin antenna runs along the back wall of the stem.' },
+    ],
+    slots: {
+      sheet:   { x: 250, y: 210, accepts: ['sheet'] },
+      coil:    { x: 280, y: 210, accepts: ['coil'] },
+      magnet:  { x: 310, y: 210, accepts: ['magnet'] },
+      chip:    { x: 436, y: 210, accepts: ['chip'] },
+      battery: { x: 358, y: 435, accepts: ['battery'] },
+      antenna: { x: 384, y: 410, accepts: ['antenna'] },
+    },
+    steps: [
+      { t: 9.9,  name: 'Radio',   label: 'Radio',  caption: 'Your phone sends the song as radio waves.', focus: { antenna: 'red' } },
+      { t: 13.1, name: 'Antenna', label: 'Radio',  caption: 'A thin antenna in the stem catches them.', focus: { antenna: 'red' } },
+      { t: 16.1, name: 'Chip',    label: 'Chip',   caption: 'A tiny chip, powered by the battery, reads the signal.', focus: { chip: 'red', battery: 'gold' } },
+      { t: 20.4, name: 'Current', label: 'Chip',   caption: 'It turns it into a current that rises and falls like the sound.', focus: { chip: 'red', battery: 'gold' } },
+      { t: 25.0, name: 'Coil',    label: 'Coil',   caption: 'That current flows through a coil next to a strong magnet. The magnet pushes and pulls the coil back and forth.', focus: { coil: 'red', magnet: 'gold' } },
+      { t: 32.9, name: 'Sheet',   label: 'Sound',  caption: 'The coil is glued to a thin sheet. It shakes the air in your ear hundreds of times a second.', focus: { sheet: 'red', coil: 'gold' } },
+      { t: 39.2, name: 'Sound',   label: 'Sound',  caption: 'That’s the sound you hear.', focus: { sheet: 'red', coil: 'gold' } },
+      { t: 41.2, name: 'Charge',  label: 'Charge', caption: 'Back in the case, magnets pull it into place. Metal contacts refill its little battery.', focus: { battery: 'red', contacts: 'gold' } },
+      { t: 48.0, name: 'Recap',   label: 'Wireless earphones', caption: 'Radio in, a coil moves, the air shakes. That’s how wireless earphones work.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again, or tap a step to follow the song once more.' },
+
+    animate(t, dt, mode) {
+      const built = mode !== 'build';
+      // radio waves come in from the phone (off to the right) and reach the stem
+      const rOn = built && t >= 10.0 && t < 16.1;
+      radio.forEach((p, k) => {
+        const x = 960 - ((t * 120 + k * 140) % 560);
+        p.setAttribute('d', arc(x + 160, 380, 160, 180, 24));
+        p.setAttribute('opacity', rOn ? Math.min(1, (x - 400) / 80) : 0);
+      });
+      const pulse = (id, on, speed, dash) => {
+        $(id).setAttribute('opacity', built && on ? 0.95 : 0);
+        $(id).style.strokeDashoffset = -((t * speed) % dash);
+      };
+      pulse('pAnt', t >= 13.2 && t < 20.4, 90, 38);
+      pulse('pBatt', t >= 16.3 && t < 25.0, 50, 26);
+      // the current to the coil rises and falls: dashes surge forward and back
+      $('pCoil').setAttribute('opacity', built && t >= 20.5 && t < 41.2 ? 0.95 : 0);
+      $('pCoil').style.strokeDashoffset = -(t * 40 + 14 * Math.sin(t * 2 * Math.PI * 3)) % 38;
+
+      // coil and sheet move back and forth, about 3 times a second (70 times slower than the sound)
+      const vib = built ? sm(t, 29.0, 29.6) * (1 - sm(t, 41.0, 41.4)) : 0;
+      const dx = 7 * vib * Math.sin(t * 2 * Math.PI * 3);
+      cfg.moveSlot('coil', dx, 0);
+      cfg.moveSlot('sheet', dx, 0);
+      $('note').setAttribute('opacity', built && t >= 26.3 && t < 41.1 ? 1 : 0);
+
+      // sound arcs leave the sheet through the nozzle into the ear
+      const sOn = built && t >= 35.6 && t < 41.2;
+      sound.forEach((p, k) => {
+        const r = 20 + ((t * 70 + k * 60) % 180);
+        p.setAttribute('d', arc(250, 210, r, 180, 18));
+        p.setAttribute('opacity', sOn ? Math.min(1, (200 - r) / 50) : 0);
+      });
+
+      // charging: the case rises around the stem, pins touch the contacts, current flows up into the battery
+      const cs = built ? sm(t, 41.4, 42.6) * (1 - sm(t, 50.5, 51.5)) : 0;
+      $('case').setAttribute('opacity', cs);
+      $('case').setAttribute('transform', `translate(0 ${(1 - cs) * 70})`);
+      pulse('pCharge', t >= 44.8 && t < 48.0, 60, 38);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>
