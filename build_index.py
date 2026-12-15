@@ -2,9 +2,11 @@
 """Rebuild the home page, the glass navigation on every page, sitemap.xml and robots.txt.
 Run after adding or changing a page:  python3 site/build_index.py
 
-New page checklist: add its slug to CATEGORY (else it shows under "Other") and its YouTube ID to RELEASES."""
-import hashlib, html, json, pathlib, re
+New page checklist: add its slug to CATEGORY (else it shows under "Other"), its YouTube ID to RELEASES,
+its search description to seo.DESC and, for a chapter Short of a long video, its slug to seo.FULL."""
+import datetime, hashlib, html, json, pathlib, re, subprocess
 from hero_svg import hero_svg
+from seo import DESC, LONG, FULL
 
 SITE = pathlib.Path(__file__).resolve().parent
 DOMAIN = "https://schematicalive.com"
@@ -71,6 +73,135 @@ def nav(root):
             f'<a class="yt" href="{CHANNEL}" target="_blank" rel="noopener">{YT_ICON}YouTube</a></div></nav><!--/nav-->')
 
 
+# ---------------- search (SEO) ----------------
+NOW = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=6)))
+LD_RE = re.compile(r'\s*<script type="application/ld\+json">.*?</script>', re.S)
+SEO_RE = re.compile(r'<!--seo-->.*?<!--/seo-->\n?', re.S)
+EXPLAIN_RE = re.compile(r'\n<!--explain-->.*?<!--/explain-->\n', re.S)
+FULL_RE = re.compile(r'\n\s*<!--full-->.*?<!--/full-->', re.S)
+ORG = {"@type": "Organization", "name": "Schematic Alive", "url": DOMAIN + "/",
+       "logo": DOMAIN + "/assets/logo-gear.png", "sameAs": [CHANNEL]}
+
+
+def released(date):
+    if not date:
+        return False
+    return datetime.datetime.fromisoformat(date + ":00+06:00") <= NOW
+
+
+def _js_str(raw):
+    raw = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), raw)
+    return raw.replace("\\'", "'").replace('\\"', '"').replace("\\\\", "\\")
+
+
+def page_steps(s):
+    out = []
+    for m in re.finditer(r"\{\s*t:\s*([\d.]+),[^{}]*?label:\s*'((?:[^'\\]|\\.)*)',\s*caption:\s*'((?:[^'\\]|\\.)*)'", s):
+        out.append((float(m.group(1)), _js_str(m.group(2)), _js_str(m.group(3))))
+    return out
+
+
+def og_image(slug):
+    """1200x630 share / search image: the video's thumbnail on the grid paper."""
+    src, dst = SITE / slug / "poster.jpg", SITE / slug / "og.jpg"
+    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
+        return
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex",
+                    "color=white:s=1200x630,drawgrid=w=54:h=54:t=1:c=0xBFBFBF@0.35,"
+                    "drawgrid=w=270:h=270:t=2:c=0xBFBFBF@0.7[bg];[0]scale=-1:630[p];[bg][p]overlay=(W-w)/2:0",
+                    "-frames:v", "1", "-q:v", "3", str(dst)], check=True)
+
+
+def seo_page(s, slug, vid, date):
+    url = f"{DOMAIN}/{slug}/"
+    old = {}
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+        try:
+            d = json.loads(m.group(1))
+        except ValueError:
+            continue
+        for node in d.get("@graph", [d]):
+            if node.get("@type") == "VideoObject":
+                old = node
+    ex = re.search(r'<section class="explain" data-name="([^"]*)" data-duration="([^"]*)">.*?<p class="summary">(.*?)</p>', s, re.S)
+    yt_name = html.unescape(ex.group(1)) if ex else old.get("name", "")
+    duration = ex.group(2) if ex else old.get("duration", "")
+    summary = html.unescape(ex.group(3)) if ex else old.get("description", "")
+    t = re.search(r"<title>(.*?)</title>", s, re.S)
+    phrase = html.unescape(re.split(r":\s|\s\|", t.group(1))[0]).strip() if not ex else html.unescape(re.search(r'<h2>(.*?), step by step</h2>', s).group(1))
+    desc = DESC.get(slug) or summary[:155]
+    title = f"{phrase}: Animated, Step by Step | Schematic Alive"
+    poster, og = f"{url}poster.jpg", f"{url}og.jpg"
+    og_image(slug)
+    long_id = FULL.get(slug)
+
+    graph = [
+        {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc,
+         "inLanguage": "en", "primaryImageOfPage": og, "isPartOf": {"@type": "WebSite", "name": "Schematic Alive", "url": DOMAIN + "/"},
+         "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+             {"@type": "ListItem", "position": 1, "name": "Machines", "item": DOMAIN + "/"},
+             {"@type": "ListItem", "position": 2, "name": phrase, "item": url}]}},
+        {"@type": "LearningResource", "name": phrase, "description": summary, "url": url,
+         "learningResourceType": "Interactive animation", "educationalLevel": "Beginner",
+         "isAccessibleForFree": True, "publisher": ORG},
+    ]
+    if released(date):
+        video = {"@type": "VideoObject", "name": yt_name, "description": summary,
+                 "thumbnailUrl": [poster, og], "uploadDate": date + ":00+06:00", "duration": duration,
+                 "embedUrl": f"https://www.youtube.com/embed/{vid}", "contentUrl": f"https://www.youtube.com/shorts/{vid}",
+                 "publisher": ORG}
+        if long_id:
+            video["isPartOf"] = {"@type": "VideoObject", "name": LONG[long_id], "url": f"https://youtu.be/{long_id}"}
+        graph.append(video)
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+
+    e = html.escape
+    head = (f'<!--seo-->\n<title>{e(title)}</title>\n'
+            f'<meta name="description" content="{e(desc)}">\n'
+            f'<link rel="canonical" href="{url}">\n'
+            f'<meta name="robots" content="max-image-preview:large, max-video-preview:-1">\n'
+            f'<link rel="icon" href="../assets/logo-gear.png">\n'
+            f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Schematic Alive">\n'
+            f'<meta property="og:title" content="{e(phrase)}: build it, run it, watch it">\n'
+            f'<meta property="og:description" content="{e(desc)}">\n<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:image" content="{og}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n'
+            f'<script type="application/ld+json">\n{ld}\n</script>\n<!--/seo-->\n')
+    s = SEO_RE.sub("", s)
+    s = LD_RE.sub("", s)
+    s = re.sub(r'<title>.*?</title>\n?', "", s, flags=re.S)
+    s = re.sub(r'<meta name="description"[^>]*>\n?', "", s)
+    s = s.replace('<meta name="viewport" content="width=device-width, initial-scale=1">\n',
+                  '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head, 1)
+
+    # full-video link beside the Short
+    s = FULL_RE.sub("", s)
+    s = re.sub(r'\s*<a class="yt-link" href="https://youtu\.be/[^"]*"[^>]*>Full video[^<]*</a>', "", s)
+    if long_id:
+        link = (f'<!--full--><a class="yt-link full" href="https://youtu.be/{long_id}" target="_blank" rel="noopener">'
+                f'Full video: {e(LONG[long_id])}</a><!--/full-->')
+        s = re.sub(r'(<a class="yt-link" href="https://www\.youtube\.com/shorts/[^"]*"[^>]*>.*?</a>)', lambda m: m.group(1) + "\n    " + link, s, count=1, flags=re.S)
+
+    # readable step-by-step text (search engines read this; so do people who scroll)
+    merged = []
+    for _, l, c in page_steps(s):
+        if merged and merged[-1][0] == l:
+            merged[-1][1] += " " + c
+        else:
+            merged.append([l, c])
+    items = "\n".join(f"    <li><b>{e(l)}</b> {e(c)}</li>" for l, c in merged)
+    more = (f'\n  <p>This page is one chapter of a longer video: <a href="https://youtu.be/{long_id}" target="_blank" rel="noopener">{e(LONG[long_id])}</a>.</p>'
+            if long_id else "")
+    explain = (f'<!--explain--><section class="explain" data-name="{e(yt_name)}" data-duration="{e(duration)}">\n'
+               f'  <h2>{e(phrase)}, step by step</h2>\n  <p class="summary">{e(summary)}</p>\n  <ol>\n{items}\n  </ol>\n'
+               f'  <p>Build it above, press Run, and the drawing moves with the narrated video: '
+               f'<a href="https://www.youtube.com/shorts/{vid}" target="_blank" rel="noopener">{e(yt_name)}</a>.</p>{more}\n'
+               f'</section><!--/explain-->\n')
+    s = EXPLAIN_RE.sub("", s)
+    s = s.replace("</main>\n", "</main>\n\n" + explain, 1)
+    return s
+
+
 # ---- read every page ----
 pages = []
 for f in sorted(SITE.glob("*/index.html")):
@@ -93,9 +224,13 @@ for f in sorted(SITE.glob("*/index.html")):
         s2 = s2.replace('<link rel="stylesheet" href="../assets/style.css">',
                         '<link rel="stylesheet" href="../assets/style.css">\n<link rel="stylesheet" href="../assets/home.css">')
     s2 = s2.replace("<body>\n", "<body>\n" + nav("../") + "\n", 1)
+    s2 = seo_page(s2, slug, vid, RELEASES.get(vid, ""))
+    if slug not in DESC:
+        print("no search description (seo.DESC) for:", slug)
     s2 = versioned(s2)
     if s2 != s:
         f.write_text(s2, encoding="utf-8")
+    pages[-1]["sub"] = html.unescape(re.search(r'<section class="explain" data-name="([^"]*)"', s2).group(1))
 
 missing = [p["slug"] for p in pages if not p["date"]]
 if missing:
@@ -116,17 +251,38 @@ def card(p):
 items = sorted(pages, key=lambda p: p["date"], reverse=True)
 data = json.dumps({"pages": pages, "cats": dict(CATEGORIES)}, ensure_ascii=False, separators=(",", ":"))
 
+home_ld = json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "name": "Schematic Alive", "url": DOMAIN + "/", "description": "How things work, drawn to life."},
+    ORG,
+    {"@type": "ItemList", "name": "How things work: interactive machines", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": f"{DOMAIN}/{p['slug']}/", "name": p["title"]}
+        for i, p in enumerate(items)]},
+]}, ensure_ascii=False)
+if not (SITE / "assets" / "og-home.jpg").exists():
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(SITE / "assets" / "logo-sketch.png"), "-filter_complex",
+                    "color=white:s=1200x630,drawgrid=w=54:h=54:t=1:c=0xBFBFBF@0.35,"
+                    "drawgrid=w=270:h=270:t=2:c=0xBFBFBF@0.7[bg];[0]scale=1000:-1[l];[bg][l]overlay=(W-w)/2:(H-h)/2",
+                    "-frames:v", "1", "-q:v", "3", str(SITE / "assets" / "og-home.jpg")], check=True)
+
 out = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schematic Alive: how things work, drawn to life</title>
-<meta name="description" content="Build machines part by part, press Run, and watch how they work with narrated animated videos: car engines, brakes, steering, watches, fridges, rockets and more.">
+<title>How Things Work, Animated: Build Real Machines and Run Them | Schematic Alive</title>
+<meta name="description" content="How does a car engine, a fridge or a rocket really work? Take a machine apart, build it back part by part, press Run and watch it come alive.">
 <link rel="canonical" href="{DOMAIN}/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Schematic Alive">
 <meta property="og:title" content="Schematic Alive: how things work, drawn to life">
-<meta property="og:description" content="Take a machine apart, build it back, press Run and watch how it works.">
-<meta property="og:image" content="{DOMAIN}/assets/logo-sketch.png">
+<meta property="og:description" content="Take a machine apart, build it back, press Run and watch how it works, with narrated animated videos.">
+<meta property="og:url" content="{DOMAIN}/">
+<meta property="og:image" content="{DOMAIN}/assets/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{home_ld}</script>
 <link rel="icon" href="assets/logo-gear.png">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/home.css">
@@ -178,8 +334,25 @@ out = f"""<!DOCTYPE html>
 print(f"{len(pages)} pages listed, nav on every page")
 
 # sitemap + robots
-urls = [f"{DOMAIN}/"] + [f"{DOMAIN}/{p['slug']}/" for p in pages]
-(SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                  + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+def _x(t):
+    return html.escape(t, quote=False)
+
+
+entries = [f"  <url><loc>{DOMAIN}/</loc></url>\n"]
+for p in pages:
+    loc = f"{DOMAIN}/{p['slug']}/"
+    vid_xml = ""
+    if released(p["date"]):
+        vid_xml = (f"<video:video><video:thumbnail_loc>{loc}poster.jpg</video:thumbnail_loc>"
+                   f"<video:title>{_x(p['sub'] or p['title'])}</video:title>"
+                   f"<video:description>{_x(DESC.get(p['slug'], p['title']))}</video:description>"
+                   f"<video:player_loc>https://www.youtube.com/embed/{p['id']}</video:player_loc>"
+                   f"<video:publication_date>{p['date']}:00+06:00</video:publication_date></video:video>")
+    entries.append(f"  <url><loc>{loc}</loc><image:image><image:loc>{loc}og.jpg</image:loc></image:image>{vid_xml}</url>\n")
+(SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                  'xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" '
+                                  'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+                                  + "".join(entries) + "</urlset>\n", encoding="utf-8")
+urls = entries
 (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
 print(f"sitemap: {len(urls)} urls")

@@ -3,9 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How a Microphone ADC Works: build it, run it | Schematic Alive</title>
-<meta name="description" content="Put a microphone together, press Run and watch your voice turn into numbers: diaphragm, back plate, voltage, preamp, sampling, levels and bits. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
+<!--seo-->
+<title>How a Microphone ADC Works: Animated, Step by Step | Schematic Alive</title>
+<meta name="description" content="How does a clap turn into numbers? Build a microphone and its ADC, press Run and follow the sound into bits, step by step.">
+<link rel="canonical" href="https://schematicalive.com/microphone-adc/">
+<meta name="robots" content="max-image-preview:large, max-video-preview:-1">
+<link rel="icon" href="../assets/logo-gear.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Schematic Alive">
+<meta property="og:title" content="How a Microphone ADC Works: build it, run it, watch it">
+<meta property="og:description" content="How does a clap turn into numbers? Build a microphone and its ADC, press Run and follow the sound into bits, step by step.">
+<meta property="og:url" content="https://schematicalive.com/microphone-adc/">
+<meta property="og:image" content="https://schematicalive.com/microphone-adc/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://schematicalive.com/microphone-adc/",
+   "url": "https://schematicalive.com/microphone-adc/",
+   "name": "How a Microphone ADC Works: Animated, Step by Step | Schematic Alive",
+   "description": "How does a clap turn into numbers? Build a microphone and its ADC, press Run and follow the sound into bits, step by step.",
+   "inLanguage": "en",
+   "primaryImageOfPage": "https://schematicalive.com/microphone-adc/og.jpg",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Machines",
+      "item": "https://schematicalive.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How a Microphone ADC Works",
+      "item": "https://schematicalive.com/microphone-adc/"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "LearningResource",
+   "name": "How a Microphone ADC Works",
+   "description": "Sound waves push a very thin skin, the diaphragm, in and out. As the gap to the metal plate behind it changes, the voltage follows the sound. A preamp makes the tiny signal stronger, then the ADC measures it 48,000 times a second, rounds each measurement to the nearest step and writes it in ones and zeros.",
+   "url": "https://schematicalive.com/microphone-adc/",
+   "learningResourceType": "Interactive animation",
+   "educationalLevel": "Beginner",
+   "isAccessibleForFree": true,
+   "publisher": {
+    "@type": "Organization",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/",
+    "logo": "https://schematicalive.com/assets/logo-gear.png",
+    "sameAs": [
+     "https://www.youtube.com/@SchematicAlive"
+    ]
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "How a Microphone Turns Your Voice Into Numbers",
+   "description": "Sound waves push a very thin skin, the diaphragm, in and out. As the gap to the metal plate behind it changes, the voltage follows the sound. A preamp makes the tiny signal stronger, then the ADC measures it 48,000 times a second, rounds each measurement to the nearest step and writes it in ones and zeros.",
+   "thumbnailUrl": [
+    "https://schematicalive.com/microphone-adc/poster.jpg",
+    "https://schematicalive.com/microphone-adc/og.jpg"
+   ],
+   "uploadDate": "2026-11-25T12:03:00+06:00",
+   "duration": "PT50S",
+   "embedUrl": "https://www.youtube.com/embed/lshbeR0ziwM",
+   "contentUrl": "https://www.youtube.com/shorts/lshbeR0ziwM",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/",
+    "logo": "https://schematicalive.com/assets/logo-gear.png",
+    "sameAs": [
+     "https://www.youtube.com/@SchematicAlive"
+    ]
+   }
+  }
+ ]
+}
+</script>
+<!--/seo-->
+<link rel="stylesheet" href="../assets/style.css?v=51897a52">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .trace { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
@@ -22,18 +114,6 @@
   .digit { font-size: 18px; font-weight: 700; text-anchor: middle; }
   .note { font-size: 20px; font-weight: 500; text-anchor: middle; }
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "How a Microphone Turns Your Voice Into Numbers",
-  "description": "Sound waves push a very thin skin, the diaphragm, in and out. As the gap to the metal plate behind it changes, the voltage follows the sound. A preamp makes the tiny signal stronger, then the ADC measures it 48,000 times a second, rounds each measurement to the nearest step and writes it in ones and zeros.",
-  "thumbnailUrl": "poster.jpg",
-  "duration": "PT50S",
-  "embedUrl": "https://www.youtube.com/embed/lshbeR0ziwM",
-  "contentUrl": "https://www.youtube.com/shorts/lshbeR0ziwM"
-}
-</script>
 </head>
 <body>
 <!--nav--><nav class="glass-nav" aria-label="Site"><a class="home-link" href="../"><img src="../assets/logo-gear.png" alt="" width="34" height="34"><span>Schematic Alive</span></a><div class="links"><a href="../#machines">All machines</a><a class="cat" href="../?cat=cars#machines">Cars</a><a class="cat" href="../?cat=household#machines">Household</a><a class="cat" href="../?cat=gadgets#machines">Gadgets</a><a class="yt" href="https://www.youtube.com/@SchematicAlive" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#E63027" d="M9.7 15.1V8.9L15.5 12z"/></svg>YouTube</a></div></nav><!--/nav-->
@@ -150,6 +230,20 @@
   </aside>
 </main>
 
+<!--explain--><section class="explain" data-name="How a Microphone Turns Your Voice Into Numbers" data-duration="PT50S">
+  <h2>How a Microphone ADC Works, step by step</h2>
+  <p class="summary">Sound waves push a very thin skin, the diaphragm, in and out. As the gap to the metal plate behind it changes, the voltage follows the sound. A preamp makes the tiny signal stronger, then the ADC measures it 48,000 times a second, rounds each measurement to the nearest step and writes it in ones and zeros.</p>
+  <ol>
+    <li><b>Diaphragm</b> Sound waves push a very thin skin, called the diaphragm, in and out.</li>
+    <li><b>Voltage</b> Right behind it sits a metal plate. As the gap changes, the voltage changes, so it follows the sound.</li>
+    <li><b>Preamp</b> That signal is tiny, so a preamp makes it stronger.</li>
+    <li><b>Sample</b> Then the ADC measures the voltage 48,000 times a second.</li>
+    <li><b>Levels</b> Each measurement is rounded to the nearest step.</li>
+    <li><b>Bits</b> Each step is written in ones and zeros. Step 11 becomes 1011.</li>
+    <li><b>Microphone</b> Now your voice can be saved and sent. That’s how a microphone turns sound into numbers.</li>
+  </ol>
+  <p>Build it above, press Run, and the drawing moves with the narrated video: <a href="https://www.youtube.com/shorts/lshbeR0ziwM" target="_blank" rel="noopener">How a Microphone Turns Your Voice Into Numbers</a>.</p>
+</section><!--/explain-->
 <script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {

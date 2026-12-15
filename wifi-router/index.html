@@ -3,9 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How a Wi-Fi Router Works: build it, run it | Schematic Alive</title>
-<meta name="description" content="Put a Wi-Fi router together, press Run and watch how the internet reaches your phone with no wire: the cable, packets, the processor and its memory, the radio chip and the antennas. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
+<!--seo-->
+<title>How a Wi-Fi Router Works: Animated, Step by Step | Schematic Alive</title>
+<meta name="description" content="A Wi-Fi router talks to your phone without a single wire. How? Build a router part by part and watch the data fly.">
+<link rel="canonical" href="https://schematicalive.com/wifi-router/">
+<meta name="robots" content="max-image-preview:large, max-video-preview:-1">
+<link rel="icon" href="../assets/logo-gear.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Schematic Alive">
+<meta property="og:title" content="How a Wi-Fi Router Works: build it, run it, watch it">
+<meta property="og:description" content="A Wi-Fi router talks to your phone without a single wire. How? Build a router part by part and watch the data fly.">
+<meta property="og:url" content="https://schematicalive.com/wifi-router/">
+<meta property="og:image" content="https://schematicalive.com/wifi-router/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://schematicalive.com/wifi-router/",
+   "url": "https://schematicalive.com/wifi-router/",
+   "name": "How a Wi-Fi Router Works: Animated, Step by Step | Schematic Alive",
+   "description": "A Wi-Fi router talks to your phone without a single wire. How? Build a router part by part and watch the data fly.",
+   "inLanguage": "en",
+   "primaryImageOfPage": "https://schematicalive.com/wifi-router/og.jpg",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Machines",
+      "item": "https://schematicalive.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How a Wi-Fi Router Works",
+      "item": "https://schematicalive.com/wifi-router/"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "LearningResource",
+   "name": "How a Wi-Fi Router Works",
+   "description": "The internet arrives through a cable as fast electric pulses, in small bundles called packets. A processor reads the address on each packet, a radio chip turns it into radio waves, and the antennas send them across the room at the speed of light. Your phone answers with waves of its own.",
+   "url": "https://schematicalive.com/wifi-router/",
+   "learningResourceType": "Interactive animation",
+   "educationalLevel": "Beginner",
+   "isAccessibleForFree": true,
+   "publisher": {
+    "@type": "Organization",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/",
+    "logo": "https://schematicalive.com/assets/logo-gear.png",
+    "sameAs": [
+     "https://www.youtube.com/@SchematicAlive"
+    ]
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "How Does Wi-Fi Reach Your Phone With No Wire?",
+   "description": "The internet arrives through a cable as fast electric pulses, in small bundles called packets. A processor reads the address on each packet, a radio chip turns it into radio waves, and the antennas send them across the room at the speed of light. Your phone answers with waves of its own.",
+   "thumbnailUrl": [
+    "https://schematicalive.com/wifi-router/poster.jpg",
+    "https://schematicalive.com/wifi-router/og.jpg"
+   ],
+   "uploadDate": "2026-11-28T23:00:00+06:00",
+   "duration": "PT53S",
+   "embedUrl": "https://www.youtube.com/embed/uxI_NFOhIMc",
+   "contentUrl": "https://www.youtube.com/shorts/uxI_NFOhIMc",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/",
+    "logo": "https://schematicalive.com/assets/logo-gear.png",
+    "sameAs": [
+     "https://www.youtube.com/@SchematicAlive"
+    ]
+   }
+  }
+ ]
+}
+</script>
+<!--/seo-->
+<link rel="stylesheet" href="../assets/style.css?v=51897a52">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wire { fill: none; stroke: var(--gray-1); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
@@ -17,18 +109,6 @@
   .cablei { fill: none; stroke: var(--gray-3); stroke-width: 10; stroke-linecap: round; transition: stroke .3s; }
   .f-red .cablei { stroke: var(--red); }
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "How Does Wi-Fi Reach Your Phone With No Wire?",
-  "description": "The internet arrives through a cable as fast electric pulses, in small bundles called packets. A processor reads the address on each packet, a radio chip turns it into radio waves, and the antennas send them across the room at the speed of light. Your phone answers with waves of its own.",
-  "thumbnailUrl": "poster.jpg",
-  "duration": "PT53S",
-  "embedUrl": "https://www.youtube.com/embed/uxI_NFOhIMc",
-  "contentUrl": "https://www.youtube.com/shorts/uxI_NFOhIMc"
-}
-</script>
 </head>
 <body>
 <!--nav--><nav class="glass-nav" aria-label="Site"><a class="home-link" href="../"><img src="../assets/logo-gear.png" alt="" width="34" height="34"><span>Schematic Alive</span></a><div class="links"><a href="../#machines">All machines</a><a class="cat" href="../?cat=cars#machines">Cars</a><a class="cat" href="../?cat=household#machines">Household</a><a class="cat" href="../?cat=gadgets#machines">Gadgets</a><a class="yt" href="https://www.youtube.com/@SchematicAlive" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#E63027" d="M9.7 15.1V8.9L15.5 12z"/></svg>YouTube</a></div></nav><!--/nav-->
@@ -177,6 +257,19 @@
   </aside>
 </main>
 
+<!--explain--><section class="explain" data-name="How Does Wi-Fi Reach Your Phone With No Wire?" data-duration="PT53S">
+  <h2>How a Wi-Fi Router Works, step by step</h2>
+  <p class="summary">The internet arrives through a cable as fast electric pulses, in small bundles called packets. A processor reads the address on each packet, a radio chip turns it into radio waves, and the antennas send them across the room at the speed of light. Your phone answers with waves of its own.</p>
+  <ol>
+    <li><b>Cable</b> The internet arrives through this cable as fast electric pulses. They come in small bundles called packets.</li>
+    <li><b>Route</b> A processor reads the address on each packet. It checks a list in its memory to decide which device it’s for.</li>
+    <li><b>Radio</b> A radio chip turns each packet into radio waves. Tiny changes in the waves carry the ones and zeros.</li>
+    <li><b>Send</b> The antennas send them across the room at the speed of light. Your phone’s antenna catches them.</li>
+    <li><b>Reply</b> Your phone answers with waves of its own. The router catches them and sends them out through the cable.</li>
+    <li><b>Wi-Fi router</b> Cable in, addresses read, radio out. That’s how a Wi-Fi router works.</li>
+  </ol>
+  <p>Build it above, press Run, and the drawing moves with the narrated video: <a href="https://www.youtube.com/shorts/uxI_NFOhIMc" target="_blank" rel="noopener">How Does Wi-Fi Reach Your Phone With No Wire?</a>.</p>
+</section><!--/explain-->
 <script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {

@@ -97,3 +97,12 @@ button:disabled { border-color: var(--gray-2); color: var(--gray-2); background:
   opacity: 0; transition: opacity .12s; }
 .part-tip.on { opacity: 1; }
 .part-tip.flip { transform: translate(calc(-100% - 14px), -130%); }
+
+/* step-by-step text under the bench (also what search engines read) */
+.explain { max-width: 1200px; margin: 8px auto 48px; padding: 0 20px; }
+.explain h2 { font-size: 28px; margin: 24px 0 8px; }
+.explain p { font-size: 18px; line-height: 1.5; max-width: 760px; }
+.explain ol { max-width: 760px; padding-left: 1.3em; font-size: 18px; line-height: 1.5; }
+.explain li { margin: 6px 0; }
+.explain li b { text-transform: uppercase; letter-spacing: .04em; font-size: 15px; margin-right: 6px; }
+.explain a { color: var(--ink); }

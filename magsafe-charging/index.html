@@ -3,9 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How MagSafe Charging Works: build it, run it | Schematic Alive</title>
-<meta name="description" content="Put a magnetic phone charger together, press Run and watch how power jumps a gap with no plug: magnets, the handshake, two coils, a flipping magnetic field, the rectifier chip and the battery. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
+<!--seo-->
+<title>How MagSafe Charging Works: Animated, Step by Step | Schematic Alive</title>
+<meta name="description" content="No plug, no wires touching, yet the battery fills. How does power jump the gap? Build MagSafe charging and watch it flow.">
+<link rel="canonical" href="https://schematicalive.com/magsafe-charging/">
+<meta name="robots" content="max-image-preview:large, max-video-preview:-1">
+<link rel="icon" href="../assets/logo-gear.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Schematic Alive">
+<meta property="og:title" content="How MagSafe Charging Works: build it, run it, watch it">
+<meta property="og:description" content="No plug, no wires touching, yet the battery fills. How does power jump the gap? Build MagSafe charging and watch it flow.">
+<meta property="og:url" content="https://schematicalive.com/magsafe-charging/">
+<meta property="og:image" content="https://schematicalive.com/magsafe-charging/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://schematicalive.com/magsafe-charging/",
+   "url": "https://schematicalive.com/magsafe-charging/",
+   "name": "How MagSafe Charging Works: Animated, Step by Step | Schematic Alive",
+   "description": "No plug, no wires touching, yet the battery fills. How does power jump the gap? Build MagSafe charging and watch it flow.",
+   "inLanguage": "en",
+   "primaryImageOfPage": "https://schematicalive.com/magsafe-charging/og.jpg",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Machines",
+      "item": "https://schematicalive.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How MagSafe Charging Works",
+      "item": "https://schematicalive.com/magsafe-charging/"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "LearningResource",
+   "name": "How MagSafe Charging Works",
+   "description": "",
+   "url": "https://schematicalive.com/magsafe-charging/",
+   "learningResourceType": "Interactive animation",
+   "educationalLevel": "Beginner",
+   "isAccessibleForFree": true,
+   "publisher": {
+    "@type": "Organization",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/",
+    "logo": "https://schematicalive.com/assets/logo-gear.png",
+    "sameAs": [
+     "https://www.youtube.com/@SchematicAlive"
+    ]
+   }
+  }
+ ]
+}
+</script>
+<!--/seo-->
+<link rel="stylesheet" href="../assets/style.css?v=51897a52">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wire { fill: none; stroke: var(--gray-1); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
@@ -24,18 +94,6 @@
   .cablei { fill: none; stroke: var(--gray-3); stroke-width: 7; stroke-linecap: round; transition: stroke .3s; }
   .f-gold .cablei { stroke: var(--gold); }
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "How Does Power Jump Into a Phone With No Plug?",
-  "description": "A ring of magnets pulls the charger into place, coil over coil. Current flips around the charger's coil over 100,000 times a second, making a changing magnetic field that reaches across the gap and pushes current in the phone's coil. A chip turns it into a one-way flow that fills the battery.",
-  "thumbnailUrl": "poster.jpg",
-  "duration": "PT58S",
-  "embedUrl": "https://www.youtube.com/embed/gJmNobIluU8",
-  "contentUrl": "https://www.youtube.com/shorts/gJmNobIluU8"
-}
-</script>
 </head>
 <body>
 <!--nav--><nav class="glass-nav" aria-label="Site"><a class="home-link" href="../"><img src="../assets/logo-gear.png" alt="" width="34" height="34"><span>Schematic Alive</span></a><div class="links"><a href="../#machines">All machines</a><a class="cat" href="../?cat=cars#machines">Cars</a><a class="cat" href="../?cat=household#machines">Household</a><a class="cat" href="../?cat=gadgets#machines">Gadgets</a><a class="yt" href="https://www.youtube.com/@SchematicAlive" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#E63027" d="M9.7 15.1V8.9L15.5 12z"/></svg>YouTube</a></div></nav><!--/nav-->
@@ -168,6 +226,21 @@
   </aside>
 </main>
 
+<!--explain--><section class="explain" data-name="" data-duration="">
+  <h2>How MagSafe Charging Works, step by step</h2>
+  <p class="summary"></p>
+  <ol>
+    <li><b>Snap</b> First, a ring of magnets pulls the charger into place, coil over coil.</li>
+    <li><b>Handshake</b> Then the two talk. The phone tells the charger how much power it wants.</li>
+    <li><b>Current</b> Now current races around the charger’s coil, flipping over 100,000 times a second.</li>
+    <li><b>Field</b> Every flip makes a magnetic field that grows, shrinks and turns around.</li>
+    <li><b>Induction</b> Here’s the secret. That changing field reaches across the gap and pushes current in the phone’s coil.</li>
+    <li><b>Convert</b> But it still flips back and forth. So a chip turns it into a one-way flow.</li>
+    <li><b>Store</b> And that one-way flow fills the battery.</li>
+    <li><b>MagSafe charging</b> No plug. Just a gap. Energy jumps it, electrons never do. That’s how a magnetic charger works.</li>
+  </ol>
+  <p>Build it above, press Run, and the drawing moves with the narrated video: <a href="https://www.youtube.com/shorts/gJmNobIluU8" target="_blank" rel="noopener"></a>.</p>
+</section><!--/explain-->
 <script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {

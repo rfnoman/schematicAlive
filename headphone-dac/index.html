@@ -3,9 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How a Headphone DAC Works: build it, run it | Schematic Alive</title>
-<meta name="description" content="Put the inside of a pair of headphones together, press Run and watch numbers turn into sound: bits, the DAC chip, voltage steps, the filter, the amplifier and the speaker's coil, magnet and cone. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
+<!--seo-->
+<title>How a Headphone DAC Works: Animated, Step by Step | Schematic Alive</title>
+<meta name="description" content="How do ones and zeros become music? Build a headphone DAC and follow the sound from bits to moving air, step by step.">
+<link rel="canonical" href="https://schematicalive.com/headphone-dac/">
+<meta name="robots" content="max-image-preview:large, max-video-preview:-1">
+<link rel="icon" href="../assets/logo-gear.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Schematic Alive">
+<meta property="og:title" content="How a Headphone DAC Works: build it, run it, watch it">
+<meta property="og:description" content="How do ones and zeros become music? Build a headphone DAC and follow the sound from bits to moving air, step by step.">
+<meta property="og:url" content="https://schematicalive.com/headphone-dac/">
+<meta property="og:image" content="https://schematicalive.com/headphone-dac/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://schematicalive.com/headphone-dac/",
+   "url": "https://schematicalive.com/headphone-dac/",
+   "name": "How a Headphone DAC Works: Animated, Step by Step | Schematic Alive",
+   "description": "How do ones and zeros become music? Build a headphone DAC and follow the sound from bits to moving air, step by step.",
+   "inLanguage": "en",
+   "primaryImageOfPage": "https://schematicalive.com/headphone-dac/og.jpg",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Machines",
+      "item": "https://schematicalive.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How a Headphone DAC Works",
+      "item": "https://schematicalive.com/headphone-dac/"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "LearningResource",
+   "name": "How a Headphone DAC Works",
+   "description": "Music arrives as ones and zeros and flows into a chip called a DAC. Each 1 switches on its share, 8, 4, 2 or 1, building a voltage out of tiny steps 44,100 times a second. A filter smooths the steps, an amplifier makes the wave strong, and a coil inside a magnet pushes the cone, which pushes the air.",
+   "url": "https://schematicalive.com/headphone-dac/",
+   "learningResourceType": "Interactive animation",
+   "educationalLevel": "Beginner",
+   "isAccessibleForFree": true,
+   "publisher": {
+    "@type": "Organization",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/",
+    "logo": "https://schematicalive.com/assets/logo-gear.png",
+    "sameAs": [
+     "https://www.youtube.com/@SchematicAlive"
+    ]
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "How Do Headphones Turn Numbers Into Sound?",
+   "description": "Music arrives as ones and zeros and flows into a chip called a DAC. Each 1 switches on its share, 8, 4, 2 or 1, building a voltage out of tiny steps 44,100 times a second. A filter smooths the steps, an amplifier makes the wave strong, and a coil inside a magnet pushes the cone, which pushes the air.",
+   "thumbnailUrl": [
+    "https://schematicalive.com/headphone-dac/poster.jpg",
+    "https://schematicalive.com/headphone-dac/og.jpg"
+   ],
+   "uploadDate": "2026-11-25T12:02:00+06:00",
+   "duration": "PT53S",
+   "embedUrl": "https://www.youtube.com/embed/52zkXxgZg5w",
+   "contentUrl": "https://www.youtube.com/shorts/52zkXxgZg5w",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/",
+    "logo": "https://schematicalive.com/assets/logo-gear.png",
+    "sameAs": [
+     "https://www.youtube.com/@SchematicAlive"
+    ]
+   }
+  }
+ ]
+}
+</script>
+<!--/seo-->
+<link rel="stylesheet" href="../assets/style.css?v=51897a52">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .trace { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
@@ -20,18 +112,6 @@
   .digit { font-size: 18px; font-weight: 700; text-anchor: middle; }
   .note { font-size: 20px; font-weight: 500; text-anchor: middle; }
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "How Do Headphones Turn Numbers Into Sound?",
-  "description": "Music arrives as ones and zeros and flows into a chip called a DAC. Each 1 switches on its share, 8, 4, 2 or 1, building a voltage out of tiny steps 44,100 times a second. A filter smooths the steps, an amplifier makes the wave strong, and a coil inside a magnet pushes the cone, which pushes the air.",
-  "thumbnailUrl": "poster.jpg",
-  "duration": "PT53S",
-  "embedUrl": "https://www.youtube.com/embed/52zkXxgZg5w",
-  "contentUrl": "https://www.youtube.com/shorts/52zkXxgZg5w"
-}
-</script>
 </head>
 <body>
 <!--nav--><nav class="glass-nav" aria-label="Site"><a class="home-link" href="../"><img src="../assets/logo-gear.png" alt="" width="34" height="34"><span>Schematic Alive</span></a><div class="links"><a href="../#machines">All machines</a><a class="cat" href="../?cat=cars#machines">Cars</a><a class="cat" href="../?cat=household#machines">Household</a><a class="cat" href="../?cat=gadgets#machines">Gadgets</a><a class="yt" href="https://www.youtube.com/@SchematicAlive" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#E63027" d="M9.7 15.1V8.9L15.5 12z"/></svg>YouTube</a></div></nav><!--/nav-->
@@ -172,6 +252,20 @@
   </aside>
 </main>
 
+<!--explain--><section class="explain" data-name="How Do Headphones Turn Numbers Into Sound?" data-duration="PT53S">
+  <h2>How a Headphone DAC Works, step by step</h2>
+  <p class="summary">Music arrives as ones and zeros and flows into a chip called a DAC. Each 1 switches on its share, 8, 4, 2 or 1, building a voltage out of tiny steps 44,100 times a second. A filter smooths the steps, an amplifier makes the wave strong, and a coil inside a magnet pushes the cone, which pushes the air.</p>
+  <ol>
+    <li><b>Bits</b> The music arrives as ones and zeros, and flows into a chip called a DAC.</li>
+    <li><b>DAC</b> Each 1 switches on its share: 8, 4, 2 or 1. So 1011 adds up to 11.</li>
+    <li><b>Steps</b> A new number arrives 44,100 times a second, building a voltage out of tiny steps.</li>
+    <li><b>Filter</b> A filter smooths the steps into a smooth wave.</li>
+    <li><b>Amp</b> An amplifier makes the wave strong enough to move the speaker.</li>
+    <li><b>Speaker</b> The current flows through a coil inside a magnet. The coil pushes the cone, and the cone pushes the air.</li>
+    <li><b>Headphones</b> Those air waves reach your ear as sound. That’s how headphones turn numbers into music.</li>
+  </ol>
+  <p>Build it above, press Run, and the drawing moves with the narrated video: <a href="https://www.youtube.com/shorts/52zkXxgZg5w" target="_blank" rel="noopener">How Do Headphones Turn Numbers Into Sound?</a>.</p>
+</section><!--/explain-->
 <script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
