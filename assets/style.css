@@ -68,6 +68,10 @@ button:disabled { border-color: var(--gray-2); color: var(--gray-2); background:
 .part.dragging { cursor: grabbing; }
 .part.placed { cursor: default; }
 .part.shake { animation: shake .35s; }
+.part.moving { cursor: default; }
+.ghost.target * { stroke: var(--red) !important; stroke-width: 3 !important; }
+.ghost.target { animation: target-pulse 0.9s ease-in-out infinite; }
+@keyframes target-pulse { 50% { opacity: .45; } }
 @keyframes shake { 25% { translate: -8px 0 } 75% { translate: 8px 0 } }
 
 .fill, .fluid, .fluid-line { transition: fill .3s, stroke .3s; }

@@ -21,6 +21,15 @@
     let mode = 'build';         // build | ready | running | done
     let t = cfg.video.start, clockT0 = 0, clockStart = 0, lastFrame = 0, stepIdx = -1;
     let player = null, playerReady = false, playerPlaying = false, pausedByUser = false;
+    let busy = false;           // true while "Build it for me" or "Pull it apart" is moving parts
+    const startViewBox = svg.getAttribute('viewBox');
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // "Pull it apart" sits next to "Build it for me" on every page
+    const apartBtn = document.createElement('button');
+    apartBtn.id = 'apart'; apartBtn.type = 'button'; apartBtn.textContent = 'Pull it apart'; apartBtn.disabled = true;
+    ui.help.after(apartBtn);
 
     // ---- parts: remember each one's placed transform, then move it to the tray
     const parts = cfg.parts.map((p) => {
@@ -64,7 +73,7 @@
     let drag = null;
     parts.forEach((p) => {
       p.el.addEventListener('pointerdown', (e) => {
-        if (placed[p.id] || mode !== 'build') return;
+        if (placed[p.id] || mode !== 'build' || busy) return;
         e.preventDefault();
         const q = svgPoint(e);
         drag = { p, dx: q.x - p.pos[0], dy: q.y - p.pos[1] };
@@ -123,7 +132,9 @@
 
     function updateBuild() {
       const left = parts.length - Object.keys(placed).length;
+      apartBtn.disabled = busy || left === parts.length;
       if (left > 0) {
+        if (busy) return;
         ui.label.textContent = 'Build it';
         ui.caption.textContent = `Drag the ${left === parts.length ? left : left + ' remaining'} part${left === 1 ? '' : 's'} into the dashed outlines.`;
         return;
@@ -136,13 +147,93 @@
       ui.steps.querySelectorAll('button').forEach((b) => b.disabled = false);
     }
 
-    ui.help.addEventListener('click', () => {
-      for (const p of parts) {
-        if (placed[p.id]) continue;
-        const slot = Object.keys(cfg.slots).find((n) => !filled[n] && cfg.slots[n].accepts.includes(p.id));
-        place(p, slot);
+    // glide a part to (x, y) over ms with ease-in-out
+    function glide(p, x, y, mirror, ms) {
+      const [x0, y0] = p.pos;
+      if (ms <= 0) { setPos(p, x, y, mirror); return Promise.resolve(); }
+      return new Promise((res) => {
+        const t0 = performance.now();
+        const step = (now) => {
+          const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          setPos(p, x0 + (x - x0) * e, y0 + (y - y0) * e, mirror);
+          k < 1 ? requestAnimationFrame(step) : res();
+        };
+        requestAnimationFrame(step);
+      });
+    }
+    function setBusy(b, helpText) {
+      busy = b;
+      ui.help.disabled = b || mode !== 'build';
+      if (helpText) ui.help.textContent = helpText;
+      apartBtn.disabled = b || Object.keys(placed).length === 0;
+    }
+
+    // "Build it for me": the parts go in one at a time, each with its name and where it goes, so you can follow it
+    async function buildForMe(instant) {
+      if (busy || mode !== 'build') return;
+      const todo = parts.filter((p) => !placed[p.id]);
+      if (instant || reduceMotion) {
+        todo.forEach((p) => place(p, Object.keys(cfg.slots).find((n) => !filled[n] && cfg.slots[n].accepts.includes(p.id))));
+        return;
       }
-    });
+      setBusy(true, 'Building…');
+      const total = parts.length;
+      for (const p of todo) {
+        const slot = Object.keys(cfg.slots).find((n) => !filled[n] && cfg.slots[n].accepts.includes(p.id));
+        const s = cfg.slots[slot], g = ghostOf(slot);
+        ui.label.textContent = `Part ${Object.keys(placed).length + 1} of ${total}`;
+        ui.caption.textContent = p.hint || '';
+        ui.hint.textContent = '';
+        g.classList.add('target');
+        p.el.classList.add('moving');
+        p.el.parentNode.appendChild(p.el);
+        await sleep(350);
+        await glide(p, s.x, s.y, s.mirror, 900);
+        p.el.classList.remove('moving');
+        g.classList.remove('target');
+        place(p, slot);
+        await sleep(p === todo[todo.length - 1] ? 200 : 1100);   // time to read the line before the next part
+      }
+      setBusy(false, 'Build it for me');
+      updateBuild();
+    }
+    ui.help.addEventListener('click', () => buildForMe(false));
+
+    // "Pull it apart": stop, put every part back in the tray, and start over
+    async function pullApart() {
+      if (busy || Object.keys(placed).length === 0) return;
+      if (playerReady && playerPlaying) player.pauseVideo();
+      mode = 'build'; t = cfg.video.start; stepIdx = -1;
+      focus(null);
+      ui.steps.querySelectorAll('button').forEach((b) => { b.disabled = true; b.classList.remove('on'); });
+      ui.run.disabled = true; ui.run.textContent = 'Run';
+      if (startViewBox) svg.setAttribute('viewBox', startViewBox);
+      svg.querySelector('#tray')?.removeAttribute('display');
+      setBusy(true, 'Build it for me');
+      ui.label.textContent = 'Pulling it apart';
+      ui.caption.textContent = 'Every part goes back to the tray. Now try building it yourself!';
+      ui.hint.textContent = '';
+      cfg.animate(t, 0, mode);                     // put the moving bits of the drawing back at the start
+      const back = parts.filter((p) => placed[p.id]).reverse();
+      back.forEach((p) => {                        // free the slots first so the outlines come back
+        const slot = placed[p.id];
+        delete filled[slot]; delete placed[p.id];
+        p.slotPos = null;
+        p.el.classList.remove('placed');
+        ghostOf(slot).style.display = '';
+        setPos(p, p.pos[0], p.pos[1], cfg.slots[slot].mirror);
+      });
+      for (const p of back) {
+        p.el.parentNode.appendChild(p.el);
+        glide(p, p.start[0], p.start[1], false, reduceMotion ? 0 : 650);
+        if (!reduceMotion) await sleep(140);
+      }
+      if (!reduceMotion) await sleep(700);
+      setBusy(false);
+      ui.help.disabled = false;
+      updateBuild();
+    }
+    apartBtn.addEventListener('click', pullApart);
 
     // ---- part positions for the animation (episode moves parts by offsets from their slot)
     // move / turn a placed part relative to its slot: rot in degrees about the part's own origin
@@ -224,7 +315,7 @@
 
     // test mode: page.html?at=15 builds it and freezes the drawing at video time 15 s
     const at = parseFloat(new URLSearchParams(location.search).get('at'));
-    if (!isNaN(at)) { ui.help.click(); mode = 'running'; t = at; clockStart = at; pausedByUser = true; }
+    if (!isNaN(at)) { buildForMe(true); mode = 'running'; t = at; clockStart = at; pausedByUser = true; }
 
     // ---- YouTube player (falls back to a thumbnail + link if it can't load)
     const box = $('#video');

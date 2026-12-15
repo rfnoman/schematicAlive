@@ -3,7 +3,7 @@
 Run after adding or changing a page:  python3 site/build_index.py
 
 New page checklist: add its slug to CATEGORY (else it shows under "Other") and its YouTube ID to RELEASES."""
-import html, json, pathlib, re
+import hashlib, html, json, pathlib, re
 from hero_svg import hero_svg
 
 SITE = pathlib.Path(__file__).resolve().parent
@@ -43,6 +43,18 @@ RELEASES = {
     "Zc_oEjiVLF8": "2026-12-26T23:00", "gJmNobIluU8": "2026-12-27T23:00",
 }
 
+# cache-busting: every page links assets as name.ext?v=<hash of the file>, so a deploy is seen at once
+def _ver(name):
+    return hashlib.md5((SITE / "assets" / name).read_bytes()).hexdigest()[:8]
+
+
+ASSET_RE = re.compile(r'(assets/)(engine\.js|style\.css|home\.css|hero\.js|catalog\.js)(\?v=\w+)?')
+
+
+def versioned(text):
+    return ASSET_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={_ver(m.group(2))}", text)
+
+
 YT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5'
            'A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1'
            ' 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#E63027" d="M9.7 15.1V8.9L15.5 12z"/></svg>')
@@ -80,6 +92,7 @@ for f in sorted(SITE.glob("*/index.html")):
         s2 = s2.replace('<link rel="stylesheet" href="../assets/style.css">',
                         '<link rel="stylesheet" href="../assets/style.css">\n<link rel="stylesheet" href="../assets/home.css">')
     s2 = s2.replace("<body>\n", "<body>\n" + nav("../") + "\n", 1)
+    s2 = versioned(s2)
     if s2 != s:
         f.write_text(s2, encoding="utf-8")
 
@@ -160,7 +173,7 @@ out = f"""<!DOCTYPE html>
 </body>
 </html>
 """
-(SITE / "index.html").write_text(out, encoding="utf-8")
+(SITE / "index.html").write_text(versioned(out), encoding="utf-8")
 print(f"{len(pages)} pages listed, nav on every page")
 
 # sitemap + robots
