@@ -103,20 +103,26 @@
       svg.classList.remove('driving');
     }
     apply();
+    syncBtn();
     requestAnimationFrame(frame);
   }
 
   function manual(to) {
     mode = 'manual'; target = to;
-    if (btn) { btn.textContent = to ? 'Put it together' : 'Take it apart'; btn.setAttribute('aria-pressed', to ? 'true' : 'false'); }
     if (!to) setActive(null);
   }
-  btn && btn.addEventListener('click', () => { byHover = false; manual(target && mode === 'manual' ? 0 : 1); });
+  // the button always says what it will do next: apart -> "Put it together", together -> "Take it apart"
+  const isApart = () => mode === 'manual' ? target === 1 : E > 0.5;
+  function syncBtn() {
+    if (!btn) return;
+    const label = isApart() ? 'Put it together' : 'Take it apart';
+    if (btn.textContent !== label) { btn.textContent = label; btn.setAttribute('aria-pressed', isApart() ? 'true' : 'false'); }
+  }
+  btn && btn.addEventListener('click', () => { byHover = false; clearTimeout(back); manual(isApart() ? 0 : 1); syncBtn(); });
   // after a hover, go back to the loop (only if the button didn't take over)
   svg.addEventListener('pointerleave', () => {
     if (!byHover) return;
-    back = setTimeout(() => { byHover = false; setActive(null); mode = 'auto'; t0 = performance.now() - (T.hold + T.apart + T.show) * 1000;
-      if (btn) { btn.textContent = 'Take it apart'; btn.setAttribute('aria-pressed', 'false'); } }, 1400);
+    back = setTimeout(() => { byHover = false; setActive(null); mode = 'auto'; t0 = performance.now() - (T.hold + T.apart + T.show) * 1000; }, 1400);
   });
 
   // hover / focus / click on parts
@@ -134,7 +140,7 @@
   });
   svg.addEventListener('click', e => { if (!e.target.closest('.hp[data-href]') && E < .5) manual(1); });
 
-  if (reduce) { manual(1); E = 1; apply(); setActive(linked.find(p => p.id === 'p-engine')); return; }
+  if (reduce) { manual(1); E = 1; apply(); setActive(linked.find(p => p.id === 'p-engine')); requestAnimationFrame(frame); return; }
 
   // first view: draw the lines like a pen, then fill (the schematic comes to life), then start the loop
   svg.querySelectorAll('path, circle, rect, line, ellipse, polyline').forEach(el => el.setAttribute('pathLength', '1'));
