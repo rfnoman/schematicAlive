@@ -32,7 +32,7 @@ DESC = {
     "lighter": "A metal catches fire. A liquid turns into gas. One flick of your thumb does both. Build a lighter and see how it makes fire.",
     "magsafe-charging": "No plug, no wires touching, yet the battery fills. How does power jump the gap? Build MagSafe charging and watch it flow.",
     "microphone-adc": "How does a clap turn into numbers? Build a microphone and its ADC, press Run and follow the sound into bits, step by step.",
-    "oil": "Metal parts spin and slide against each other inside an engine all day. Why don't they wear out? Build the oil system and see.",
+    "oil": "Engine parts spin against each other thousands of times a minute. So why don't they wear out? See how a thin film of oil protects the engine.",
     "rocket-engine": "This rocket weighs 549 tonnes, yet nine engines lift it. How can fire push that hard? Build a rocket engine and fire it up.",
     "smart-glasses": "They look like ordinary glasses, yet a screen floats in front of you. Where does it come from? Build smart glasses and see.",
     "solid-state-battery": "Your phone's battery holds a liquid that can burn. The next kind has none. Build a solid-state battery and see how it works.",
