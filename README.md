@@ -11,6 +11,7 @@ Each page: the machine's parts lie in a tray, the visitor drags them into dashed
   - Every page gets "Build it for me" (parts go in one at a time, each with its `hint` as the caption, so write hints that teach) and "Pull it apart" (back to the tray) from `assets/engine.js`; nothing to add per page.
   - Asset links carry `?v=<hash>` (added by build_index.py), so visitors get new scripts right after a deploy. Run build_index.py after editing any asset.
   - Search: each page's description and its long video (if any) live in `seo.py`; build_index.py writes the title, meta tags, structured data, og.jpg and the step-by-step text from it. See the site skill.
+  - Unreleased videos: their pages stay closed (404 "Not out yet") until the RELEASES time, by `worker.js`, which build_index.py writes; the home card is blurred. Never edit worker.js by hand.
   - Deploy: commit and push to `main` (new or updated video pages: always, without asking) (GitHub rfnoman/schematicAlive); Cloudflare redeploys schematicalive.com in about a minute.
 - Local server: `python3 -m http.server 8642 --directory site` (usually already running at http://localhost:8642)
 
