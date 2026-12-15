@@ -1,4 +1,4 @@
-/* Schematic Alive — "build it, run it, watch it" engine.
+/* Schematic Alive, Equation Alive, Matter Alive — "build it, run it, watch it" engine (shared kit).
    One engine for every episode. An episode page supplies:
      svg      the drawing (context lines + one <g> per draggable part, drawn at its slot position)
      parts    [{ id, slot, start:[x,y], hint }]   id = <g id> of the part

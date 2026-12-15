@@ -1,7 +1,8 @@
 /* Home page catalog: search, filter by group, sort by release date or name. State lives in the URL
    (?q=&cat=&sort=) so the nav links and shared links open the same view. */
 (() => {
-  const { pages, cats } = JSON.parse(document.getElementById('catalog-data').textContent);
+  const { pages, cats, noun } = JSON.parse(document.getElementById('catalog-data').textContent);
+  const [one, many] = noun || ['machine', 'machines'];     // what a page is on this site
   const grid = document.getElementById('cards'), count = document.getElementById('count');
   const q = document.getElementById('q'), sort = document.getElementById('sort');
   const chips = [...document.querySelectorAll('.chip')];
@@ -43,11 +44,11 @@
         <span class="cat">${esc(cats[p.cat])}</span>
         <b>${esc(p.title)}</b><span class="sub">${esc(p.sub)}</span>
         <span class="meta">${p.t ? fmt.format(p.t) : ''}</span>
-      </a>`).join('') || `<div class="empty" style="grid-column:1/-1">No machine matches “${esc(state.q)}”.<br>
-        <button type="button" id="clear">Show all machines</button></div>`;
+      </a>`).join('') || (!pages.length ? `<div class="empty" style="grid-column:1/-1">The first ${many} are on their way.<br>Subscribe on YouTube to see them first.</div>` : `<div class="empty" style="grid-column:1/-1">No ${one} matches “${esc(state.q)}”.<br>
+        <button type="button" id="clear">Show all ${many}</button></div>`);
     const clear = document.getElementById('clear');
     clear && clear.addEventListener('click', () => { state.q = ''; state.cat = 'all'; q.value = ''; sync(); });
-    count.textContent = list.length === pages.length ? `${pages.length} machines` : `${list.length} of ${pages.length} machines`;
+    count.textContent = list.length === pages.length ? `${pages.length} ${many}` : `${list.length} of ${pages.length} ${many}`;
     chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.cat === state.cat ? 'true' : 'false'));
   }
 
@@ -65,14 +66,14 @@
   sort.addEventListener('change', () => { state.sort = sort.value; sync(); });
   chips.forEach(c => c.addEventListener('click', () => { state.cat = c.dataset.cat; sync(); }));
 
-  // nav links on this page (?cat=…#machines) switch the filter without a reload
-  document.querySelectorAll('.glass-nav a[href*="#machines"]').forEach(a => a.addEventListener('click', e => {
+  // nav links on this page (?cat=…#<anchor>) switch the filter without a reload
+  document.querySelectorAll('.glass-nav a[href*="#' + many + '"]').forEach(a => a.addEventListener('click', e => {
     const u = new URL(a.href, location.href);
     if (u.pathname !== location.pathname) return;
     e.preventDefault();
     state.cat = cats[u.searchParams.get('cat')] ? u.searchParams.get('cat') : 'all';
     sync();
-    document.getElementById('machines').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(many).scrollIntoView({ behavior: 'smooth' });
   }));
 
   render();

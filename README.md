@@ -5,7 +5,8 @@ Each page: the machine's parts lie in a tray, the visitor drags them into dashed
 - Engine (shared, do not edit when making a page): `assets/engine.js`, `assets/style.css`
 - Reference pages to copy: `brakes/index.html` (sliding parts, fluid, gauge) and `steering/index.html` (rotating parts, linkage solved per frame, turn-it-yourself interaction)
 - Home page (`index.html`), the glass nav on every page, `sitemap.xml` and `robots.txt` are all written by `python3 build_index.py`. Don't edit them by hand.
-  - New page: add its slug to `CATEGORY` (filter group; unknown slugs fall under Other) and its YouTube ID with the Studio publish time (GMT+6) to `RELEASES` in `build_index.py`. A new filter group goes in `CATEGORIES`.
+  - New page: add its slug to `CATEGORY` (filter group; unknown slugs fall under Other) and its YouTube ID with the Studio publish time (GMT+6) to `RELEASES` in `site_data.py`. A new filter group goes in `CATEGORIES`. Site name, domain, channel and home-page text are in `C` there too.
+  - `build_index.py` and the assets except `hero.js` are a shared kit, identical on the Equation Alive and Matter Alive sites (`../../equationAlive/site`, `../../matterAlive/site`): copy a changed kit file to both and rebuild them.
   - Videos with a future date show "Coming <date>" on their card until that time passes; no rebuild needed.
   - The hero (exploded car) is drawn in `hero_svg.py`; each part's `data-x/data-y` is how far it flies apart, and its link is its chapter page. Animation: `assets/hero.js`. Search, filter and sort: `assets/catalog.js`. Styles: `assets/home.css`.
   - Every page gets "Build it for me" (parts go in one at a time, each with its `hint` as the caption, so write hints that teach) and "Pull it apart" (back to the tray) from `assets/engine.js`; nothing to add per page.
