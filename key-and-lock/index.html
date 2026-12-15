@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a Key and Lock Work: build a pin tumbler lock, run it | Schematic Alive</title>
 <meta name="description" content="Put a pin tumbler lock together, press Run and watch how a lock knows it's your key: springs, driver pins, key pins, the plug, the shear line and the bolt. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .shear { fill: none; stroke: var(--gray-1); stroke-width: 2; stroke-dasharray: 8 7; }
@@ -133,7 +133,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -205,12 +205,12 @@
     builtViewBox: '0 40 1000 640',
     video: { id: 'VYDLCWLdvbY', start: 13.7, end: 50.9, poster: 'poster.jpg' },
     parts: [
-      { id: 'key',      start: [330, 740],  hint: 'The key slides into the slot in the plug, from the front.' },
-      { id: 'plug',     start: [770, 730],  hint: 'The plug sits in the hole at the bottom of the lock body.' },
-      { id: 'springs',  start: [190, 1060], hint: 'Springs sit at the very top of each pin hole.' },
-      { id: 'drivers',  start: [470, 935],  hint: 'The top halves of the pins sit under the springs.' },
-      { id: 'keypins',  start: [470, 975],  hint: 'The bottom halves of the pins sit in the plug, on the key.' },
-      { id: 'bolt',     start: [730, 1040],  hint: 'The bolt slides into the door frame, under the front view.' },
+      { id: 'key', name: 'Key',      start: [330, 740],  hint: 'The key slides into the slot in the plug, from the front.' },
+      { id: 'plug', name: 'Plug',     start: [770, 730],  hint: 'The plug sits in the hole at the bottom of the lock body.' },
+      { id: 'springs', name: 'Springs',  start: [190, 1060], hint: 'Springs sit at the very top of each pin hole.' },
+      { id: 'drivers', name: 'Driver pins',  start: [470, 935],  hint: 'The top halves of the pins sit under the springs.' },
+      { id: 'keypins', name: 'Key pins',  start: [470, 975],  hint: 'The bottom halves of the pins sit in the plug, on the key.' },
+      { id: 'bolt', name: 'Bolt',     start: [730, 1040],  hint: 'The bolt slides into the door frame, under the front view.' },
     ],
     slots: {
       plug:    { x: 600, y: 300, accepts: ['plug'] },

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a Microphone ADC Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put a microphone together, press Run and watch your voice turn into numbers: diaphragm, back plate, voltage, preamp, sampling, levels and bits. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .trace { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
@@ -150,7 +150,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -217,11 +217,11 @@
     builtViewBox: '0 60 1000 600',
     video: { id: 'lshbeR0ziwM', start: 9.97, end: 49.0, poster: 'poster.jpg' },
     parts: [
-      { id: 'capsule',   start: [130, 890], hint: 'The capsule housing goes at the top left, its open side facing the sound.' },
-      { id: 'diaphragm', start: [260, 880], hint: 'The diaphragm is stretched across the open front of the capsule.' },
-      { id: 'backplate', start: [330, 880], hint: 'The metal back plate sits right behind the diaphragm, inside the capsule.' },
-      { id: 'preamp',    start: [500, 840], hint: 'The preamp sits at the end of the signal wire from the capsule.' },
-      { id: 'adc',       start: [700, 890], hint: 'The ADC chip takes in the measured steps and sends out the bits.' },
+      { id: 'capsule', name: 'Capsule',   start: [130, 890], hint: 'The capsule housing goes at the top left, its open side facing the sound.' },
+      { id: 'diaphragm', name: 'Diaphragm', start: [260, 880], hint: 'The diaphragm is stretched across the open front of the capsule.' },
+      { id: 'backplate', name: 'Back plate', start: [330, 880], hint: 'The metal back plate sits right behind the diaphragm, inside the capsule.' },
+      { id: 'preamp', name: 'Preamp',    start: [500, 840], hint: 'The preamp sits at the end of the signal wire from the capsule.' },
+      { id: 'adc', name: 'ADC chip',       start: [700, 890], hint: 'The ADC chip takes in the measured steps and sends out the bits.' },
     ],
     slots: {
       capsule:   { x: 190, y: 210, accepts: ['capsule'] },

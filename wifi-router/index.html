@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a Wi-Fi Router Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put a Wi-Fi router together, press Run and watch how the internet reaches your phone with no wire: the cable, packets, the processor and its memory, the radio chip and the antennas. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wire { fill: none; stroke: var(--gray-1); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
@@ -177,7 +177,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -207,12 +207,12 @@
     builtViewBox: '0 40 1000 630',
     video: { id: 'uxI_NFOhIMc', start: 9.6, end: 52.4, poster: 'poster.jpg' },
     parts: [
-      { id: 'cable',     start: [100, 840], hint: 'The internet cable plugs into the WAN port on the back edge.' },
-      { id: 'memory',    start: [230, 820], hint: 'The memory chip sits beside the processor.' },
-      { id: 'processor', start: [400, 830], hint: 'The processor is the big chip in the middle of the board.' },
-      { id: 'radio',     start: [570, 830], hint: 'The 5 GHz radio chip sits under its shield, near the right-hand antennas.' },
-      { id: 'antennas',  start: [720, 880], hint: 'The two antennas stand on the back corner, wired to the radio chip.' },
-      { id: 'phone',     start: [890, 880], hint: 'The phone lies on the desk, to the right of the router.' },
+      { id: 'cable', name: 'Internet cable',     start: [100, 840], hint: 'The internet cable plugs into the WAN port on the back edge.' },
+      { id: 'memory', name: 'Memory chip',    start: [230, 820], hint: 'The memory chip sits beside the processor.' },
+      { id: 'processor', name: 'Processor', start: [400, 830], hint: 'The processor is the big chip in the middle of the board.' },
+      { id: 'radio', name: '5 GHz radio chip',     start: [570, 830], hint: 'The 5 GHz radio chip sits under its shield, near the right-hand antennas.' },
+      { id: 'antennas', name: 'Antennas',  start: [720, 880], hint: 'The two antennas stand on the back corner, wired to the radio chip.' },
+      { id: 'phone', name: 'Phone',     start: [890, 880], hint: 'The phone lies on the desk, to the right of the router.' },
     ],
     slots: {
       cable:     { x: 140, y: 615, accepts: ['cable'] },

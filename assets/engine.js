@@ -59,6 +59,27 @@
     });
     const ghostOf = (slot) => ghostLayer.querySelector(`[data-slot="${slot}"]`);
 
+    // ---- part names: a small label follows the pointer while hovering or dragging a part
+    const tip = document.createElement('div');
+    tip.className = 'part-tip'; tip.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(tip);
+    const nameOf = (p) => p.name || p.id.replace(/[A-Z]$/, '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
+    let tipPart = null;
+    function showTip(p, e) {
+      tipPart = p; tip.textContent = nameOf(p);
+      tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px';
+      tip.classList.add('on');
+      tip.classList.toggle('flip', e.clientX + 24 + tip.offsetWidth > window.innerWidth - 8);
+    }
+    function hideTip() { tipPart = null; tip.classList.remove('on'); }
+    parts.forEach((p) => {
+      p.el.setAttribute('aria-label', nameOf(p));
+      p.el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') showTip(p, e); });
+      p.el.addEventListener('pointermove', (e) => { if (tipPart === p) showTip(p, e); });
+      p.el.addEventListener('pointerleave', () => { if (!drag && tipPart === p) hideTip(); });
+    });
+    window.addEventListener('scroll', hideTip, { passive: true });
+
     function setPos(p, x, y, mirror) {
       p.pos = [x, y];
       p.el.setAttribute('transform', `translate(${x} ${y})${mirror ? ' scale(-1 1)' : ''}`);
@@ -77,6 +98,7 @@
         e.preventDefault();
         const q = svgPoint(e);
         drag = { p, dx: q.x - p.pos[0], dy: q.y - p.pos[1] };
+        showTip(p, e);
         p.el.classList.add('dragging');
         p.el.parentNode.appendChild(p.el);          // on top of its layer
         svg.setPointerCapture?.(e.pointerId);
@@ -86,6 +108,7 @@
       if (!drag) return;
       const q = svgPoint(e);
       setPos(drag.p, q.x - drag.dx, q.y - drag.dy);
+      showTip(drag.p, e);
       // light up the outline it would snap to
       ghostLayer.querySelectorAll('.ghost').forEach((g) => g.style.opacity = '');
       const s = nearestSlot(drag.p, true);
@@ -94,6 +117,7 @@
     const endDrag = () => {
       if (!drag) return;
       const p = drag.p; drag = null;
+      hideTip();
       p.el.classList.remove('dragging');
       ghostLayer.querySelectorAll('.ghost').forEach((g) => g.style.opacity = '');
       const ok = nearestSlot(p, true);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a Car Works, All Together: build it, run it | Schematic Alive</title>
 <meta name="description" content="Drop a car's six systems into place: engine, gearbox, differential, brakes, steering and suspension. Press Run, the body lands on top and the car drives away. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .coil-out { fill: none; stroke: #000; stroke-width: 7; stroke-linecap: round; }
@@ -173,7 +173,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -209,12 +209,12 @@
     builtViewBox: '0 150 1000 480',
     video: { id: 'RuxpD23HR1I', start: 0.27, end: 30.3, poster: 'poster.jpg' },
     parts: [
-      { id: 'engine',   start: [150, 820],  hint: 'The engine goes at the front, between the front wheels.' },
-      { id: 'gearbox',  start: [370, 800],  hint: 'The gearbox bolts to the back of the engine.' },
-      { id: 'diff',     start: [560, 860],  hint: 'The differential sits on the rear axle; its driveshaft runs forward to the gearbox.' },
-      { id: 'brake',    start: [880, 790],  hint: 'The brake disc sits on the front wheel hub.' },
-      { id: 'steering', start: [290, 890],  hint: 'The steering wheel is in front of the driver; its column runs down to the front axle.' },
-      { id: 'strut',    start: [880, 1050], hint: 'The spring and shock absorber stand above the front wheel.' },
+      { id: 'engine', name: 'Engine',   start: [150, 820],  hint: 'The engine goes at the front, between the front wheels.' },
+      { id: 'gearbox', name: 'Gearbox',  start: [370, 800],  hint: 'The gearbox bolts to the back of the engine.' },
+      { id: 'diff', name: 'Differential',     start: [560, 860],  hint: 'The differential sits on the rear axle; its driveshaft runs forward to the gearbox.' },
+      { id: 'brake', name: 'Brake disc',    start: [880, 790],  hint: 'The brake disc sits on the front wheel hub.' },
+      { id: 'steering', name: 'Steering wheel', start: [290, 890],  hint: 'The steering wheel is in front of the driver; its column runs down to the front axle.' },
+      { id: 'strut', name: 'Spring and shock absorber',    start: [880, 1050], hint: 'The spring and shock absorber stand above the front wheel.' },
     ],
     slots: {
       engine:   { x: 685, y: 452, accepts: ['engine'] },

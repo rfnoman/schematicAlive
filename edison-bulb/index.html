@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How an Edison Bulb Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put an Edison light bulb together, flip the switch and watch how a thin tungsten wire makes light: the circuit, the filament, shaking atoms, the gas that stops it burning, and why most of the power becomes heat. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wire { fill: none; stroke: var(--gray-1); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
@@ -172,7 +172,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -228,11 +228,11 @@
     builtViewBox: '0 40 1000 620',
     video: { id: 'DTzMLEpZgF8', start: 11.4, end: 57.5, poster: 'poster.jpg' },
     parts: [
-      { id: 'glass',    start: [210, 885], hint: 'The glass bulb goes over the filament, its neck in the socket.' },
-      { id: 'filament', start: [700, 765], hint: 'The thin coiled filament hangs at the top, between the two lead wires.' },
-      { id: 'stem',     start: [450, 905], hint: 'The glass stem with the lead wires stands in the neck of the bulb.' },
-      { id: 'base',     start: [620, 930], hint: 'The screw base sits in the lamp socket.' },
-      { id: 'lever',    start: [850, 930], hint: 'The switch lever goes in the switch box, beside the socket.' },
+      { id: 'glass', name: 'Glass bulb',    start: [210, 885], hint: 'The glass bulb goes over the filament, its neck in the socket.' },
+      { id: 'filament', name: 'Filament', start: [700, 765], hint: 'The thin coiled filament hangs at the top, between the two lead wires.' },
+      { id: 'stem', name: 'Glass stem',     start: [450, 905], hint: 'The glass stem with the lead wires stands in the neck of the bulb.' },
+      { id: 'base', name: 'Screw base',     start: [620, 930], hint: 'The screw base sits in the lamp socket.' },
+      { id: 'lever', name: 'Switch',    start: [850, 930], hint: 'The switch lever goes in the switch box, beside the socket.' },
     ],
     slots: {
       glass:    { x: 500, y: 280, accepts: ['glass'] },

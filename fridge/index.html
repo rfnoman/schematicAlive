@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a Fridge Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put a fridge together, press Run and see how it carries heat out of the box: freezer box, compressor piston, the grid on the back, the thin capillary tube and the thermostat. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wisp { fill: none; stroke: var(--gray-2); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 70 12 24 12; opacity: .8; transition: stroke .3s; }
@@ -202,7 +202,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -239,12 +239,12 @@
     builtViewBox: '0 30 1000 655',
     video: { id: 'k892FEHaDZ8', start: 8.9, end: 49.2, poster: 'poster.jpg' },
     parts: [
-      { id: 'cond',   start: [110, 905], hint: 'The grid of tube and wires stands on the back of the fridge.' },
-      { id: 'evap',   start: [400, 805], hint: 'The freezer box goes at the top, inside the cabinet.' },
-      { id: 'comp',   start: [330, 985], hint: 'The compressor sits low at the back, in the corner under the cabinet.' },
-      { id: 'piston', start: [520, 985], hint: 'The piston slides in the cylinder of the cut-open compressor, on the right.' },
-      { id: 'thermo', start: [690, 985], hint: 'The thermostat sits inside the cabinet, under the freezer box at the front.' },
-      { id: 'cap',    start: [880, 880], hint: 'The thin coiled tube runs up the back, beside the gas pipe.' },
+      { id: 'cond', name: 'Condenser coil',   start: [110, 905], hint: 'The grid of tube and wires stands on the back of the fridge.' },
+      { id: 'evap', name: 'Freezer box (evaporator)',   start: [400, 805], hint: 'The freezer box goes at the top, inside the cabinet.' },
+      { id: 'comp', name: 'Compressor',   start: [330, 985], hint: 'The compressor sits low at the back, in the corner under the cabinet.' },
+      { id: 'piston', name: 'Compressor piston', start: [520, 985], hint: 'The piston slides in the cylinder of the cut-open compressor, on the right.' },
+      { id: 'thermo', name: 'Thermostat', start: [690, 985], hint: 'The thermostat sits inside the cabinet, under the freezer box at the front.' },
+      { id: 'cap', name: 'Capillary tube',    start: [880, 880], hint: 'The thin coiled tube runs up the back, beside the gas pipe.' },
     ],
     slots: {
       evap:   { x: 382, y: 150, accepts: ['evap'] },

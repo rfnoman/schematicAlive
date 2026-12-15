@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tesla Roadster’s Launch, Explained: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put the new Tesla Roadster's launch hardware together, press Run and watch how it could reach 0–60 mph in under a second: fans press the tyres down, two motors drive the rear wheels and air nozzles push the car ahead. Independent explainer of Tesla's claims, with the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wisp { fill: none; stroke: var(--gray-2); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 34 22; transition: stroke .3s; }
@@ -160,7 +160,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -213,12 +213,12 @@
     builtViewBox: '0 40 1000 520',
     video: { id: '6oDV2I1EdjM', start: 0.27, end: 166.3, poster: 'poster.jpg' },
     parts: [
-      { id: 'shell',   start: [500, 880],  hint: 'The body sits on the floor, over both wheels.' },
-      { id: 'wheelA',  start: [130, 800],  hint: 'A wheel goes in each wheel arch.' },
-      { id: 'wheelB',  start: [130, 960],  hint: 'A wheel goes in each wheel arch.' },
-      { id: 'fans',    start: [870, 800],  hint: 'The fans sit at the back, under the floor, and blow out behind.' },
-      { id: 'motors',  start: [870, 950],  hint: 'The two motors sit just ahead of the rear wheels and drive them.' },
-      { id: 'nozzles', start: [700, 1020], hint: 'The rear nozzles sit at the very back, pointing backwards.' },
+      { id: 'shell', name: 'Body',   start: [500, 880],  hint: 'The body sits on the floor, over both wheels.' },
+      { id: 'wheelA', name: 'Wheel',  start: [130, 800],  hint: 'A wheel goes in each wheel arch.' },
+      { id: 'wheelB', name: 'Wheel',  start: [130, 960],  hint: 'A wheel goes in each wheel arch.' },
+      { id: 'fans', name: 'Fans',    start: [870, 800],  hint: 'The fans sit at the back, under the floor, and blow out behind.' },
+      { id: 'motors', name: 'Motors',  start: [870, 950],  hint: 'The two motors sit just ahead of the rear wheels and drive them.' },
+      { id: 'nozzles', name: 'Rear nozzles', start: [700, 1020], hint: 'The rear nozzles sit at the very back, pointing backwards.' },
     ],
     slots: {
       front:   { x: 580, y: 452, accepts: ['wheelA', 'wheelB'] },

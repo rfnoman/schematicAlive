@@ -17,7 +17,7 @@ CATEGORY = {
                            "exhaust", "cooling", "oil", "clutch", "gearbox", "differential", "brakes", "steering",
                            "suspension", "car-together", "tesla-wall", "tesla-fly", "tesla-launch")},
     **{s: "household" for s in ("key-and-lock", "edison-bulb", "led-bulb", "air-fryer", "air-cooler",
-                                "air-conditioner", "washing-machine", "fridge", "vacuum-cleaner")},
+                                "air-conditioner", "washing-machine", "fridge", "vacuum-cleaner", "lighter")},
     **{s: "gadgets" for s in ("magsafe-charging", "wifi-router", "wireless-earphones", "headphone-dac",
                               "microphone-adc", "smart-glasses", "foldable-screen", "solid-state-battery",
                               "hearing-aid", "automatic-watch")},
@@ -27,6 +27,7 @@ CATEGORY = {
 # YouTube publish time (GMT+6, the channel's Studio time), read from Studio on 2026-12-15.
 # Same-day uploads keep Studio's order through the minutes.
 RELEASES = {
+    "JO3mDQUjP7U": "2026-12-28T23:00",
     "XNH3dTPAqxg": "2026-11-25T12:00", "LcvqI1PM55Y": "2026-11-25T12:01", "52zkXxgZg5w": "2026-11-25T12:02",
     "lshbeR0ziwM": "2026-11-25T12:03", "P5QlsvrbyXA": "2026-11-25T12:04", "BVDiNkK-3Sg": "2026-11-25T12:05",
     "wvN5kBEjQw8": "2026-11-25T12:06", "bb9Uu0xazXI": "2026-11-25T12:07", "gQGakfsYLQ0": "2026-11-26T12:00",

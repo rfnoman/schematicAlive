@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a Car Works: build the drivetrain, run it | Schematic Alive</title>
 <meta name="description" content="Put a car's main systems together, engine, gearbox, propshaft, differential and wheels, press Run and follow the power from the engine to the road. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <script type="application/ld+json">
 {
@@ -181,7 +181,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -193,12 +193,12 @@
     builtViewBox: '0 200 1000 440',
     video: { id: 'esHnp5aKzXU', start: 0.3, end: 15.0, poster: 'poster.jpg' },
     parts: [
-      { id: 'engine',    start: [150, 830],  hint: 'The engine sits at the front, under the bonnet, behind the radiator.' },
-      { id: 'wheelA',    start: [380, 820],  hint: 'A wheel goes under each wheel arch.' },
-      { id: 'gearbox',   start: [600, 840],  hint: 'The gearbox bolts onto the back of the engine.' },
-      { id: 'diff',      start: [860, 820],  hint: 'The differential sits between the rear wheels, at the back axle.' },
-      { id: 'propshaft', start: [240, 990],  hint: 'The propshaft runs from the gearbox back to the differential.' },
-      { id: 'wheelB',    start: [700, 990],  hint: 'A wheel goes under each wheel arch.' },
+      { id: 'engine', name: 'Engine',    start: [150, 830],  hint: 'The engine sits at the front, under the bonnet, behind the radiator.' },
+      { id: 'wheelA', name: 'Wheel',    start: [380, 820],  hint: 'A wheel goes under each wheel arch.' },
+      { id: 'gearbox', name: 'Gearbox',   start: [600, 840],  hint: 'The gearbox bolts onto the back of the engine.' },
+      { id: 'diff', name: 'Differential',      start: [860, 820],  hint: 'The differential sits between the rear wheels, at the back axle.' },
+      { id: 'propshaft', name: 'Propshaft', start: [240, 990],  hint: 'The propshaft runs from the gearbox back to the differential.' },
+      { id: 'wheelB', name: 'Wheel',    start: [700, 990],  hint: 'A wheel goes under each wheel arch.' },
     ],
     slots: {
       wheelR:    { x: 230, y: 538, accepts: ['wheelA', 'wheelB'] },

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How an Air Fryer Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put an air fryer together, press Run and watch how hot, fast, dry air makes fries crispy: heating coil, fan, star-shaped pan, mesh basket, thermostat and vent. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wisp { fill: none; stroke: var(--gray-2); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 46 22; transition: stroke .3s; }
@@ -215,7 +215,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -271,12 +271,12 @@
     builtViewBox: '0 40 1000 620',
     video: { id: 'LcvqI1PM55Y', start: 9.0, end: 53.2, poster: 'poster.jpg' },
     parts: [
-      { id: 'drawer',  start: [260, 900], hint: 'The drawer slides into the bottom of the fryer, handle at the front.' },
-      { id: 'motor',   start: [615, 752], hint: 'The motor sits at the very top, above the fan.' },
-      { id: 'fan',     start: [850, 732], hint: 'The fan sits right above the heating coil, on the motor shaft.' },
-      { id: 'element', start: [812, 792], hint: 'The heating coil sits at the top of the cooking chamber, just above the basket.' },
-      { id: 'basket',  start: [800, 945], hint: 'The mesh basket with the fries sits inside the drawer.' },
-      { id: 'sensor',  start: [600, 1000], hint: 'The thermostat probe hangs into the hot air, beside the coil.' },
+      { id: 'drawer', name: 'Drawer',  start: [260, 900], hint: 'The drawer slides into the bottom of the fryer, handle at the front.' },
+      { id: 'motor', name: 'Motor',   start: [615, 752], hint: 'The motor sits at the very top, above the fan.' },
+      { id: 'fan', name: 'Fan',     start: [850, 732], hint: 'The fan sits right above the heating coil, on the motor shaft.' },
+      { id: 'element', name: 'Heating coil', start: [812, 792], hint: 'The heating coil sits at the top of the cooking chamber, just above the basket.' },
+      { id: 'basket', name: 'Basket',  start: [800, 945], hint: 'The mesh basket with the fries sits inside the drawer.' },
+      { id: 'sensor', name: 'Thermostat probe',  start: [600, 1000], hint: 'The thermostat probe hangs into the hot air, beside the coil.' },
     ],
     slots: {
       drawer:  { x: 500, y: 450, accepts: ['drawer'] },

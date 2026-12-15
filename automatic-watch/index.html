@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How an Automatic Watch Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put an automatic watch movement together, press Run and see how it runs without a battery: rotor, mainspring barrel, gear train, escape wheel, pallet fork and balance wheel. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .spring { fill: none; stroke: #000; stroke-width: 1.6; transition: stroke .3s; }
@@ -154,7 +154,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -300,12 +300,12 @@
     builtViewBox: '0 25 1000 660',
     video: { id: 'XNH3dTPAqxg', start: 7.9, end: 49.4, poster: 'poster.jpg' },
     parts: [
-      { id: 'rotor',   start: [290, 752], hint: 'The rotor pivots on the centre of the movement and swings over it.' },
-      { id: 'barrel',  start: [680, 810], hint: 'The barrel, with the spring inside, is the big wheel at the upper left.' },
-      { id: 'train',   start: [600, 978], hint: 'The gear train turns round the centre of the movement.' },
-      { id: 'escape',  start: [880, 760], hint: 'The escape wheel is the small wheel with hooked teeth, at the end of the gear train.' },
-      { id: 'fork',    start: [880, 905], hint: 'The fork sits between the escape wheel and the balance wheel.' },
-      { id: 'balance', start: [920, 1010], hint: 'The balance wheel sits at the lower right, at the end of the fork.' },
+      { id: 'rotor', name: 'Rotor',   start: [290, 752], hint: 'The rotor pivots on the centre of the movement and swings over it.' },
+      { id: 'barrel', name: 'Mainspring barrel',  start: [680, 810], hint: 'The barrel, with the spring inside, is the big wheel at the upper left.' },
+      { id: 'train', name: 'Gear train',   start: [600, 978], hint: 'The gear train turns round the centre of the movement.' },
+      { id: 'escape', name: 'Escape wheel',  start: [880, 760], hint: 'The escape wheel is the small wheel with hooked teeth, at the end of the gear train.' },
+      { id: 'fork', name: 'Pallet fork',    start: [880, 905], hint: 'The fork sits between the escape wheel and the balance wheel.' },
+      { id: 'balance', name: 'Balance wheel', start: [920, 1010], hint: 'The balance wheel sits at the lower right, at the end of the fork.' },
     ],
     slots: {
       barrel:  { x: BAR[0], y: BAR[1], accepts: ['barrel'] },

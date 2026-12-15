@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a Washing Machine Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put a front-loading washing machine together, press Run and watch it fill, wash, drain and spin: inlet valve, soap drawer, drum and paddles, belt drive and drain pump. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .spr { fill: none; stroke: #000; stroke-width: 2.4; stroke-linejoin: round; transition: stroke .3s; }
@@ -209,7 +209,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -268,12 +268,12 @@
     builtViewBox: '0 25 1000 650',
     video: { id: 'P5QlsvrbyXA', start: 10.4, end: 52.6, poster: 'poster.jpg' },
     parts: [
-      { id: 'drum',    start: [210, 905], hint: 'The drum hangs in the middle of the tub, inside the cabinet.' },
-      { id: 'dpulley', start: [500, 860], hint: 'The big pulley is bolted to the back of the drum: look at the back view on the right.' },
-      { id: 'motor',   start: [730, 815], hint: 'The motor hangs under the tub: in the back view it sits below the big pulley.' },
-      { id: 'valve',   start: [890, 815], hint: 'The inlet valve sits at the top at the back, where the tap hose comes in.' },
-      { id: 'drawer',  start: [500, 1030], hint: 'The soap drawer slides in at the top left.' },
-      { id: 'pump',    start: [730, 990], hint: 'The drain pump sits at the bottom, under the tub.' },
+      { id: 'drum', name: 'Drum',    start: [210, 905], hint: 'The drum hangs in the middle of the tub, inside the cabinet.' },
+      { id: 'dpulley', name: 'Drum pulley', start: [500, 860], hint: 'The big pulley is bolted to the back of the drum: look at the back view on the right.' },
+      { id: 'motor', name: 'Motor',   start: [730, 815], hint: 'The motor hangs under the tub: in the back view it sits below the big pulley.' },
+      { id: 'valve', name: 'Inlet valve',   start: [890, 815], hint: 'The inlet valve sits at the top at the back, where the tap hose comes in.' },
+      { id: 'drawer', name: 'Soap drawer',  start: [500, 1030], hint: 'The soap drawer slides in at the top left.' },
+      { id: 'pump', name: 'Drain pump',    start: [730, 990], hint: 'The drain pump sits at the bottom, under the tub.' },
     ],
     slots: {
       drum:    { x: CX, y: CY, accepts: ['drum'] },

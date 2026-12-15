@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a Headphone DAC Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put the inside of a pair of headphones together, press Run and watch numbers turn into sound: bits, the DAC chip, voltage steps, the filter, the amplifier and the speaker's coil, magnet and cone. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .trace { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
@@ -172,7 +172,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -247,12 +247,12 @@
     builtViewBox: '0 50 1000 610',
     video: { id: '52zkXxgZg5w', start: 9.57, end: 52.9, poster: 'poster.jpg' },
     parts: [
-      { id: 'dac',    start: [130, 820], hint: 'The DAC chip is where the ones and zeros arrive, at the start of the chain.' },
-      { id: 'filter', start: [300, 800], hint: 'The filter (a resistor and a capacitor) comes right after the voltage steps.' },
-      { id: 'amp',    start: [470, 800], hint: 'The amplifier comes after the filter, just before the wire to the speaker.' },
-      { id: 'magnet', start: [150, 985], hint: 'The magnet sits at the back of the speaker.' },
-      { id: 'coil',   start: [400, 980], hint: 'The voice coil sits in the narrow gap of the magnet.' },
-      { id: 'cone',   start: [770, 900], hint: 'The cone fixes to the front of the voice coil and opens out to the rim.' },
+      { id: 'dac', name: 'DAC chip',    start: [130, 820], hint: 'The DAC chip is where the ones and zeros arrive, at the start of the chain.' },
+      { id: 'filter', name: 'Filter', start: [300, 800], hint: 'The filter (a resistor and a capacitor) comes right after the voltage steps.' },
+      { id: 'amp', name: 'Amplifier',    start: [470, 800], hint: 'The amplifier comes after the filter, just before the wire to the speaker.' },
+      { id: 'magnet', name: 'Magnet', start: [150, 985], hint: 'The magnet sits at the back of the speaker.' },
+      { id: 'coil', name: 'Voice coil',   start: [400, 980], hint: 'The voice coil sits in the narrow gap of the magnet.' },
+      { id: 'cone', name: 'Speaker cone',   start: [770, 900], hint: 'The cone fixes to the front of the voice coil and opens out to the rim.' },
     ],
     slots: {
       dac:    { x: 232, y: 150, accepts: ['dac'] },

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Wireless Earphones Work: build one, run it | Schematic Alive</title>
 <meta name="description" content="Put a wireless earphone together, press Run and watch how the sound gets in with no wire: the antenna, the chip and battery, a coil next to a magnet, the thin sheet that shakes the air, and the charging contacts. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wire { fill: none; stroke: var(--gray-1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -174,7 +174,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -195,12 +195,12 @@
     builtViewBox: '20 40 680 640',
     video: { id: 'gQGakfsYLQ0', start: 9.9, end: 54.0, poster: 'poster.jpg' },
     parts: [
-      { id: 'sheet',   start: [130, 860], hint: 'The thin sheet sits at the front of the speaker, facing the ear tip.' },
-      { id: 'coil',    start: [250, 860], hint: 'The coil sits in the narrow gap around the magnet, glued to the sheet.' },
-      { id: 'magnet',  start: [390, 860], hint: 'The magnet and its steel cup sit at the back of the speaker.' },
-      { id: 'chip',    start: [530, 860], hint: 'The chip board stands at the back of the head, beside the speaker.' },
-      { id: 'battery', start: [660, 880], hint: 'The long battery fills the stem.' },
-      { id: 'antenna', start: [850, 880], hint: 'The thin antenna runs along the back wall of the stem.' },
+      { id: 'sheet', name: 'Speaker sheet',   start: [130, 860], hint: 'The thin sheet sits at the front of the speaker, facing the ear tip.' },
+      { id: 'coil', name: 'Voice coil',    start: [250, 860], hint: 'The coil sits in the narrow gap around the magnet, glued to the sheet.' },
+      { id: 'magnet', name: 'Magnet',  start: [390, 860], hint: 'The magnet and its steel cup sit at the back of the speaker.' },
+      { id: 'chip', name: 'Chip board',    start: [530, 860], hint: 'The chip board stands at the back of the head, beside the speaker.' },
+      { id: 'battery', name: 'Battery', start: [660, 880], hint: 'The long battery fills the stem.' },
+      { id: 'antenna', name: 'Antenna', start: [850, 880], hint: 'The thin antenna runs along the back wall of the stem.' },
     ],
     slots: {
       sheet:   { x: 250, y: 210, accepts: ['sheet'] },

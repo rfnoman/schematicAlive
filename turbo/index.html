@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a Turbocharger Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put a car turbocharger together, press Run and watch how a small engine makes big power: exhaust spins the turbine, a shaft spins the compressor, the intercooler cools the air. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .pipe.big { stroke-width: 26; }
@@ -157,7 +157,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -191,11 +191,11 @@
     builtViewBox: '0 15 1000 680',
     video: { id: 'FVouknnaCeE', start: 5.27, end: 31.2, poster: 'poster.jpg' },
     parts: [
-      { id: 'intercooler', start: [190, 885], hint: 'The intercooler sits at the front of the car, between the turbo and the engine’s air pipe.' },
-      { id: 'shaft',       start: [480, 770], hint: 'The shaft runs through the middle of the turbo, joining its two wheels.' },
-      { id: 'turbine',     start: [400, 960], hint: 'The turbine wheel sits in the exhaust side of the turbo, next to the engine.' },
-      { id: 'compressor',  start: [580, 960], hint: 'The compressor wheel sits on the air side, where fresh air comes in.' },
-      { id: 'piston',      start: [820, 900], hint: 'The piston goes inside the engine’s cylinder.' },
+      { id: 'intercooler', name: 'Intercooler', start: [190, 885], hint: 'The intercooler sits at the front of the car, between the turbo and the engine’s air pipe.' },
+      { id: 'shaft', name: 'Turbo shaft',       start: [480, 770], hint: 'The shaft runs through the middle of the turbo, joining its two wheels.' },
+      { id: 'turbine', name: 'Turbine wheel',     start: [400, 960], hint: 'The turbine wheel sits in the exhaust side of the turbo, next to the engine.' },
+      { id: 'compressor', name: 'Compressor wheel',  start: [580, 960], hint: 'The compressor wheel sits on the air side, where fresh air comes in.' },
+      { id: 'piston', name: 'Piston',      start: [820, 900], hint: 'The piston goes inside the engine’s cylinder.' },
     ],
     slots: {
       shaft:       { x: 510, y: 130, accepts: ['shaft'] },

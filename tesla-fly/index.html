@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the Tesla Roadster Flies on Air: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put the new Tesla Roadster's air thrusters together, press Run and watch how it could flip, land softly and hop over cars: two tanks of squeezed air, valves, pipes and nozzles. Independent explainer of Tesla's claims, with the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .plume { fill: var(--gray-2); stroke: none; opacity: .85; }
@@ -181,7 +181,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -236,12 +236,12 @@
     builtViewBox: '0 36 1000 630',
     video: { id: 'oqTDSPbD0T0', start: 0.27, end: 161.3, poster: 'poster.jpg' },
     parts: [
-      { id: 'tankA',   start: [110, 800], hint: 'The two air tanks sit inside the car, side by side behind the seats.' },
-      { id: 'tankB',   start: [210, 800], hint: 'The two air tanks sit inside the car, side by side behind the seats.' },
-      { id: 'valve',   start: [340, 800], hint: 'The valve sits between the tanks, where the pipes start.' },
-      { id: 'rearNoz', start: [600, 800], hint: 'The rear nozzles go across the back of the car, low down.' },
-      { id: 'nozA',    start: [420, 960], hint: 'A down nozzle sits at each corner, under the floor, at the end of a pipe.' },
-      { id: 'nozB',    start: [560, 960], hint: 'A down nozzle sits at each corner, under the floor, at the end of a pipe.' },
+      { id: 'tankA', name: 'Air tank',   start: [110, 800], hint: 'The two air tanks sit inside the car, side by side behind the seats.' },
+      { id: 'tankB', name: 'Air tank',   start: [210, 800], hint: 'The two air tanks sit inside the car, side by side behind the seats.' },
+      { id: 'valve', name: 'Valve',   start: [340, 800], hint: 'The valve sits between the tanks, where the pipes start.' },
+      { id: 'rearNoz', name: 'Rear nozzles', start: [600, 800], hint: 'The rear nozzles go across the back of the car, low down.' },
+      { id: 'nozA', name: 'Down nozzle',    start: [420, 960], hint: 'A down nozzle sits at each corner, under the floor, at the end of a pipe.' },
+      { id: 'nozB', name: 'Down nozzle',    start: [560, 960], hint: 'A down nozzle sits at each corner, under the floor, at the end of a pipe.' },
     ],
     slots: {
       tankL: { x: 438, y: 518, accepts: ['tankA', 'tankB'] },

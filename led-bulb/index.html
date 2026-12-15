@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How an LED Bulb Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put an LED bulb together, flip the switch and watch where its light comes from: the driver, the ring of LED chips, electrons falling into holes, the yellow coating and the cooling fins. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wire { fill: none; stroke: var(--gray-1); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
@@ -215,7 +215,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -263,12 +263,12 @@
     builtViewBox: '0 40 1000 620',
     video: { id: 'Zc_oEjiVLF8', start: 12.1, end: 58.9, poster: 'poster.jpg' },
     parts: [
-      { id: 'dome',   start: [160, 920], hint: 'The frosted dome sits on top, over the LED board.' },
-      { id: 'board',  start: [440, 775], hint: 'The LED board sits on top of the metal housing, under the dome.' },
-      { id: 'sink',   start: [440, 930], hint: 'The finned metal housing sits on the screw base.' },
-      { id: 'driver', start: [680, 900], hint: 'The driver board stands inside the housing.' },
-      { id: 'base',   start: [830, 950], hint: 'The screw base goes into the lamp socket.' },
-      { id: 'lever',  start: [830, 790], hint: 'The switch lever goes in the switch box, beside the socket.' },
+      { id: 'dome', name: 'Dome',   start: [160, 920], hint: 'The frosted dome sits on top, over the LED board.' },
+      { id: 'board', name: 'LED board',  start: [440, 775], hint: 'The LED board sits on top of the metal housing, under the dome.' },
+      { id: 'sink', name: 'Heat sink',   start: [440, 930], hint: 'The finned metal housing sits on the screw base.' },
+      { id: 'driver', name: 'Driver board', start: [680, 900], hint: 'The driver board stands inside the housing.' },
+      { id: 'base', name: 'Screw base',   start: [830, 950], hint: 'The screw base goes into the lamp socket.' },
+      { id: 'lever', name: 'Switch',  start: [830, 790], hint: 'The switch lever goes in the switch box, beside the socket.' },
     ],
     slots: {
       dome:   { x: 400, y: 150, accepts: ['dome'] },

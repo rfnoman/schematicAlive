@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a Rocket Engine Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put a rocket engine together, press Run and watch it work: propellant from the tanks, a turbine driving two pumps, kerosene cooling the walls, the injector, the narrow throat and the bell that pushes the rocket up. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <script type="application/ld+json">
 {
@@ -156,7 +156,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -231,12 +231,12 @@
     builtViewBox: '0 30 1000 640',
     video: { id: 'HIrrNAzf0Cs', start: 15.3, end: 56.0, poster: 'poster.jpg' },
     parts: [
-      { id: 'injector', start: [130, 1000], hint: 'The injector sits on top of the chamber, under the gimbal.' },
-      { id: 'pumps',    start: [250, 800], hint: 'The two pumps sit on the shaft, under the tanks.' },
-      { id: 'gasgen',   start: [295, 990], hint: 'The small burner sits beside the turbine, at the end of its feed lines.' },
-      { id: 'turbine',  start: [390, 1000], hint: 'The turbine goes under the two pumps; its shaft drives them.' },
-      { id: 'chamber',  start: [560, 840], hint: 'The chamber hangs under the injector and narrows to the throat.' },
-      { id: 'nozzle',   start: [840, 880], hint: 'The bell widens out under the throat.' },
+      { id: 'injector', name: 'Injector', start: [130, 1000], hint: 'The injector sits on top of the chamber, under the gimbal.' },
+      { id: 'pumps', name: 'Fuel and oxygen pumps',    start: [250, 800], hint: 'The two pumps sit on the shaft, under the tanks.' },
+      { id: 'gasgen', name: 'Gas generator',   start: [295, 990], hint: 'The small burner sits beside the turbine, at the end of its feed lines.' },
+      { id: 'turbine', name: 'Turbine',  start: [390, 1000], hint: 'The turbine goes under the two pumps; its shaft drives them.' },
+      { id: 'chamber', name: 'Combustion chamber',  start: [560, 840], hint: 'The chamber hangs under the injector and narrows to the throat.' },
+      { id: 'nozzle', name: 'Nozzle bell',   start: [840, 880], hint: 'The bell widens out under the throat.' },
     ],
     slots: {
       injector: { x: AX, y: 145, accepts: ['injector'] },

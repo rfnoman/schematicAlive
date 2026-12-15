@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How MagSafe Charging Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put a magnetic phone charger together, press Run and watch how power jumps a gap with no plug: magnets, the handshake, two coils, a flipping magnetic field, the rectifier chip and the battery. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wire { fill: none; stroke: var(--gray-1); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
@@ -168,7 +168,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -217,11 +217,11 @@
     builtViewBox: '0 40 1000 460',
     video: { id: 'gJmNobIluU8', start: 11.4, end: 57.3, poster: 'poster.jpg' },
     parts: [
-      { id: 'battery', start: [240, 770], hint: 'The battery fills the top of the phone, under the screen.' },
-      { id: 'chip',    start: [520, 770], hint: 'The rectifier chip sits in the phone, between the coil and the battery.' },
-      { id: 'pcoil',   start: [760, 790], hint: 'The phone’s coil lies flat on the back of the phone, inside the magnet ring.' },
-      { id: 'magnets', start: [250, 900], hint: 'The phone’s ring of magnets goes around its coil, at the back.' },
-      { id: 'charger', start: [700, 940], hint: 'The charger goes under the phone, coil under coil.' },
+      { id: 'battery', name: 'Battery', start: [240, 770], hint: 'The battery fills the top of the phone, under the screen.' },
+      { id: 'chip', name: 'Rectifier chip',    start: [520, 770], hint: 'The rectifier chip sits in the phone, between the coil and the battery.' },
+      { id: 'pcoil', name: 'Phone coil',   start: [760, 790], hint: 'The phone’s coil lies flat on the back of the phone, inside the magnet ring.' },
+      { id: 'magnets', name: 'Magnet ring', start: [250, 900], hint: 'The phone’s ring of magnets goes around its coil, at the back.' },
+      { id: 'charger', name: 'Charger', start: [700, 940], hint: 'The charger goes under the phone, coil under coil.' },
     ],
     slots: {
       battery: { x: 385, y: 159, accepts: ['battery'] },

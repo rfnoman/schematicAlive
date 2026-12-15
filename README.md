@@ -10,7 +10,7 @@ Each page: the machine's parts lie in a tray, the visitor drags them into dashed
   - The hero (exploded car) is drawn in `hero_svg.py`; each part's `data-x/data-y` is how far it flies apart, and its link is its chapter page. Animation: `assets/hero.js`. Search, filter and sort: `assets/catalog.js`. Styles: `assets/home.css`.
   - Every page gets "Build it for me" (parts go in one at a time, each with its `hint` as the caption, so write hints that teach) and "Pull it apart" (back to the tray) from `assets/engine.js`; nothing to add per page.
   - Asset links carry `?v=<hash>` (added by build_index.py), so visitors get new scripts right after a deploy. Run build_index.py after editing any asset.
-  - Deploy: commit and push to `main` (GitHub rfnoman/schematicAlive); Cloudflare redeploys schematicalive.com in about a minute.
+  - Deploy: commit and push to `main` (new or updated video pages: always, without asking) (GitHub rfnoman/schematicAlive); Cloudflare redeploys schematicalive.com in about a minute.
 - Local server: `python3 -m http.server 8642 --directory site` (usually already running at http://localhost:8642)
 
 ## Rules
@@ -33,9 +33,9 @@ For an episode folder `content/NNN-name/` (or a chapter `content/039-how-a-car-w
 ## Page anatomy (see the two reference pages)
 
 1. `<head>`: title "How X Works: build it, run it | Schematic Alive", meta description, VideoObject JSON-LD (name = YouTube title, embedUrl/contentUrl with the ID, duration). No uploadDate unless known.
-2. `<header>`: brand link `../`, `<h1>` = the video's opening title, tagline.
+2. `<header>`: `<h1>` = the video's opening title, tagline. (The glass nav above it is added by `build_index.py`.)
 3. SVG `viewBox="0 0 1000 1100"`: machine area in y 40–660, the tray `#tray` (rect y 690–1080) for the parts, `#context` (fixed drawing), `#ghosts` (empty, engine fills it), `#parts` (one `<g id>` per draggable part, **drawn around its own origin**), optional `#over` layer for see-through housings.
-4. **4–6 draggable parts**: the key parts the narration names. Each needs a `start` in the tray (not overlapping each other or the "PARTS" label at (44,726)) and a `hint` for a wrong drop. `slots`: `{ name: { x, y, accepts:[ids], mirror? } }`. Identical parts (two pads, two tie rods) share slots via `accepts`.
+4. **4–6 draggable parts**: the key parts the narration names. Each needs a `name` (shown in a small label beside the pointer on hover and while dragging, e.g. `name: 'Caliper piston'`), a `start` in the tray (not overlapping each other or the "PARTS" label at (44,726)) and a `hint` for a wrong drop. `slots`: `{ name: { x, y, accepts:[ids], mirror? } }`. Identical parts (two pads, two tie rods) share slots via `accepts`.
 5. `builtViewBox`: the viewBox once built (tray hidden), e.g. `'0 20 1000 650'`.
 6. `video: { id, start, end, poster }`: start = first step's time; end = a little before the video ends.
 7. `steps`: `{ t, name, label, caption, focus:{ key: 'red'|'gold'|'green' } }`. `focus` keys match `data-f="key"` attributes; elements to colour inside them have class `fill` (or `fluid` / `fluid-line` for liquids, which then take the colour).

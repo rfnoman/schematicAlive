@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How an Air Conditioner Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put a split air conditioner together, press Run and follow the heat: indoor coil, cross-flow fan, compressor roller, outdoor coil and expansion valve. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wisp { fill: none; stroke: var(--gray-2); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 70 12 24 12; opacity: .8; transition: stroke .3s; }
@@ -213,7 +213,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -274,12 +274,12 @@
     builtViewBox: '0 25 1000 640',
     video: { id: 'wvN5kBEjQw8', start: 9.6, end: 52.2, poster: 'poster.jpg' },
     parts: [
-      { id: 'cond',   start: [170, 905],  hint: 'The big finned coil goes in the outdoor unit, behind the fan.' },
-      { id: 'evap',   start: [430, 845],  hint: 'The bent finned coil goes inside the indoor unit, wrapped round the fan.' },
-      { id: 'xfan',   start: [420, 1018], hint: 'The long cage fan sits in the middle of the indoor unit.' },
-      { id: 'comp',   start: [620, 900],  hint: 'The compressor stands in the outdoor unit, at the end of the thick gas pipe.' },
-      { id: 'roller', start: [800, 830],  hint: 'The roller goes inside the round pump, seen from above at the top right.' },
-      { id: 'valve',  start: [800, 1015], hint: 'The valve sits on the thin liquid pipe, low in the outdoor unit.' },
+      { id: 'cond', name: 'Outdoor coil (condenser)',   start: [170, 905],  hint: 'The big finned coil goes in the outdoor unit, behind the fan.' },
+      { id: 'evap', name: 'Indoor coil (evaporator)',   start: [430, 845],  hint: 'The bent finned coil goes inside the indoor unit, wrapped round the fan.' },
+      { id: 'xfan', name: 'Indoor fan',   start: [420, 1018], hint: 'The long cage fan sits in the middle of the indoor unit.' },
+      { id: 'comp', name: 'Compressor',   start: [620, 900],  hint: 'The compressor stands in the outdoor unit, at the end of the thick gas pipe.' },
+      { id: 'roller', name: 'Compressor roller', start: [800, 830],  hint: 'The roller goes inside the round pump, seen from above at the top right.' },
+      { id: 'valve', name: 'Expansion valve',  start: [800, 1015], hint: 'The valve sits on the thin liquid pipe, low in the outdoor unit.' },
     ],
     slots: {
       evap:   { x: 370, y: 175, accepts: ['evap'] },

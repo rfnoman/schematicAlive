@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How an Air Cooler Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put an evaporative air cooler together, press Run and watch water and a fan cool the air: tank, pump, tray, honeycomb cooling pad, fan and louvres. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wisp { fill: none; stroke: var(--gray-2); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 46 20; transition: stroke .3s; }
@@ -178,7 +178,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -251,11 +251,11 @@
     builtViewBox: '0 20 1000 640',
     video: { id: 'bb9Uu0xazXI', start: 8.8, end: 40.4, poster: 'poster.jpg' },
     parts: [
-      { id: 'pad',     start: [110, 892], hint: 'The cooling pad sits at the back, right behind the back grille.' },
-      { id: 'louvres', start: [210, 890], hint: 'The louvres are the slats on the front, where the cool air comes out.' },
-      { id: 'pump',    start: [380, 870], hint: 'The pump sits on the floor of the water tank, at the bottom.' },
-      { id: 'ttray',   start: [380, 1000], hint: 'The tray sits on top of the pad, where the pipe ends.' },
-      { id: 'fan',     start: [640, 890], hint: 'The fan sits in the round shroud in the middle, its motor on the pad side.' },
+      { id: 'pad', name: 'Cooling pad',     start: [110, 892], hint: 'The cooling pad sits at the back, right behind the back grille.' },
+      { id: 'louvres', name: 'Louvres', start: [210, 890], hint: 'The louvres are the slats on the front, where the cool air comes out.' },
+      { id: 'pump', name: 'Water pump',    start: [380, 870], hint: 'The pump sits on the floor of the water tank, at the bottom.' },
+      { id: 'ttray', name: 'Water tray',   start: [380, 1000], hint: 'The tray sits on top of the pad, where the pipe ends.' },
+      { id: 'fan', name: 'Fan',     start: [640, 890], hint: 'The fan sits in the round shroud in the middle, its motor on the pad side.' },
     ],
     slots: {
       pad:     { x: 350, y: 286, accepts: ['pad'] },

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Engine Oil Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put an engine's oil system together, press Run and watch how oil protects the engine: the oil pump, the passages to the crankshaft and camshafts, the thin oil film and the drain back to the pan. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .pipe.thin { stroke-width: 15; }
@@ -176,7 +176,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -215,12 +215,12 @@
     builtViewBox: '0 40 1000 630',
     video: { id: 'GRMYF4vjGfk', start: 5.93, end: 30.9, poster: 'poster.jpg' },
     parts: [
-      { id: 'journal', start: [190, 890], hint: 'The journal turns inside the bearing in the close-up circle.' },
-      { id: 'drive',   start: [390, 800], hint: 'The oil pump’s two gears go in the pump housing on the left, side by side.' },
-      { id: 'driven',  start: [390, 970], hint: 'The oil pump’s two gears go in the pump housing on the left, side by side.' },
-      { id: 'crank',   start: [580, 890], hint: 'The crankshaft turns at the bottom of the engine, under the piston.' },
-      { id: 'camA',    start: [790, 800], hint: 'The camshafts sit at the top of the engine, over the valves.' },
-      { id: 'camB',    start: [790, 970], hint: 'The camshafts sit at the top of the engine, over the valves.' },
+      { id: 'journal', name: 'Crank journal', start: [190, 890], hint: 'The journal turns inside the bearing in the close-up circle.' },
+      { id: 'drive', name: 'Oil pump gear',   start: [390, 800], hint: 'The oil pump’s two gears go in the pump housing on the left, side by side.' },
+      { id: 'driven', name: 'Oil pump gear',  start: [390, 970], hint: 'The oil pump’s two gears go in the pump housing on the left, side by side.' },
+      { id: 'crank', name: 'Crankshaft',   start: [580, 890], hint: 'The crankshaft turns at the bottom of the engine, under the piston.' },
+      { id: 'camA', name: 'Camshaft',    start: [790, 800], hint: 'The camshafts sit at the top of the engine, over the valves.' },
+      { id: 'camB', name: 'Camshaft',    start: [790, 970], hint: 'The camshafts sit at the top of the engine, over the valves.' },
     ],
     slots: {
       drive:   { x: 170, y: 470, accepts: ['drive'] },

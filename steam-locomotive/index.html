@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a Steam Locomotive Works: build it, run it | Schematic Alive</title>
 <meta name="description" content="Put a steam locomotive together, press Run and watch fire and water pull a train: firebox, fire tubes, boiling water, regulator, slide valve, piston, rods, wheels and the chuff. With the narrated Schematic Alive video.">
-<link rel="stylesheet" href="../assets/style.css?v=104dbfe8">
+<link rel="stylesheet" href="../assets/style.css?v=7844e2d2">
 <link rel="stylesheet" href="../assets/home.css?v=df5b6900">
 <style>
   .wisp { fill: none; stroke: var(--gray-2); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 40 22; transition: stroke .3s; }
@@ -220,7 +220,7 @@
   </aside>
 </main>
 
-<script src="../assets/engine.js?v=117a9365"></script>
+<script src="../assets/engine.js?v=2dbe6b19"></script>
 <script>
 (function () {
   const svg = document.getElementById('bench');
@@ -282,12 +282,12 @@
     builtViewBox: '0 30 1000 630',
     video: { id: 'BVDiNkK-3Sg', start: 9.27, end: 52.6, poster: 'poster.jpg' },
     parts: [
-      { id: 'tubes',     start: [300, 800],  hint: 'The fire tubes run through the boiler, from the firebox to the smokebox.' },
-      { id: 'conrod',    start: [640, 790],  hint: 'The connecting rod joins the crosshead to the crank pin on the middle wheel.' },
-      { id: 'coupling',  start: [590, 900],  hint: 'The coupling rod joins the crank pins of all three driving wheels.' },
-      { id: 'piston',    start: [110, 930],  hint: 'The piston goes inside the cylinder, its rod out through the back towards the crosshead.' },
-      { id: 'crosshead', start: [420, 950],  hint: 'The crosshead slides between the slide bars, behind the cylinder.' },
-      { id: 'valve',     start: [800, 1010], hint: 'The slide valve sits in the steam chest, on top of the cylinder.' },
+      { id: 'tubes', name: 'Fire tubes',     start: [300, 800],  hint: 'The fire tubes run through the boiler, from the firebox to the smokebox.' },
+      { id: 'conrod', name: 'Connecting rod',    start: [640, 790],  hint: 'The connecting rod joins the crosshead to the crank pin on the middle wheel.' },
+      { id: 'coupling', name: 'Coupling rod',  start: [590, 900],  hint: 'The coupling rod joins the crank pins of all three driving wheels.' },
+      { id: 'piston', name: 'Piston',    start: [110, 930],  hint: 'The piston goes inside the cylinder, its rod out through the back towards the crosshead.' },
+      { id: 'crosshead', name: 'Crosshead', start: [420, 950],  hint: 'The crosshead slides between the slide bars, behind the cylinder.' },
+      { id: 'valve', name: 'Slide valve',     start: [800, 1010], hint: 'The slide valve sits in the steam chest, on top of the cylinder.' },
     ],
     slots: {
       tubes:     { x: 505, y: 335, accepts: ['tubes'] },

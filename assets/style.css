@@ -89,3 +89,11 @@ button:disabled { border-color: var(--gray-2); color: var(--gray-2); background:
 .f-red .fluid { fill: var(--red); }
 .f-red .fluid-line { stroke: var(--red); }
 .hit { fill: transparent; stroke: none; }
+
+.part-tip { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; transform: translate(14px, -130%);
+  padding: 5px 11px; border-radius: 8px; background: rgba(255,255,255,.86); border: 1.5px solid var(--ink);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font: 600 15px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); white-space: nowrap;
+  opacity: 0; transition: opacity .12s; }
+.part-tip.on { opacity: 1; }
+.part-tip.flip { transform: translate(calc(-100% - 14px), -130%); }
