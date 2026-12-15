@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>How Coffee Roasting Works: Animated, Step by Step | Schematic Alive</title>
+<meta name="description" content="Green beans go in. Brown, crackling beans come out. What happens in between? Build a drum roaster, press Run and watch them crack.">
+<link rel="canonical" href="https://schematicalive.com/coffee-roasting/">
+<meta name="robots" content="max-image-preview:large, max-video-preview:-1">
+<link rel="icon" href="../assets/logo-gear.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Schematic Alive">
+<meta property="og:title" content="How Coffee Roasting Works: build it, run it, watch it">
+<meta property="og:description" content="Green beans go in. Brown, crackling beans come out. What happens in between? Build a drum roaster, press Run and watch them crack.">
+<meta property="og:url" content="https://schematicalive.com/coffee-roasting/">
+<meta property="og:image" content="https://schematicalive.com/coffee-roasting/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://schematicalive.com/coffee-roasting/",
+   "url": "https://schematicalive.com/coffee-roasting/",
+   "name": "How Coffee Roasting Works: Animated, Step by Step | Schematic Alive",
+   "description": "Green beans go in. Brown, crackling beans come out. What happens in between? Build a drum roaster, press Run and watch them crack.",
+   "inLanguage": "en",
+   "primaryImageOfPage": "https://schematicalive.com/coffee-roasting/og.jpg",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Machines",
+      "item": "https://schematicalive.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How Coffee Roasting Works",
+      "item": "https://schematicalive.com/coffee-roasting/"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "LearningResource",
+   "name": "How Coffee Roasting Works",
+   "description": "Green coffee beans tumble in a hot, spinning drum, turn yellow then brown in the Maillard reaction, and pop open at first crack, around 200 °C. Stop soon after for a medium roast, keep going for a dark roast.",
+   "url": "https://schematicalive.com/coffee-roasting/",
+   "learningResourceType": "Interactive animation",
+   "educationalLevel": "Beginner",
+   "isAccessibleForFree": true,
+   "publisher": {
+    "@type": "Organization",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/",
+    "logo": "https://schematicalive.com/assets/logo-gear.png",
+    "sameAs": [
+     "https://www.youtube.com/@SchematicAlive"
+    ]
+   }
+  }
+ ]
+}
+</script>
+<!--/seo-->
+<link rel="stylesheet" href="../assets/style.css?v=6c968727">
+<link rel="stylesheet" href="../assets/home.css?v=68edd1a8">
+</head>
+<body>
+<!--nav--><nav class="glass-nav" aria-label="Site"><a class="home-link" href="../"><img src="../assets/logo-gear.png" alt="" width="34" height="34"><span>Schematic Alive</span></a><div class="links"><a href="../#machines">All machines</a><a class="cat" href="../?cat=cars#machines">Cars</a><a class="cat" href="../?cat=household#machines">Household</a><a class="cat" href="../?cat=gadgets#machines">Gadgets</a><a class="yt" href="https://www.youtube.com/@SchematicAlive" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#E63027" d="M9.7 15.1V8.9L15.5 12z"/></svg>YouTube</a></div></nav><!--/nav-->
+<header>
+  <h1 class="halo">Coffee Roasting</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Coffee roaster workbench: drag the parts into place">
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: drum roaster, front plate cut away ===== -->
+      <g id="context">
+        <!-- smoke from the chimney once the beans are hot -->
+        <path id="smoke" class="fluid" opacity="0" d=""/>
+        <!-- chimney -->
+        <path class="ctx" d="M150 200 V86 M174 200 V86"/>
+        <rect class="ctx" x="144" y="78" width="36" height="8" rx="2"/>
+        <path class="ctx2" d="M150 120 h24 M150 160 h24"/>
+        <circle class="ctx2" cx="156" cy="118" r="1.6"/><circle class="ctx2" cx="168" cy="118" r="1.6"/>
+
+        <!-- cabinet -->
+        <rect class="ctx" x="100" y="200" width="420" height="400" rx="8"/>
+        <path class="ctx2" d="M100 222 H520 M100 578 H520 M440 222 V578"/>
+        <!-- inlet from the hopper down into the drum -->
+        <path class="ctx" d="M276 190 V218 M304 190 V218"/>
+        <rect class="ctx2" x="268" y="196" width="44" height="6" rx="2"/>
+        <!-- front plate cut edge round the drum, with its bolt ring -->
+        <circle class="ctx2" cx="290" cy="360" r="160"/>
+        <g id="boltRing"></g>
+        <!-- corner screws -->
+        <circle class="ctx" cx="112" cy="211" r="3.5"/><circle class="ctx" cx="508" cy="211" r="3.5"/>
+        <circle class="ctx" cx="112" cy="589" r="3.5"/><circle class="ctx" cx="508" cy="589" r="3.5"/>
+        <!-- side vents and nameplate -->
+        <path class="ctx2" d="M112 250 v40 M120 250 v40 M128 250 v40 M112 430 v40 M120 430 v40 M128 430 v40"/>
+        <rect class="ctx2" x="160" y="548" width="70" height="22" rx="3"/>
+        <path class="ctx2" d="M168 556 h46 M168 563 h30"/>
+        <!-- gas line to the burner, with its valve -->
+        <path class="ctx" d="M420 552 H446 M420 544 H446"/>
+        <circle class="ctx" cx="456" cy="548" r="10"/><path class="ctx2" d="M450 548 h12"/>
+        <path class="ctx2" d="M466 548 H520"/>
+        <!-- control column: temperature gauge, knobs, switch -->
+        <circle class="ctx" cx="480" cy="250" r="30"/>
+        <g id="gaugeTicks"></g>
+        <text class="gauge-sub" x="480" y="272" style="font-size:9px">°C</text>
+        <g id="needle" data-f="gauge" transform="translate(480 250)">
+          <path class="solid fill" style="stroke-width:1.3" d="M-3 4 L0 -24 L3 4 Z"/>
+        </g>
+        <circle class="solid" cx="480" cy="250" r="3.5" style="stroke-width:1.3"/>
+        <circle class="ctx" cx="480" cy="320" r="14"/><path class="ctx2" d="M480 308 v8"/>
+        <circle class="ctx" cx="480" cy="370" r="14"/><path class="ctx2" d="M490 362 l-6 6"/>
+        <rect class="ctx" x="468" y="408" width="24" height="34" rx="4"/><path class="ctx2" d="M474 418 h12"/>
+        <!-- legs -->
+        <path class="ctx" d="M120 600 V652 M500 600 V652 M108 652 h24 M488 652 h24"/>
+
+        <!-- inset: the one bean, cut open, shown bigger -->
+        <path id="leader" class="ctx2" stroke-dasharray="6 6" d="M420 300 L640 260" opacity="0"/>
+        <g id="inset" opacity="0">
+          <circle cx="800" cy="300" r="165" fill="#fff" fill-opacity="0.92" stroke="#BFBFBF" stroke-width="2"/>
+
+          <g id="crackInset">
+            <g id="jet" data-f="steam" opacity="0"><path id="jetPath" class="fluid" d=""/></g>
+            <g id="halfL">
+              <path class="solid" d="M800 242 A120 78 0 0 0 800 398 Z"/>
+              <path class="fine" d="M712 300 q12 -6 22 2 M700 330 q14 -4 24 4 M738 372 q10 -8 22 -2 M752 262 q10 6 18 0 M724 280 q6 8 16 6"/>
+              <path class="fine" d="M800 242 Q792 270 800 296"/>
+              <g data-f="steam">
+                <ellipse id="pL0" class="fluid" cx="764" cy="300" rx="14" ry="9"/>
+                <ellipse id="pL1" class="fluid" cx="742" cy="342" rx="10" ry="7"/>
+                <ellipse id="pL2" class="fluid" cx="778" cy="356" rx="12" ry="8"/>
+              </g>
+            </g>
+            <g id="halfR">
+              <path class="solid" d="M800 242 A120 78 0 0 1 800 398 Z"/>
+              <path class="fine" d="M888 300 q-12 -6 -22 2 M900 330 q-14 -4 -24 4 M862 372 q-10 -8 -22 -2 M848 262 q-10 6 -18 0 M876 280 q-6 8 -16 6"/>
+              <g data-f="steam">
+                <ellipse id="pR0" class="fluid" cx="836" cy="300" rx="14" ry="9"/>
+                <ellipse id="pR1" class="fluid" cx="858" cy="342" rx="10" ry="7"/>
+                <ellipse id="pR2" class="fluid" cx="822" cy="356" rx="12" ry="8"/>
+              </g>
+            </g>
+            <g id="chaff">
+              <path id="ch0" class="dark" d="M-9 0 Q0 -6 9 0 Q0 -2 -9 0Z" opacity="0"/>
+              <path id="ch1" class="dark" d="M-9 0 Q0 -6 9 0 Q0 -2 -9 0Z" opacity="0"/>
+              <path id="ch2" class="dark" d="M-9 0 Q0 -6 9 0 Q0 -2 -9 0Z" opacity="0"/>
+              <path id="ch3" class="dark" d="M-9 0 Q0 -6 9 0 Q0 -2 -9 0Z" opacity="0"/>
+              <path id="ch4" class="dark" d="M-9 0 Q0 -6 9 0 Q0 -2 -9 0Z" opacity="0"/>
+            </g>
+            <text class="gauge-sub" x="800" y="430">ONE BEAN, CUT OPEN, SHOWN BIGGER</text>
+          </g>
+
+          <g id="roastInset">
+            <g id="beanM">
+              <ellipse class="dark" style="stroke-width:3" cx="0" cy="0" rx="58" ry="38"/>
+              <path class="fine" d="M-44 2 C-20 -10 20 12 44 -2"/>
+            </g>
+            <g id="beanD">
+              <ellipse style="stroke-width:3" fill="#000" stroke="#000" cx="0" cy="0" rx="58" ry="38"/>
+              <path fill="none" stroke="#fff" stroke-width="1.3" d="M-44 2 C-20 -10 20 12 44 -2"/>
+              <path id="oil" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0" d="M-36 -22 Q-16 -32 6 -30 M24 18 Q34 14 40 8"/>
+            </g>
+            <text class="gauge-sub" x="725" y="372" style="font-size:22px">medium</text>
+            <text class="gauge-sub" x="875" y="372" style="font-size:22px">dark</text>
+            <text class="gauge-sub" x="800" y="430">SHOWN BIGGER</text>
+          </g>
+        </g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <g id="drum" data-f="drum">
+          <circle class="solid fill" r="145"/>
+          <circle class="fine" r="132"/>
+          <g id="drumRivets"></g>
+          <path class="fine" d="M0 -16 V-132 M14 8 L114 66 M-14 8 L-114 66"/>
+          <path class="solid" style="stroke-width:2" d="M-8 -131 Q-12 -112 -6 -94 H6 Q4 -112 10 -131 Z"/>
+          <path class="solid" style="stroke-width:2" transform="rotate(120)" d="M-8 -131 Q-12 -112 -6 -94 H6 Q4 -112 10 -131 Z"/>
+          <path class="solid" style="stroke-width:2" transform="rotate(240)" d="M-8 -131 Q-12 -112 -6 -94 H6 Q4 -112 10 -131 Z"/>
+          <circle class="solid" r="16"/>
+          <circle class="fine" r="6"/>
+        </g>
+
+        <g id="hopper" data-f="hopper">
+          <path class="solid fill" d="M-70 -78 H70 L18 -10 V40 H-18 V-10 Z"/>
+          <g id="hopHeap">
+            <path class="fluid" d="M-56 -66 Q0 -86 56 -66 L16 -14 V8 H-16 V-14 Z"/>
+            <path class="fine" d="M-30 -66 q5 -3 10 0 M2 -72 q5 -3 10 0 M24 -64 q5 -3 10 0 M-14 -50 q5 -3 10 0 M10 -44 q5 -3 10 0 M-4 -28 q5 -3 10 0"/>
+          </g>
+          <rect class="solid" x="-74" y="-84" width="148" height="8" rx="2"/>
+          <circle class="solid" style="stroke-width:1.3" cx="-62" cy="-80" r="2.2"/><circle class="solid" style="stroke-width:1.3" cx="62" cy="-80" r="2.2"/>
+          <path class="fine" d="M-18 24 h36 M-18 32 h36"/>
+          <rect id="gate" class="solid" style="stroke-width:2" x="-26" y="8" width="52" height="8" rx="2"/>
+          <circle class="solid" style="stroke-width:1.3" id="gateKnob" cx="30" cy="12" r="4"/>
+        </g>
+
+        <g id="burner" data-f="burner">
+          <g id="flames" data-f="flames" opacity="0">
+            <path id="fl0" class="solid fill" style="stroke-width:1.5" d="M-90 -14 C-98 -20 -96 -30 -90 -40 C-84 -30 -82 -20 -90 -14Z"/>
+            <path id="fl1" class="solid fill" style="stroke-width:1.5" d="M-60 -14 C-68 -20 -66 -30 -60 -40 C-54 -30 -52 -20 -60 -14Z"/>
+            <path id="fl2" class="solid fill" style="stroke-width:1.5" d="M-30 -14 C-38 -20 -36 -30 -30 -40 C-24 -30 -22 -20 -30 -14Z"/>
+            <path id="fl3" class="solid fill" style="stroke-width:1.5" d="M0 -14 C-8 -20 -6 -30 0 -40 C6 -30 8 -20 0 -14Z"/>
+            <path id="fl4" class="solid fill" style="stroke-width:1.5" d="M30 -14 C22 -20 24 -30 30 -40 C36 -30 38 -20 30 -14Z"/>
+            <path id="fl5" class="solid fill" style="stroke-width:1.5" d="M60 -14 C52 -20 54 -30 60 -40 C66 -30 68 -20 60 -14Z"/>
+            <path id="fl6" class="solid fill" style="stroke-width:1.5" d="M90 -14 C82 -20 84 -30 90 -40 C96 -30 98 -20 90 -14Z"/>
+          </g>
+          <rect class="solid" x="-112" y="-6" width="224" height="14" rx="5"/>
+          <path class="solid" style="stroke-width:2" d="M-94 -6 V-14 H-86 V-6 M-64 -6 V-14 H-56 V-6 M-34 -6 V-14 H-26 V-6 M-4 -6 V-14 H4 V-6 M26 -6 V-14 H34 V-6 M56 -6 V-14 H64 V-6 M86 -6 V-14 H94 V-6"/>
+          <path class="fine" d="M-112 1 H112"/>
+          <rect class="solid" x="112" y="-8" width="18" height="18" rx="3"/>
+          <path class="fine" d="M118 -8 v18 M124 -8 v18"/>
+        </g>
+
+        <g id="door" data-f="door">
+          <g transform="rotate(32.6)">
+            <path class="solid fill" style="stroke-width:2" d="M4 -16 H212 V10 H4 Z"/>
+            <rect class="solid" x="4" y="10" width="210" height="8" rx="2"/>
+            <path class="fine" d="M40 -16 V18 M100 -16 V18 M160 -16 V18 M4 -2 H212"/>
+            <circle class="solid" style="stroke-width:1.3" cx="40" cy="14" r="2"/><circle class="solid" style="stroke-width:1.3" cx="100" cy="14" r="2"/><circle class="solid" style="stroke-width:1.3" cx="160" cy="14" r="2"/>
+            <g id="doorFlap">
+              <rect class="solid fill" x="-8" y="-24" width="10" height="44" rx="2"/>
+              <rect class="solid" style="stroke-width:1.5" x="-16" y="-6" width="8" height="10" rx="2"/>
+            </g>
+            <circle class="solid" style="stroke-width:1.5" cx="-3" cy="-24" r="4"/>
+          </g>
+        </g>
+
+        <g id="cooler" data-f="cooler">
+          <path class="solid" d="M-110 8 V58 M110 8 V58" style="stroke-width:5"/>
+          <path class="solid" d="M-120 58 h20 M100 58 h20" style="stroke-width:4"/>
+          <rect class="solid" x="-40" y="8" width="80" height="28" rx="4"/>
+          <path class="fine" d="M-30 16 h60 M-30 22 h60 M-30 28 h60"/>
+          <path class="fine" d="M-130 -26 Q0 -42 130 -26"/>
+          <rect class="solid" x="-4" y="-72" width="8" height="48" rx="2"/>
+          <g id="coolArm" transform="translate(0 -32)">
+            <rect class="solid" style="stroke-width:2" x="-112" y="-3" width="224" height="6" rx="2"/>
+          </g>
+          <path class="solid fill" d="M-132 -26 V2 Q0 18 132 2 V-26 Q0 -10 -132 -26 Z"/>
+          <path class="fine" d="M-100 -2 v6 M-60 2 v6 M-20 4 v6 M20 4 v6 M60 2 v6 M100 -2 v6"/>
+          <rect class="solid" x="-136" y="2" width="272" height="8" rx="3"/>
+          <circle class="solid" style="stroke-width:1.3" cx="-120" cy="6" r="2"/><circle class="solid" style="stroke-width:1.3" cx="120" cy="6" r="2"/>
+        </g>
+      </g>
+
+      <!-- beans ride on top of the drum and tray -->
+      <g id="over"><g id="beans"></g></g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/Uc4Nbr8YFjE" target="_blank" rel="noopener">Watch on YouTube: Medium vs Dark Roast, Explained</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<!--explain--><section class="explain" data-name="Medium vs Dark Roast, Explained" data-duration="PT1M32S">
+  <h2>How Coffee Roasting Works, step by step</h2>
+  <p class="summary">Green coffee beans tumble in a hot, spinning drum, turn yellow then brown in the Maillard reaction, and pop open at first crack, around 200 °C. Stop soon after for a medium roast, keep going for a dark roast.</p>
+  <ol>
+    <li><b>Roasting</b> It all starts in a roaster! Green coffee beans tumble in a hot, spinning drum, so every bean heats evenly. Now watch the colour! Green turns yellow, then brown. Sugars and proteins react in the heat, and hundreds of new flavours appear. That’s the Maillard reaction!</li>
+    <li><b>First Crack</b> And then, crack! Here’s the clever part! Water inside each bean turns to steam, the pressure builds, and the bean pops open, like popcorn! That’s first crack, at around 200 °C.</li>
+    <li><b>Roast Level</b> Now the roaster decides. Stop soon after first crack, and you get a medium roast: brighter and fruitier, with more acidity. Keep going, toward second crack, and you get a dark roast: oilier, more bitter and chocolatey, with less acidity.</li>
+    <li><b>Coffee Roasting</b> Same bean, two very different cups! That’s how coffee is roasted.</li>
+  </ol>
+  <p>Build it above, press Run, and the drawing moves with the narrated video: <a href="https://www.youtube.com/shorts/Uc4Nbr8YFjE" target="_blank" rel="noopener">Medium vs Dark Roast, Explained</a>.</p>
+</section><!--/explain-->
+
+<script src="../assets/engine.js?v=c72d0005"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const lin = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  const win = (t, a, b, f = 0.4) => sm(t, a, a + f) * (1 - sm(t, b - f, b));
+  const mk = (parent, tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent.appendChild(el); return el; };
+  const rad = Math.PI / 180;
+
+  // ---- static detail built once: bolt ring, drum rivets, gauge ticks
+  for (let a = 0; a < 360; a += 30) mk($('boltRing'), 'circle', { class: 'ctx2', cx: 290 + 152 * Math.cos(a * rad), cy: 360 + 152 * Math.sin(a * rad), r: 2.5 });
+  for (let a = 0; a < 360; a += 20) mk($('drumRivets'), 'circle', { class: 'fine', cx: 139 * Math.cos(a * rad), cy: 139 * Math.sin(a * rad), r: 2 });
+  for (let T = 0; T <= 250; T += 25) {
+    const a = (-135 + 270 * T / 250 - 90) * rad, r0 = T % 50 ? 24 : 21;
+    mk($('gaugeTicks'), 'path', { class: T === 200 ? 'fine' : 'ctx2', style: 'stroke-width:1.5', d: `M${480 + r0 * Math.cos(a)} ${250 + r0 * Math.sin(a)} L${480 + 27 * Math.cos(a)} ${250 + 27 * Math.sin(a)}` });
+  }
+  { const a = (-135 + 270 * 200 / 250 - 90) * rad; const tx = mk($('gaugeTicks'), 'text', { class: 'gauge-sub', x: 480 + 14 * Math.cos(a), y: 253 + 14 * Math.sin(a), style: 'font-size:8px' }); tx.textContent = '200'; }
+
+  // ---- the beans: oval with a centre crease
+  const N = 28, beans = [];
+  for (let i = 0; i < N; i++) {
+    const g = mk($('beans'), 'g', { opacity: 0 });
+    const e = mk(g, 'ellipse', { rx: 9, ry: 6, stroke: '#000', 'stroke-width': 1.3 });
+    mk(g, 'path', { class: 'fine', d: 'M-6 0.5 C-2 -2 2 2.5 6 -0.5' });
+    beans.push({ g, e });
+  }
+  const C = [290, 360];
+  const hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+  const mix = (a, b, k) => { const A = hex(a), B = hex(b); return 'rgb(' + A.map((v, j) => Math.round(v + (B[j] - v) * k)).join(',') + ')'; };
+  function beanColour(t) {
+    if (t < 23.7) return '#1F9D4C';                                     // green
+    if (t < 25.2) return mix('#1F9D4C', '#D4A017', lin(t, 23.7, 25.0));  // turns yellow
+    if (t < 62.6) return mix('#D4A017', '#6E6E6E', lin(t, 25.2, 26.7));  // then brown (medium)
+    return mix('#6E6E6E', '#1E1E1E', lin(t, 62.6, 68.0));               // toward dark roast
+  }
+  // tumbling: carried up the rising side of the clockwise drum, then they fall back across it
+  const P = 2.35, RIDE = 0.745;
+  function tumble(i, t) {
+    const ph = ((t / P + i * 0.381966) % 1 + 1) % 1;
+    const r = 122 - (i % 3) * 14, a0 = 50 + (i % 4) * 7, a1 = 192 - (i % 3) * 10;
+    const pt = (a) => [C[0] + r * Math.cos(a * rad), C[1] + r * Math.sin(a * rad)];
+    if (ph < RIDE) { const a = a0 + (a1 - a0) * ph / RIDE; const p = pt(a); return [p[0], p[1], a + 90]; }
+    const u = (ph - RIDE) / (1 - RIDE), p0 = pt(a1), p1 = pt(a0);
+    return [p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u * u, a1 + 90 + 200 * u];
+  }
+  const EXIT = [404, 449], CHUTE_END = [583, 562];
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 30 1000 645',
+    video: { id: 'Uc4Nbr8YFjE', start: 8.6, end: 79.8, poster: 'poster.jpg' },
+    parts: [
+      { id: 'drum',   name: 'Roasting drum',          start: [200, 895],  hint: 'The drum is the big turning cylinder in the middle of the roaster. It sits right above the burner, so the beans heat while they tumble.' },
+      { id: 'hopper', name: 'Hopper',                 start: [450, 800],  hint: 'The hopper is the funnel on top. Green beans wait in it, then drop through its gate down into the drum.' },
+      { id: 'burner', name: 'Gas burner',             start: [480, 1012], hint: 'The gas burner goes underneath the drum. Its flames heat the drum from below.' },
+      { id: 'door',   name: 'Door and chute',         start: [640, 772],  hint: 'The door sits at the bottom of the drum, on its right. When the roast is done it opens, and the beans slide down the chute.' },
+      { id: 'cooler', name: 'Cooling tray',           start: [800, 990],  hint: 'The cooling tray stands at the end of the chute, beside the roaster. The roasted beans land in it, and its arms stir them while they cool.' },
+    ],
+    slots: {
+      drum:   { x: 290, y: 360, accepts: ['drum'] },
+      hopper: { x: 290, y: 150, accepts: ['hopper'] },
+      burner: { x: 290, y: 548, accepts: ['burner'] },
+      door:   { x: 402, y: 452, accepts: ['door'] },
+      cooler: { x: 660, y: 600, accepts: ['cooler'] },
+    },
+    steps: [
+      { t: 8.6,   name: 'Roaster',  label: 'Roasting',    caption: 'It all starts in a roaster!', focus: {} },
+      { t: 11.0,  name: 'Drum',     label: 'Roasting',    caption: 'Green coffee beans tumble in a hot, spinning drum, so every bean heats evenly.', focus: { drum: 'red', flames: 'gold' } },
+      { t: 21.27, name: 'Colour',   label: 'Roasting',    caption: 'Now watch the colour! Green turns yellow, then brown.', focus: {} },
+      { t: 26.67, name: 'Maillard', label: 'Roasting',    caption: 'Sugars and proteins react in the heat, and hundreds of new flavours appear. That’s the Maillard reaction!', focus: { flames: 'gold' } },
+      { t: 35.27, name: 'Crack',    label: 'First Crack', caption: 'And then, crack! Here’s the clever part!', focus: {} },
+      { t: 39.9,  name: 'Steam',    label: 'First Crack', caption: 'Water inside each bean turns to steam, the pressure builds, and the bean pops open, like popcorn!', focus: { steam: 'red' } },
+      { t: 47.87, name: '200 °C', label: 'First Crack', caption: 'That’s first crack, at around 200 °C.', focus: { gauge: 'red' } },
+      { t: 52.6,  name: 'Decide',   label: 'Roast Level', caption: 'Now the roaster decides.', focus: {} },
+      { t: 55.87, name: 'Medium',   label: 'Roast Level', caption: 'Stop soon after first crack, and you get a medium roast: brighter and fruitier, with more acidity.', focus: {} },
+      { t: 62.57, name: 'Dark',     label: 'Roast Level', caption: 'Keep going, toward second crack, and you get a dark roast: oilier, more bitter and chocolatey, with less acidity.', focus: {} },
+      { t: 72.6,  name: 'Roasted',  label: 'Coffee Roasting', caption: 'Same bean, two very different cups! That’s how coffee is roasted.', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. But you can’t brew a whole bean. How does a grinder turn it into the perfect powder? Find out how a great cup of coffee is made in the full video!' },
+
+    animate(t, dt, mode) {
+      const on = mode !== 'build';
+
+      // hopper gate slides open, the beans drop into the drum
+      const gate = on ? sm(t, 9.0, 9.3) * (1 - sm(t, 11.0, 11.4)) : 0;
+      $('gate').setAttribute('transform', `translate(${40 * gate} 0)`);
+      $('gateKnob').setAttribute('transform', `translate(${40 * gate} 0)`);
+      const heap = on ? 1 - sm(t, 9.25, 10.9) : 1;
+      $('hopHeap').setAttribute('transform', `translate(0 8) scale(1 ${Math.max(0.001, heap).toFixed(3)}) translate(0 -8)`);
+
+      // drum turns clockwise the whole time it is roasting
+      if (on) cfg.moveSlot('drum', 0, 0, (80 * t) % 360);
+
+      // burner: lit for the roast, off when the beans are dropped
+      const fire = on ? sm(t, 8.7, 9.3) * (1 - sm(t, 72.6, 73.4)) : 0;
+      $('flames').setAttribute('opacity', fire > 0.01 ? 1 : 0);
+      for (let k = 0; k < 7; k++) {
+        const x = -90 + 30 * k, s = fire * (0.85 + 0.12 * Math.sin(t * 17 + k * 1.7) + 0.06 * Math.sin(t * 29 + k));
+        $('fl' + k).setAttribute('transform', `translate(${x} -14) scale(1 ${s.toFixed(3)}) translate(${-x} 14)`);
+      }
+
+      // bean temperature on the gauge: 200 °C at first crack, hotter toward a dark roast
+      let T = 20;
+      if (on) T = 30 + 170 * lin(t, 9.0, 47.9) + 10 * sm(t, 47.9, 56) + 15 * sm(t, 62.6, 70) - 120 * sm(t, 74, 79.5);
+      $('needle').setAttribute('transform', `translate(480 250) rotate(${(-135 + 270 * T / 250).toFixed(2)})`);
+
+      // smoke from the chimney once the beans are hot
+      const smoke = on ? 0.55 * sm(t, 24, 30) * (1 - sm(t, 73, 78)) : 0;
+      $('smoke').setAttribute('opacity', smoke);
+      if (smoke > 0) {
+        const w = 6 * Math.sin(t * 1.7), v = 5 * Math.sin(t * 2.3 + 1);
+        $('smoke').setAttribute('d', `M154 80 C150 66 ${146 + w} 58 ${150 + w} 48 C${154 + v} 40 ${158 + w} 36 ${164 + v} 34 C${172 + v} 40 ${174 + w} 48 ${172 + w} 56 C${170 + v} 64 172 72 170 80 Z`);
+      }
+
+      // door swings open and the beans pour down the chute into the cooling tray
+      const door = on ? sm(t, 73.1, 73.8) : 0;
+      $('doorFlap').setAttribute('transform', `rotate(${(-95 * door).toFixed(2)} -3 -24)`);
+      const arm = on ? 70 * Math.max(0, t - 73.6) : 0;
+      $('coolArm').setAttribute('transform', `translate(0 -32) scale(${Math.cos(arm * rad).toFixed(3)} 1)`);
+
+      const col = beanColour(t);
+      for (let i = 0; i < N; i++) {
+        const b = beans[i];
+        const t0 = 9.3 + i * 0.045;
+        if (!on || t < t0) { b.g.setAttribute('opacity', 0); continue; }
+        let x, y, r;
+        const td = 73.9 + i * 0.11;
+        if (t < td) {
+          [x, y, r] = tumble(i, t);
+          const k = sm(t, t0, t0 + 0.8);
+          if (k < 1) { x = 290 + (x - 290) * k; y = 216 + (y - 216) * k; }
+        } else {
+          const s = t - td, L = [572 + (i * 53) % 172, 571 + (i % 3) * 3];
+          if (s < 0.2) { const p = tumble(i, td), u = s / 0.2; x = p[0] + (EXIT[0] - p[0]) * u; y = p[1] + (EXIT[1] - p[1]) * u; r = p[2]; }
+          else if (s < 0.8) { const u = Math.pow((s - 0.2) / 0.6, 1.5); x = EXIT[0] + (CHUTE_END[0] - EXIT[0]) * u; y = EXIT[1] + (CHUTE_END[1] - EXIT[1]) * u - 6; r = 32.6 + 300 * u; }
+          else if (s < 1.3) { const u = 1 - Math.pow(1 - (s - 0.8) / 0.5, 2); x = CHUTE_END[0] + (L[0] - CHUTE_END[0]) * u; y = CHUTE_END[1] + (L[1] - CHUTE_END[1]) * u; r = 32.6 + 300 + 60 * u; }
+          else { x = L[0] + 4 * Math.sin(arm * rad + i); y = L[1]; r = 392 + i * 23 + 0.2 * arm; }
+        }
+        b.g.setAttribute('opacity', 1);
+        b.g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(r % 360).toFixed(1)})`);
+        b.e.style.fill = col;
+      }
+
+      // inset: one bean, cut open (first crack), then medium vs dark
+      const kc = on ? win(t, 35.1, 52.4, 0.4) : 0, kr = on ? win(t, 52.5, 72.3, 0.4) : 0;
+      $('inset').setAttribute('opacity', Math.max(kc, kr).toFixed(3));
+      $('leader').setAttribute('opacity', Math.max(kc, kr).toFixed(3));
+      $('crackInset').setAttribute('opacity', kc > 0.001 ? 1 : 0);
+      $('roastInset').setAttribute('opacity', kr > 0.001 ? 1 : 0);
+
+      // steam builds inside, the bean pops open, steam and chaff escape
+      const press = sm(t, 40.0, 45.0), pop = sm(t, 45.1, 45.5), vent = sm(t, 45.3, 47.3);
+      const shake = (win(t, 35.3, 36.2, 0.15) + win(t, 44.6, 45.3, 0.15)) * 2.5 * Math.sin(t * 70);
+      const open = 7 * pop - 3 * sm(t, 48, 51);
+      $('halfL').setAttribute('transform', `translate(${shake.toFixed(2)} 0) rotate(${(-open).toFixed(2)} 800 398)`);
+      $('halfR').setAttribute('transform', `translate(${shake.toFixed(2)} 0) rotate(${open.toFixed(2)} 800 398)`);
+      const grow = 0.25 + 0.95 * press - 0.75 * vent;
+      [['pL0', 14, 9], ['pL1', 10, 7], ['pL2', 12, 8], ['pR0', 14, 9], ['pR1', 10, 7], ['pR2', 12, 8]].forEach(([id, rx, ry]) => {
+        $(id).setAttribute('rx', (rx * grow).toFixed(2)); $(id).setAttribute('ry', (ry * grow).toFixed(2));
+      });
+      const jet = win(t, 45.15, 49.8, 0.3);
+      $('jet').setAttribute('opacity', jet.toFixed(3));
+      if (jet > 0) {
+        const w = 7 * Math.sin(t * 5), h = 0.4 + 0.6 * sm(t, 45.15, 45.8);
+        const top = 246 - 96 * h;
+        $('jetPath').setAttribute('d', `M792 248 C786 220 ${782 + w} 200 ${788 + w} ${(246 + top) / 2} C${792 + w} ${top + 30} ${784 + w} ${top + 14} ${800 + w} ${top} C${816 + w} ${top + 14} ${810 + w} ${top + 30} ${812 + w} ${(246 + top) / 2} C${818 + w} 200 814 220 808 248 Z`);
+      }
+      for (let k = 0; k < 5; k++) {
+        const s = t - 45.2 - k * 0.07, el = $('ch' + k);
+        if (s < 0 || s > 1.6) { el.setAttribute('opacity', 0); continue; }
+        const vx = [-80, -40, 15, 50, 85][k], vy = [-120, -160, -175, -150, -115][k];
+        const x = 800 + (k - 2) * 8 + vx * s, y = 244 + vy * s + 190 * s * s;
+        el.setAttribute('opacity', (1 - s / 1.6).toFixed(2));
+        el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(k * 50 + s * 400 * (k % 2 ? 1 : -1)).toFixed(0)})`);
+      }
+
+      // medium and dark beans turn slowly; the dark one gets an oily shine
+      const sw = 6 * Math.sin(t * 0.9);
+      $('beanM').setAttribute('transform', `translate(725 300) rotate(${(-12 + sw).toFixed(2)})`);
+      $('beanD').setAttribute('transform', `translate(875 300) rotate(${(12 - sw).toFixed(2)})`);
+      $('oil').setAttribute('opacity', on ? sm(t, 64.3, 65.3).toFixed(3) : 0);
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>

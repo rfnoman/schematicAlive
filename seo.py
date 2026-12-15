@@ -47,6 +47,10 @@ DESC = {
     "vacuum-cleaner": "A vacuum doesn't really suck up dirt: the air around it pushes it in. Build a vacuum cleaner and watch the air do the work.",
     "valves": "Each valve opens at exactly the right moment, up to 50 times a second. Build the valve train and watch the camshaft time it.",
     "washing-machine": "How does a washing machine get clothes clean? Build one part by part, press Run and watch a whole wash, step by step.",
+    "coffee-roasting": "Green beans go in. Brown, crackling beans come out. What happens in between? Build a drum roaster, press Run and watch them crack.",
+    "coffee-grinder": "A roasted bean is as hard as a pebble. So how do you crush it without ruining the flavour? Build a burr grinder and run it.",
+    "espresso-shot": "Hot water through ground coffee in just 25 seconds. So how is a great espresso made? Build the machine and pull a shot.",
+    "steam-wand": "Steam is just hot water vapour. So how does it turn cold milk into silky foam? Build a steam wand, press Run and watch.",
     "wifi-router": "A Wi-Fi router talks to your phone without a single wire. How? Build a router part by part and watch the data fly.",
     "wireless-earphones": "Wireless earphones play music with no wire at all. So how does the sound get in? Build a pair and follow the music.",
 }

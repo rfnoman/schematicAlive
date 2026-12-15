@@ -11,3 +11,4 @@ wrangler.jsonc
 node_modules
 .wrangler
 site_data.py
+no_page.txt

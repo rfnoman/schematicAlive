@@ -1,0 +1,3 @@
+# Videos on YouTube that get no page of their own (checked by tools/site_missing.py)
+gcKSmrLhywU  # How a Car Works, long video: its chapter Shorts have pages
+7TVRQF6-Vhg  # Tesla Roadster 2, long video: its chapter Shorts have pages

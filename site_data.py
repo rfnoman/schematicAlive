@@ -24,7 +24,8 @@ CATEGORY = {
                            "exhaust", "cooling", "oil", "clutch", "gearbox", "differential", "brakes", "steering",
                            "suspension", "car-together", "tesla-wall", "tesla-fly", "tesla-launch")},
     **{s: "household" for s in ("key-and-lock", "edison-bulb", "led-bulb", "air-fryer", "air-cooler",
-                                "air-conditioner", "washing-machine", "fridge", "vacuum-cleaner", "lighter")},
+                                "air-conditioner", "washing-machine", "fridge", "vacuum-cleaner", "lighter",
+                                "coffee-roasting", "coffee-grinder", "espresso-shot", "steam-wand")},
     **{s: "gadgets" for s in ("magsafe-charging", "wifi-router", "wireless-earphones", "headphone-dac",
                               "microphone-adc", "smart-glasses", "foldable-screen", "solid-state-battery",
                               "hearing-aid", "automatic-watch")},
@@ -49,4 +50,6 @@ RELEASES = {
     "HIrrNAzf0Cs": "2026-12-20T23:00", "BAjrADk4FZg": "2026-12-21T23:00", "dtzlHWxQyWI": "2026-12-22T23:00",
     "VEYA_lGR-OU": "2026-12-23T23:00", "VYDLCWLdvbY": "2026-12-24T23:00", "DTzMLEpZgF8": "2026-12-25T23:00",
     "Zc_oEjiVLF8": "2026-12-26T23:00", "gJmNobIluU8": "2026-12-27T23:00",
+    "Uc4Nbr8YFjE": "2026-12-29T23:00", "UiiHi4G1iGg": "2026-12-30T23:00", "12YXA8T01Fs": "2026-12-31T23:00",
+    "jK1PZgDQrBw": "2027-01-01T23:00",
 }

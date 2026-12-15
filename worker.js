@@ -10,10 +10,13 @@ const RELEASE = {
  "car-intro": "2026-11-29T23:30:00+06:00",
  "car-together": "2026-12-16T23:00:00+06:00",
  "clutch": "2026-12-10T23:00:00+06:00",
+ "coffee-grinder": "2026-12-30T23:00:00+06:00",
+ "coffee-roasting": "2026-12-29T23:00:00+06:00",
  "cooling": "2026-12-07T23:00:00+06:00",
  "differential": "2026-12-12T23:00:00+06:00",
  "edison-bulb": "2026-12-25T23:00:00+06:00",
  "engine": "2026-12-01T23:00:00+06:00",
+ "espresso-shot": "2026-12-31T23:00:00+06:00",
  "exhaust": "2026-12-18T23:00:00+06:00",
  "foldable-screen": "2026-12-22T23:00:00+06:00",
  "fridge": "2026-11-26T12:01:00+06:00",
@@ -33,6 +36,7 @@ const RELEASE = {
  "solid-state-battery": "2026-12-23T23:00:00+06:00",
  "starting": "2026-11-30T23:00:00+06:00",
  "steam-locomotive": "2026-11-25T12:05:00+06:00",
+ "steam-wand": "2027-01-01T23:00:00+06:00",
  "steering": "2026-12-14T23:00:00+06:00",
  "suspension": "2026-12-15T23:00:00+06:00",
  "tesla-fly": "2026-12-06T23:00:00+06:00",
@@ -45,7 +49,7 @@ const RELEASE = {
  "wifi-router": "2026-11-28T23:00:00+06:00",
  "wireless-earphones": "2026-11-26T12:00:00+06:00"
 };
-const TITLE = {"air-conditioner": "Air Conditioner", "air-cooler": "Air Cooler", "air-fryer": "Air Fryer", "automatic-watch": "Automatic Watch", "brakes": "Brakes", "car-intro": "How a Car Works", "car-together": "All Together", "clutch": "Clutch", "cooling": "Engine Cooling", "differential": "Differential", "edison-bulb": "Edison Bulb", "engine": "Car Engine", "exhaust": "Exhaust", "foldable-screen": "Foldable Screen", "fridge": "Fridge", "fuel-injection": "Fuel Injection", "gearbox": "Gearbox", "headphone-dac": "Headphone DAC", "hearing-aid": "Hearing Aid", "ignition": "Ignition", "key-and-lock": "Key and Lock", "led-bulb": "LED Bulb", "lighter": "Lighter", "magsafe-charging": "MagSafe Charging", "microphone-adc": "Microphone ADC", "oil": "Engine Oil", "rocket-engine": "Rocket Engine", "smart-glasses": "Smart Glasses", "solid-state-battery": "Solid-State Battery", "starting": "Starter Motor", "steam-locomotive": "Steam Locomotive", "steering": "Steering", "suspension": "Suspension", "tesla-fly": "How It Flies", "tesla-launch": "Under 1 Second", "tesla-wall": "Tesla Roadster", "turbo": "Turbocharger", "vacuum-cleaner": "Vacuum Cleaner", "valves": "Valve Timing", "washing-machine": "Washing Machine", "wifi-router": "Wi-Fi Router", "wireless-earphones": "Wireless Earphones"};
+const TITLE = {"air-conditioner": "Air Conditioner", "air-cooler": "Air Cooler", "air-fryer": "Air Fryer", "automatic-watch": "Automatic Watch", "brakes": "Brakes", "car-intro": "How a Car Works", "car-together": "All Together", "clutch": "Clutch", "coffee-grinder": "Burr Grinder", "coffee-roasting": "Coffee Roasting", "cooling": "Engine Cooling", "differential": "Differential", "edison-bulb": "Edison Bulb", "engine": "Car Engine", "espresso-shot": "Espresso Shot", "exhaust": "Exhaust", "foldable-screen": "Foldable Screen", "fridge": "Fridge", "fuel-injection": "Fuel Injection", "gearbox": "Gearbox", "headphone-dac": "Headphone DAC", "hearing-aid": "Hearing Aid", "ignition": "Ignition", "key-and-lock": "Key and Lock", "led-bulb": "LED Bulb", "lighter": "Lighter", "magsafe-charging": "MagSafe Charging", "microphone-adc": "Microphone ADC", "oil": "Engine Oil", "rocket-engine": "Rocket Engine", "smart-glasses": "Smart Glasses", "solid-state-battery": "Solid-State Battery", "starting": "Starter Motor", "steam-locomotive": "Steam Locomotive", "steam-wand": "Milk Frothing", "steering": "Steering", "suspension": "Suspension", "tesla-fly": "How It Flies", "tesla-launch": "Under 1 Second", "tesla-wall": "Tesla Roadster", "turbo": "Turbocharger", "vacuum-cleaner": "Vacuum Cleaner", "valves": "Valve Timing", "washing-machine": "Washing Machine", "wifi-router": "Wi-Fi Router", "wireless-earphones": "Wireless Earphones"};
 
 function closedPage(slug, t) {
   const day = new Date(t).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Asia/Dhaka' });

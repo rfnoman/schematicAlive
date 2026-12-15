@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>How an Espresso Machine Works: Animated, Step by Step | Schematic Alive</title>
+<meta name="description" content="Hot water through ground coffee in just 25 seconds. So how is a great espresso made? Build the machine and pull a shot.">
+<link rel="canonical" href="https://schematicalive.com/espresso-shot/">
+<meta name="robots" content="max-image-preview:large, max-video-preview:-1">
+<link rel="icon" href="../assets/logo-gear.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Schematic Alive">
+<meta property="og:title" content="How an Espresso Machine Works: build it, run it, watch it">
+<meta property="og:description" content="Hot water through ground coffee in just 25 seconds. So how is a great espresso made? Build the machine and pull a shot.">
+<meta property="og:url" content="https://schematicalive.com/espresso-shot/">
+<meta property="og:image" content="https://schematicalive.com/espresso-shot/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://schematicalive.com/espresso-shot/",
+   "url": "https://schematicalive.com/espresso-shot/",
+   "name": "How an Espresso Machine Works: Animated, Step by Step | Schematic Alive",
+   "description": "Hot water through ground coffee in just 25 seconds. So how is a great espresso made? Build the machine and pull a shot.",
+   "inLanguage": "en",
+   "primaryImageOfPage": "https://schematicalive.com/espresso-shot/og.jpg",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Machines",
+      "item": "https://schematicalive.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How an Espresso Machine Works",
+      "item": "https://schematicalive.com/espresso-shot/"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "LearningResource",
+   "name": "How an Espresso Machine Works",
+   "description": "The tamper packs 18 g of grounds into a firm puck, the portafilter locks into the group head, a thermostat holds the water at about 93 °C and a pump pushes it at about 9 bar through the shower screen. In 25 to 30 seconds out comes about 36 g of espresso with crema on top.",
+   "url": "https://schematicalive.com/espresso-shot/",
+   "learningResourceType": "Interactive animation",
+   "educationalLevel": "Beginner",
+   "isAccessibleForFree": true,
+   "publisher": {
+    "@type": "Organization",
+    "name": "Schematic Alive",
+    "url": "https://schematicalive.com/",
+    "logo": "https://schematicalive.com/assets/logo-gear.png",
+    "sameAs": [
+     "https://www.youtube.com/@SchematicAlive"
+    ]
+   }
+  }
+ ]
+}
+</script>
+<!--/seo-->
+<link rel="stylesheet" href="../assets/style.css?v=6c968727">
+<link rel="stylesheet" href="../assets/home.css?v=68edd1a8">
+<style>
+  /* espresso is darker than water when it is not in focus (focus colours still win: .f-red .fluid is more specific) */
+  .espresso { fill: #6E6E6E; }
+  .espresso-line { stroke: #6E6E6E; stroke-width: 5; }
+  .note-text { font-size: 20px; font-weight: 600; text-anchor: middle; }
+</style>
+</head>
+<body>
+<!--nav--><nav class="glass-nav" aria-label="Site"><a class="home-link" href="../"><img src="../assets/logo-gear.png" alt="" width="34" height="34"><span>Schematic Alive</span></a><div class="links"><a href="../#machines">All machines</a><a class="cat" href="../?cat=cars#machines">Cars</a><a class="cat" href="../?cat=household#machines">Household</a><a class="cat" href="../?cat=gadgets#machines">Gadgets</a><a class="yt" href="https://www.youtube.com/@SchematicAlive" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#E63027" d="M9.7 15.1V8.9L15.5 12z"/></svg>YouTube</a></div></nav><!--/nav-->
+<header>
+  <h1 class="halo">Espresso Shot</h1>
+  <p class="halo">Build it. Run it. Watch it come alive.</p>
+</header>
+
+<main>
+  <section class="bench">
+    <svg id="bench" viewBox="0 0 1000 1100" aria-label="Espresso machine workbench: drag the parts into place">
+      <!-- tray -->
+      <g id="tray">
+        <rect class="tray-box" x="20" y="690" width="960" height="390" rx="14"/>
+        <text class="tray-text" x="44" y="726">PARTS</text>
+      </g>
+
+      <!-- ===== context: machine body, tank, pipes, gauge, scale, counter ===== -->
+      <g id="context">
+        <!-- counter -->
+        <path class="ctx" d="M0 655 H1000"/>
+        <path class="ctx2" d="M20 655 l-12 12 M80 655 l-12 12 M140 655 l-12 12 M200 655 l-12 12 M260 655 l-12 12 M320 655 l-12 12 M380 655 l-12 12 M680 655 l-12 12 M740 655 l-12 12 M800 655 l-12 12 M860 655 l-12 12 M920 655 l-12 12 M980 655 l-12 12"/>
+
+        <!-- machine body (cut open) -->
+        <rect class="ctx" x="60" y="50" width="570" height="605" rx="10"/>
+        <path class="ctx2" d="M72 62 H618 M72 62 V410 M618 62 V410"/>
+        <path class="ctx2" d="M80 50 V36 H610 V50 M120 36 V50 M200 36 V50 M280 36 V50 M360 36 V50 M440 36 V50 M520 36 V50"/>
+        <circle class="ctx2" cx="76" cy="66" r="4"/><circle class="ctx2" cx="614" cy="66" r="4"/>
+        <!-- brew recess -->
+        <path class="ctx" d="M420 655 V418 Q420 410 428 410 H607 Q615 410 615 418 V655"/>
+        <path class="ctx2" d="M60 410 H420"/>
+        <!-- lower front panel -->
+        <rect class="ctx2" x="84" y="470" width="310" height="150" rx="6"/>
+        <path class="ctx2" d="M110 600 H368 M110 590 H368"/>
+        <circle class="ctx" cx="130" cy="520" r="16"/><path class="ctx2" d="M130 508 V520"/>
+        <rect class="ctx2" x="190" y="505" width="70" height="30" rx="4"/>
+        <path class="ctx2" d="M300 500 h60 M300 512 h60 M300 524 h60 M300 536 h60"/>
+        <circle class="ctx2" cx="92" cy="478" r="3"/><circle class="ctx2" cx="386" cy="478" r="3"/><circle class="ctx2" cx="92" cy="612" r="3"/><circle class="ctx2" cx="386" cy="612" r="3"/>
+        <path class="ctx" d="M80 655 v-6 h40 v6 M570 655 v-6 h40 v6"/>
+
+        <!-- water tank -->
+        <rect class="ctx" x="76" y="100" width="88" height="12" rx="3"/>
+        <rect class="ctx" x="80" y="112" width="80" height="268" rx="4"/>
+        <g data-f="water"><rect class="fluid" x="84" y="170" width="72" height="206"/></g>
+        <path class="ctx2" d="M150 140 h10 M150 190 h10 M150 240 h10 M150 290 h10 M150 340 h10"/>
+
+        <!-- pipes: tank to pump, pump to boiler, boiler to group head -->
+        <path class="pipe" d="M120 380 V400 H180"/>
+        <path class="pipe" d="M325 400 H380 V325"/>
+        <path class="pipe" d="M520 325 V410"/>
+        <g data-f="water">
+          <path class="fluid-line" d="M120 380 V400 H180"/>
+          <path class="fluid-line" d="M325 400 H380 V325"/>
+          <path class="fluid-line" d="M520 325 V410"/>
+        </g>
+        <path class="pulse wpulse" d="M120 380 V400 H180"/>
+        <path class="pulse wpulse" d="M325 400 H380 V325"/>
+        <path class="pulse wpulse" d="M520 325 V410"/>
+        <path class="fine" d="M370 360 h20 M510 360 h20"/>
+
+        <!-- pressure gauge on the pump line -->
+        <path d="M235 200 V350 H380" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="235" cy="150" r="50" fill="#fff" stroke="#000" stroke-width="3"/>
+        <circle class="ctx2" cx="235" cy="150" r="43"/>
+        <path class="fine" d="M200.4 170 l6.9 -4 M195 150 h8 M200.4 130 l6.9 4 M215 115.4 l4 6.9 M235 110 v8 M255 115.4 l-4 6.9 M269.6 130 l-6.9 4 M275 150 h-8 M269.6 170 l-6.9 -4"/>
+        <text class="gauge-sub" x="235" y="140" style="font-size:11px">BAR</text>
+        <g id="needle" data-f="needle" transform="translate(235 150) rotate(-120)">
+          <path class="solid fill" d="M-4 0 L0 -40 L4 0 Z" style="stroke-width:1.3"/>
+        </g>
+        <circle cx="235" cy="150" r="6" class="solid"/>
+        <text id="barText" x="235" y="185" style="font-size:15px;font-weight:700;text-anchor:middle">0 bar</text>
+
+        <!-- drip tray and scale -->
+        <rect class="ctx" x="430" y="641" width="175" height="14" rx="2"/>
+        <path class="ctx2" d="M445 641 v14 M465 641 v14 M485 641 v14 M505 641 v14 M525 641 v14 M545 641 v14 M565 641 v14 M585 641 v14"/>
+        <rect class="ctx" x="460" y="617" width="120" height="24" rx="4"/>
+        <text id="scaleText" x="520" y="635" style="font-size:13px;font-weight:700;text-anchor:middle">0.0 g</text>
+
+        <!-- inset: what a loose spot does (shown during the "why?" steps) -->
+        <g id="inset" opacity="0">
+          <rect class="ctx2" x="680" y="150" width="300" height="290" rx="10"/>
+          <text class="gauge-sub" x="830" y="178">LOOSE SPOT</text>
+          <path d="M724 220 L738 378 H922 L936 220 Z" fill="#fff"/>
+          <g data-f="jet"><path id="insetWater" class="fluid" d="M724 262 H936 L926.3 330 H805 Q790 350 775 330 H733.7 Z"/></g>
+          <g data-f="coffee"><path class="dark fill" d="M733.7 330 H775 Q790 350 805 330 H926.3 L922 378 H738 Z"/></g>
+          <path class="fine" d="M760 345 h10 M820 350 h14 M860 342 h12 M890 360 h10 M752 364 h12 M850 368 h12"/>
+          <ellipse id="washed" cx="792" cy="358" rx="4" ry="20" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <g data-f="jet"><path id="chan" class="fluid-line" d="M792 340 Q786 352 794 364 Q798 372 792 386 V432" style="stroke-width:7" opacity="0"/></g>
+          <path class="solid" d="M712 220 L726 380 Q728 392 740 392 H920 Q932 392 934 380 L948 220 H936 L922 378 H738 L724 220 Z"/>
+        </g>
+        <!-- inset: the cup close up, for the crema step -->
+        <g id="cupInset" opacity="0">
+          <rect class="ctx2" x="680" y="150" width="300" height="290" rx="10"/>
+          <path class="solid" d="M940 250 Q978 246 976 290 Q974 332 930 334 L932 318 Q960 316 961 290 Q962 262 938 264 Z"/>
+          <path class="solid" d="M716 226 H944 L922 392 Q918 406 902 406 H758 Q742 406 738 392 Z"/>
+          <path d="M728 234 H932 L902 392 H758 Z" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <g data-f="espresso"><path class="fluid espresso" d="M746.2 330 H913.8 L902 392 H758 Z"/></g>
+          <g data-f="crema"><path class="fluid" d="M740.5 300 Q770 294 800 300 T860 300 T919.5 300 L913.8 330 H746.2 Z"/></g>
+          <path class="fine" d="M746.2 330 H913.8"/>
+          <path class="ctx2" d="M700 420 H960"/>
+        </g>
+      </g>
+
+      <g id="ghosts"></g>
+
+      <!-- ===== draggable parts, each drawn around its own origin ===== -->
+      <g id="parts">
+        <!-- brew boiler, cut open: water, heating element, thermostat -->
+        <g id="boiler">
+          <rect class="solid" x="-120" y="-75" width="240" height="150" rx="34"/>
+          <rect x="-108" y="-63" width="216" height="126" rx="24" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <g data-f="water"><path class="fluid" d="M-108 -48 H108 V39 Q108 63 84 63 H-84 Q-108 63 -108 39 Z"/></g>
+          <path class="fine" d="M-104 -48 q13 -5 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0"/>
+          <g data-f="element">
+            <path class="solid fill" d="M-118 26 H80 A16 16 0 0 1 80 58 H-118 V48 H80 A6 6 0 0 0 80 38 H-118 Z" style="stroke-width:2"/>
+          </g>
+          <rect class="dark" x="-132" y="22" width="14" height="40" rx="2"/>
+          <path class="fine" d="M-132 30 h-14 M-132 54 h-14"/>
+          <path class="fine" d="M-70 -75 V-63 M70 -75 V-63 M-70 63 V75 M70 63 V75"/>
+          <circle class="fine" cx="-104" cy="-60" r="3"/><circle class="fine" cx="104" cy="-60" r="3"/>
+          <circle class="fine" cx="-104" cy="60" r="3"/><circle class="fine" cx="104" cy="60" r="3"/>
+          <g data-f="thermostat">
+            <rect class="solid fill" x="50" y="-97" width="30" height="22" rx="3"/>
+            <rect class="solid fill" x="61" y="-75" width="8" height="34" rx="2" style="stroke-width:2"/>
+          </g>
+          <path id="thermoArm" class="fine" d="M56 -86 L74 -90" style="stroke-width:2"/>
+          <circle cx="56" cy="-86" r="2" fill="#000"/>
+          <path class="fine" d="M80 -86 q30 0 30 30"/>
+          <rect class="solid" x="-58" y="75" width="16" height="8" rx="1"/>
+          <rect class="solid" x="82" y="75" width="16" height="8" rx="1"/>
+          <path class="fine" d="M-100 75 v12 h40 M100 75 v12 h-40"/>
+        </g>
+
+        <!-- vibration pump -->
+        <g id="pump" data-f="pump">
+          <rect class="solid" x="-80" y="-6" width="22" height="12" rx="2"/>
+          <rect class="solid fill" x="-60" y="-24" width="105" height="48" rx="6"/>
+          <path class="fine" d="M-48 -24 v48 M-38 -24 v48 M-28 -24 v48 M-18 -24 v48 M-8 -24 v48 M2 -24 v48 M12 -24 v48 M22 -24 v48"/>
+          <rect class="solid fill" x="45" y="-16" width="12" height="32" rx="2"/>
+          <rect class="solid" x="57" y="-6" width="8" height="12" rx="1"/>
+          <path class="fine" d="M-52 24 v8 h84 v-8"/>
+          <path class="fine" d="M-30 -24 q-6 -18 -34 -20 M-20 -24 q-2 -22 -40 -28"/>
+        </g>
+
+        <!-- group head with shower screen -->
+        <g id="grouphead">
+          <g data-f="group">
+            <rect class="solid fill" x="-62" y="-40" width="124" height="10" rx="2"/>
+            <path class="solid fill" d="M-52 -30 H52 L58 10 V20 H-58 V10 Z"/>
+          </g>
+          <circle class="fine" cx="-52" cy="-35" r="3"/><circle class="fine" cx="52" cy="-35" r="3"/>
+          <rect x="-38" y="-24" width="76" height="32" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <g data-f="water"><rect class="fluid" x="-36" y="-20" width="72" height="26"/></g>
+          <path class="fine" d="M-50 -14 L-44 -14 M44 -14 L50 -14 M-54 2 h10 M44 2 h10"/>
+          <rect class="dark" x="-52" y="14" width="104" height="6"/>
+          <g data-f="screen">
+            <rect class="solid fill" x="-48" y="20" width="96" height="8" rx="1" style="stroke-width:2"/>
+          </g>
+          <path class="fine" d="M-40 22 v4 M-32 22 v4 M-24 22 v4 M-16 22 v4 M-8 22 v4 M0 22 v4 M8 22 v4 M16 22 v4 M24 22 v4 M32 22 v4 M40 22 v4"/>
+        </g>
+
+        <!-- portafilter: holder, handle, spouts, basket (cut open), grounds / puck -->
+        <g id="portafilter">
+          <g data-f="pf">
+            <path class="solid fill" d="M-56 -12 L-120 -4 L-212 16 Q-218 18 -216 24 L-214 30 Q-212 34 -206 32 L-118 12 L-54 6 Z"/>
+            <path class="solid fill" d="M-56 -25 H56 L50 22 Q46 32 34 32 H-34 Q-46 32 -50 22 Z"/>
+            <rect class="solid fill" x="-72" y="-25" width="16" height="9" rx="1" style="stroke-width:2"/>
+            <rect class="solid fill" x="56" y="-25" width="16" height="9" rx="1" style="stroke-width:2"/>
+            <rect class="solid fill" x="-18" y="32" width="36" height="8" rx="1" style="stroke-width:2"/>
+            <path class="solid fill" d="M-14 40 h8 l-1 6 h-6 Z M6 40 h8 l-1 6 h-6 Z" style="stroke-width:1.5"/>
+          </g>
+          <path class="fine" d="M-150 4 L-146 22 M-160 6 L-156 24 M-170 8 L-166 26 M-180 10 L-176 28 M-120 -4 L-118 12"/>
+          <path d="M-46 -25 L-41 20 H41 L46 -25 Z" fill="#fff"/>
+          <g data-f="coffee"><path id="grounds" class="dark fill" d="M0 0"/></g>
+          <g data-f="basket">
+            <path class="solid fill" d="M-50 -25 L-45 22 Q-44 26 -40 26 H40 Q44 26 45 22 L50 -25 H46 L41 20 H-41 L-46 -25 Z" style="stroke-width:2"/>
+          </g>
+          <path class="fine" d="M-32 23 v2 M-24 23 v2 M-16 23 v2 M-8 23 v2 M0 23 v2 M8 23 v2 M16 23 v2 M24 23 v2 M32 23 v2"/>
+        </g>
+
+        <!-- cup (cut open) -->
+        <g id="cup">
+          <path class="solid" d="M38 -24 Q62 -26 60 -10 Q58 4 36 2 L37 -4 Q52 -4 53 -11 Q54 -20 38 -18 Z"/>
+          <path class="solid" d="M-40 -32 H40 L34 8 Q32 12 26 12 H-26 Q-32 12 -34 8 Z"/>
+          <path d="M-36 -30 H36 L30 6 H-30 Z" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <g data-f="espresso"><path id="espresso" class="fluid espresso" d="M0 0"/></g>
+          <g data-f="crema"><path id="crema" class="fluid" d="M0 0"/></g>
+        </g>
+
+        <!-- tamper (origin = centre of its flat base) -->
+        <g id="tamper" data-f="tamper">
+          <path class="solid fill" d="M-40 0 V-14 Q-40 -18 -36 -18 H36 Q40 -18 40 -14 V0 Z"/>
+          <rect class="solid fill" x="-14" y="-28" width="28" height="10" rx="2"/>
+          <rect class="solid fill" x="-8" y="-62" width="16" height="34"/>
+          <path class="solid fill" d="M-8 -62 Q-26 -70 -22 -92 Q-18 -110 0 -110 Q18 -110 22 -92 Q26 -70 8 -62 Z"/>
+          <path class="fine" d="M-36 -8 H36 M-14 -96 Q0 -102 14 -96"/>
+        </g>
+      </g>
+
+      <!-- ===== in front of the parts: falling grounds, water under the screen, espresso streams, notes ===== -->
+      <g id="over">
+        <g data-f="coffee"><path id="pour" class="dark fill" d="M0 0" opacity="0"/></g>
+        <g data-f="water"><path id="screenWater" class="fluid" d="M0 0" opacity="0"/></g>
+        <g data-f="espresso">
+          <path id="s1" class="fluid-line espresso-line" d="M0 0" opacity="0"/>
+          <path id="s2" class="fluid-line espresso-line" d="M0 0" opacity="0"/>
+        </g>
+        <text id="tempText" class="gauge-text halo" x="430" y="252" opacity="0">about 93 °C</text>
+        <text id="ratioText" class="note-text halo" x="785" y="540" opacity="0">18 g in → 36 g out, 25–30 s</text>
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div id="label" class="label"></div>
+      <div id="caption" class="caption"></div>
+      <div id="hint" class="hint"></div>
+      <div class="controls">
+        <button id="run" class="primary" disabled>Run</button>
+        <button id="help">Build it for me</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div id="video" class="video"><div id="player"></div></div>
+    <a class="yt-link" href="https://www.youtube.com/shorts/12YXA8T01Fs" target="_blank" rel="noopener">Watch on YouTube: How an Espresso Shot Is Made</a>
+    <ol id="steps" class="steps"></ol>
+  </aside>
+</main>
+
+<!--explain--><section class="explain" data-name="How an Espresso Shot Is Made #howitworks #engineering #coffee" data-duration="PT2M1S">
+  <h2>How an Espresso Machine Works, step by step</h2>
+  <p class="summary">The tamper packs 18 g of grounds into a firm puck, the portafilter locks into the group head, a thermostat holds the water at about 93 °C and a pump pushes it at about 9 bar through the shower screen. In 25 to 30 seconds out comes about 36 g of espresso with crema on top.</p>
+  <ol>
+    <li><b>Dose</b> First, about 18 grams of fresh grounds go into the basket of the portafilter.</li>
+    <li><b>Tamp</b> Then the tamper presses them hard and flat, into a firm puck. Why? Water is lazy! It races through any loose spot, and the coffee there gets washed out, while the rest stays weak.</li>
+    <li><b>Group head</b> Click! The portafilter locks into the group head.</li>
+    <li><b>Boiler</b> Inside, a heater warms the water, and a thermostat holds it at about 93 °C. Too hot, and the coffee tastes bitter. Too cold, and it tastes sour!</li>
+    <li><b>Pump</b> Here’s the clever part! A pump pushes that water at about 9 bar. That’s nine times the air pressure all around you!</li>
+    <li><b>Shower screen</b> The shower screen spreads it out evenly, over the whole puck.</li>
+    <li><b>Extraction</b> And here it comes! Thick, dark espresso pours out. In about 25 to 30 seconds, 18 grams of coffee become about 36 grams of espresso.</li>
+    <li><b>Crema</b> And look at the top! That golden foam is crema: coffee oils and tiny bubbles of carbon dioxide from the fresh roast.</li>
+    <li><b>Espresso shot</b> Pressure, heat and time, all in balance. That’s how an espresso shot is made! But a latte needs one more thing. So how does steam turn cold milk into silky foam?</li>
+  </ol>
+  <p>Build it above, press Run, and the drawing moves with the narrated video: <a href="https://www.youtube.com/shorts/12YXA8T01Fs" target="_blank" rel="noopener">How an Espresso Shot Is Made #howitworks #engineering #coffee</a>.</p>
+</section><!--/explain-->
+
+<script src="../assets/engine.js?v=c72d0005"></script>
+<script>
+(function () {
+  const svg = document.getElementById('bench');
+  const $ = (id) => document.getElementById(id);
+  const sm = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  // portafilter: sits on the counter (slot) while it is filled and tamped, then locks into the group head
+  const PF = { x: 860, y: 609 }, LOCK = { x: 520, y: 503 };
+  // basket inner wall half-width at local height y (wall runs from (46,-25) to (41,20))
+  const bw = (y) => 41 + 5 * (20 - y) / 45;
+  // cup inner wall half-width at local height y (wall runs from (36,-30) to (30,6))
+  const cw = (y) => 30 + 6 * (6 - y) / 36;
+
+  const cfg = {
+    svg,
+    builtViewBox: '0 20 1000 650',
+    video: { id: '12YXA8T01Fs', start: 9.0, end: 120.0, poster: 'poster.jpg' },
+    parts: [
+      { id: 'boiler', name: 'Boiler (heater + thermostat)', start: [180, 835], hint: 'The boiler sits high inside the machine, between the pump and the group head. Its heater warms the water; the thermostat on top holds it at about 93 °C.' },
+      { id: 'pump', name: 'Pump', start: [450, 790], hint: 'The pump sits low, between the water tank and the boiler. It pushes the water on at about 9 bar.' },
+      { id: 'grouphead', name: 'Group head + shower screen', start: [700, 800], hint: 'The group head hangs under the machine, right below the boiler pipe. The shower screen at its bottom spreads the water over the puck.' },
+      { id: 'tamper', name: 'Tamper', start: [900, 880], hint: 'The tamper waits on the counter, right beside the portafilter. It presses the grounds into a firm, flat puck.' },
+      { id: 'portafilter', name: 'Portafilter + basket', start: [520, 990], hint: 'The portafilter waits on the counter to be filled with grounds and tamped. Then it locks into the group head.' },
+      { id: 'cup', name: 'Cup', start: [180, 1010], hint: 'The cup stands on the scale on the drip tray, right under the spouts.' },
+    ],
+    slots: {
+      boiler:      { x: 430, y: 250, accepts: ['boiler'] },
+      pump:        { x: 260, y: 400, accepts: ['pump'] },
+      grouphead:   { x: 520, y: 450, accepts: ['grouphead'] },
+      tamper:      { x: 958, y: 655, accepts: ['tamper'] },
+      portafilter: { x: PF.x, y: PF.y, accepts: ['portafilter'] },
+      cup:         { x: 520, y: 605, accepts: ['cup'] },
+    },
+    steps: [
+      { t: 9.0,   name: 'Dose',          label: 'Dose',          caption: 'First, about 18 grams of fresh grounds go into the basket of the portafilter.', focus: { coffee: 'red', basket: 'gold' } },
+      { t: 17.0,  name: 'Tamp',          label: 'Tamp',          caption: 'Then the tamper presses them hard and flat, into a firm puck.', focus: { tamper: 'red', coffee: 'gold' } },
+      { t: 22.5,  name: 'Why?',          label: 'Tamp',          caption: 'Why? Water is lazy!', focus: { jet: 'green', coffee: 'gold' } },
+      { t: 26.03, name: 'Loose spot',    label: 'Tamp',          caption: 'It races through any loose spot, and the coffee there gets washed out, while the rest stays weak.', focus: { jet: 'green', coffee: 'gold' } },
+      { t: 33.37, name: 'Lock',          label: 'Group head',    caption: 'Click! The portafilter locks into the group head.', focus: { pf: 'red', basket: 'red', group: 'gold' } },
+      { t: 39.37, name: 'Heater',        label: 'Boiler',        caption: 'Inside, a heater warms the water, and a thermostat holds it at about 93 °C.', focus: { element: 'red', thermostat: 'gold', water: 'green' } },
+      { t: 46.03, name: 'Hot or cold',   label: 'Boiler',        caption: 'Too hot, and the coffee tastes bitter. Too cold, and it tastes sour!', focus: { element: 'red', thermostat: 'gold', water: 'green' } },
+      { t: 53.17, name: 'Pump',          label: 'Pump',          caption: 'Here’s the clever part! A pump pushes that water at about 9 bar.', focus: { pump: 'red', needle: 'gold', water: 'green' } },
+      { t: 58.47, name: '9 bar',         label: 'Pump',          caption: 'That’s nine times the air pressure all around you!', focus: { pump: 'red', needle: 'gold', water: 'green' } },
+      { t: 65.83, name: 'Shower screen', label: 'Shower screen', caption: 'The shower screen spreads it out evenly, over the whole puck.', focus: { screen: 'red', group: 'gold', water: 'green' } },
+      { t: 73.5,  name: 'Pour',          label: 'Extraction',    caption: 'And here it comes! Thick, dark espresso pours out.', focus: { espresso: 'red', group: 'gold', water: 'green' } },
+      { t: 78.53, name: '18 g to 36 g',  label: 'Extraction',    caption: 'In about 25 to 30 seconds, 18 grams of coffee become about 36 grams of espresso.', focus: { espresso: 'red', group: 'gold', water: 'green' } },
+      { t: 89.5,  name: 'Crema',         label: 'Crema',         caption: 'And look at the top! That golden foam is crema: coffee oils and tiny bubbles of carbon dioxide from the fresh roast.', focus: { crema: 'red' } },
+      { t: 100.5, name: 'Balance',       label: 'Espresso shot', caption: 'Pressure, heat and time, all in balance. That’s how an espresso shot is made!', focus: { espresso: 'green' } },
+      { t: 108.17, name: 'Next: milk',   label: 'Espresso shot', caption: 'But a latte needs one more thing. So how does steam turn cold milk into silky foam?', focus: {} },
+    ],
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. So how does steam turn cold milk into silky foam? Find out how a great cup of coffee is made in the full video!' },
+
+    animate(t, dt, mode) {
+      // ---- dose: grounds pour into the basket and heap up
+      const dose = sm(t, 9.4, 15.0);
+      // ---- tamp: the heap is pressed into a flat puck
+      const c = sm(t, 19.4, 21.2);
+      const level = lerp(20 - 30 * dose, 4, c);          // flat surface of the grounds (local y)
+      const dome = lerp(14 * dose, 0, c);                 // heap in the middle
+      const top = level - dome;
+      const g = $('grounds');
+      if (dose < 0.005) g.setAttribute('d', 'M0 0');
+      else g.setAttribute('d', `M-41 20 L${(-bw(level)).toFixed(1)} ${level.toFixed(1)} Q0 ${(level - 2 * dome).toFixed(1)} ${bw(level).toFixed(1)} ${level.toFixed(1)} L41 20 Z`);
+
+      // tamper: up, over, down onto the grounds, press, back to rest
+      let tdy;
+      if (t < 19.4) tdy = -130 * sm(t, 16.9, 18.0) + 60 * sm(t, 18.8, 19.4);
+      else if (t < 21.6) tdy = -46 + lerp(-24, 4, c);
+      else tdy = -42 - 88 * sm(t, 21.6, 22.4) + 130 * sm(t, 23.1, 23.8);
+      const tdx = -98 * (sm(t, 18.0, 18.8) - sm(t, 22.4, 23.1));
+      cfg.moveSlot('tamper', tdx, tdy);
+
+      // portafilter: rise, slide under the group head, click up into it
+      const ldx = (LOCK.x - PF.x) * sm(t, 33.7, 34.4);
+      const ldy = -97 * sm(t, 33.1, 33.7) + (LOCK.y - PF.y + 97) * sm(t, 34.4, 34.7);
+      cfg.moveSlot('portafilter', ldx, ldy);
+
+      // falling ribbon of grounds while dosing (only while the portafilter is on the counter)
+      const pour = $('pour');
+      const head = sm(t, 9.3, 9.9), tail = sm(t, 14.3, 14.9);
+      const bot = PF.y + top;
+      if (cfg.isPlaced('portafilter') && head > tail + 0.01) {
+        const y0 = lerp(470, bot, tail), y1 = lerp(470, bot, head);
+        pour.setAttribute('d', `M${PF.x - 4} ${y0} L${PF.x + 4} ${y0} L${PF.x + 2} ${y1} L${PF.x - 2} ${y1} Z`);
+        pour.setAttribute('opacity', 1);
+      } else pour.setAttribute('opacity', 0);
+
+      // ---- loose-spot inset
+      const inset = sm(t, 22.3, 22.9) * (1 - sm(t, 32.7, 33.2));
+      $('inset').setAttribute('opacity', inset);
+      const drain = sm(t, 26.3, 32.0);
+      const wt = lerp(262, 300, drain), xl = 724 + 14 * (wt - 220) / 158, xr = 936 - 14 * (wt - 220) / 158;
+      $('insetWater').setAttribute('d', `M${xl.toFixed(1)} ${wt.toFixed(1)} H${xr.toFixed(1)} L926.3 330 H805 Q790 350 775 330 H733.7 Z`);
+      $('chan').setAttribute('opacity', sm(t, 26.2, 26.8));
+      $('washed').setAttribute('rx', lerp(4, 16, sm(t, 29.2, 31.5)));
+
+      // ---- boiler: thermostat switches the heater on and off to hold the temperature
+      $('tempText').setAttribute('opacity', sm(t, 39.8, 40.3) * (1 - sm(t, 52.8, 53.2)));
+      const cyc = t > 41.7 && t < 53 ? Math.floor((t - 41.7) / 1.3) % 2 : 0;
+      $('thermoArm').setAttribute('d', cyc ? 'M56 -86 L74 -82' : 'M56 -86 L74 -90');
+
+      // ---- pump runs from the pump step to the end of the shot
+      const run = sm(t, 53.6, 54.2) * (1 - sm(t, 87.8, 88.4));
+      cfg.moveSlot('pump', run * 1.4 * Math.sin(t * 95), 0);
+      const bar = 9 * sm(t, 55.3, 57.6) * (1 - sm(t, 88.0, 89.5));
+      $('needle').setAttribute('transform', `translate(235 150) rotate(${-120 + bar * 20})`);
+      $('barText').textContent = Math.round(bar) + ' bar';
+      const flowOn = run > 0.5 && t > 55.3;
+      document.querySelectorAll('.wpulse').forEach((p) => {
+        p.style.opacity = flowOn ? 0.85 : 0;
+        p.style.strokeDashoffset = -((t * 90) % 144);
+      });
+
+      // ---- shower screen spreads the water over the whole puck
+      const sw = $('screenWater');
+      const spread = sm(t, 66.0, 68.5) * (1 - sm(t, 88.0, 89.5));
+      const locked = cfg.isPlaced('grouphead') && cfg.isPlaced('portafilter') && t > 34.7;
+      if (locked && spread > 0.01) {
+        const k = spread;
+        sw.setAttribute('d', `M${520 - 46 * k} 479 H${520 + 46 * k} L${520 + 42.8 * k} 506 H${520 - 42.8 * k} Z`);
+        sw.setAttribute('opacity', 1);
+      } else sw.setAttribute('opacity', 0);
+
+      // ---- extraction: two streams fill the cup; crema rides on top
+      const e = sm(t, 74.4, 87.6);
+      const Ly = 6 - 22 * e, cr = 6 * e;
+      if (e > 0.003) {
+        $('espresso').setAttribute('d', `M${-cw(Ly + cr)} ${Ly + cr} H${cw(Ly + cr)} L30 6 H-30 Z`);
+        $('crema').setAttribute('d', `M${-cw(Ly)} ${Ly} H${cw(Ly)} L${cw(Ly + cr)} ${Ly + cr} H${-cw(Ly + cr)} Z`);
+      } else { $('espresso').setAttribute('d', 'M0 0'); $('crema').setAttribute('d', 'M0 0'); }
+      const sHead = sm(t, 74.0, 74.5), sTail = sm(t, 87.6, 88.2);
+      const surf = 605 + Ly, spout = 549;
+      const showS = locked && cfg.isPlaced('cup') && sHead > sTail + 0.01;
+      [['s1', 510], ['s2', 530]].forEach(([id, x]) => {
+        const el = $(id);
+        if (!showS) { el.setAttribute('opacity', 0); return; }
+        el.setAttribute('d', `M${x} ${lerp(spout, surf, sTail)} V${lerp(spout, surf, sHead)}`);
+        el.setAttribute('opacity', 1);
+      });
+      $('cupInset').setAttribute('opacity', cfg.isPlaced('cup') ? sm(t, 89.3, 89.9) * (1 - sm(t, 100.2, 100.7)) : 0);
+      $('scaleText').textContent = (36 * e).toFixed(1) + ' g';
+      $('ratioText').setAttribute('opacity', sm(t, 74.6, 75.1) * (1 - sm(t, 89.0, 89.4)));
+    },
+  };
+  SchematicPlay.mount(cfg);
+})();
+</script>
+</body>
+</html>
