@@ -30,12 +30,19 @@
     const words = norm(state.q).split(/\s+/).filter(Boolean);
     const list = pages.filter(p => (state.cat === 'all' || p.cat === state.cat) && words.every(w => p.hay.includes(w)))
                       .sort(order[state.sort]);
-    grid.innerHTML = list.map(p => `
+    // not out yet: blurred thumbnail, no link (the page itself is closed until release)
+    grid.innerHTML = list.map(p => p.soon ? `
+      <div class="card locked" aria-label="${esc(p.title)}, coming ${fmtShort.format(p.t)}">
+        <span class="thumb"><img src="${p.slug}/poster.jpg" alt="" loading="lazy" width="270" height="480"><span class="lock">Coming ${fmtShort.format(p.t)}</span></span>
+        <span class="cat">${esc(cats[p.cat])}</span>
+        <b>${esc(p.title)}</b><span class="sub">Not out yet</span>
+        <span class="meta"><span class="soon">Coming ${fmtShort.format(p.t)}</span></span>
+      </div>` : `
       <a class="card" href="${p.slug}/">
-        <img src="${p.slug}/poster.jpg" alt="" loading="lazy" width="270" height="480">
+        <span class="thumb"><img src="${p.slug}/poster.jpg" alt="" loading="lazy" width="270" height="480"></span>
         <span class="cat">${esc(cats[p.cat])}</span>
         <b>${esc(p.title)}</b><span class="sub">${esc(p.sub)}</span>
-        <span class="meta">${p.soon ? `<span class="soon">Coming ${fmtShort.format(p.t)}</span>` : p.t ? fmt.format(p.t) : ''}</span>
+        <span class="meta">${p.t ? fmt.format(p.t) : ''}</span>
       </a>`).join('') || `<div class="empty" style="grid-column:1/-1">No machine matches “${esc(state.q)}”.<br>
         <button type="button" id="clear">Show all machines</button></div>`;
     const clear = document.getElementById('clear');

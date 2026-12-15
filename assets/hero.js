@@ -5,6 +5,18 @@
   const svg = document.getElementById('hero-car');
   if (!svg) return;
   const parts = [...svg.querySelectorAll('.hp')];
+  // chapters whose video is not out yet: name says when, no link
+  try {
+    const { pages } = JSON.parse(document.getElementById('catalog-data').textContent);
+    const day = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
+    pages.forEach(pg => {
+      const t = pg.date ? Date.parse(pg.date + ':00+06:00') : 0;
+      if (t <= Date.now()) return;
+      parts.filter(p => (p.dataset.href || '').replace(/\/$/, '') === pg.slug).forEach(p => {
+        p.dataset.soon = '1'; p.dataset.name += ` · coming ${day.format(t)}`;
+      });
+    });
+  } catch (e) { /* no catalog on this page */ }
   const linked = parts.filter(p => p.dataset.href);
   const tag = svg.getElementById ? svg.getElementById('hero-tag') : svg.querySelector('#hero-tag');
   const tagLine = tag.querySelector('.leader'), tagDot = tag.querySelector('.leader-dot');
@@ -50,7 +62,7 @@
     active = p;
     if (!p) { tag.classList.remove('show'); return; }
     p.classList.add('on');
-    tagText.textContent = p.dataset.name + (p.dataset.href ? '  →' : '');
+    tagText.textContent = p.dataset.name + (p.dataset.href && !p.dataset.soon ? '  →' : '');
     const w = tagText.getComputedTextLength() + 28;
     tagRect.setAttribute('width', w); tagRect.setAttribute('x', -w / 2); tagText.setAttribute('x', 0);
     tag.classList.add('show');
@@ -135,8 +147,8 @@
     p.addEventListener('pointerenter', enter);
     p.addEventListener('focus', enter);
     p.addEventListener('pointerleave', () => { hovering = null; });
-    p.addEventListener('click', () => { if (E > .5) location.href = p.dataset.href; else manual(1); });
-    p.addEventListener('keydown', e => { if (e.key === 'Enter') location.href = p.dataset.href; });
+    p.addEventListener('click', () => { if (E > .5) { if (!p.dataset.soon) location.href = p.dataset.href; } else manual(1); });
+    p.addEventListener('keydown', e => { if (e.key === 'Enter' && !p.dataset.soon) location.href = p.dataset.href; });
   });
   svg.addEventListener('click', e => { if (!e.target.closest('.hp[data-href]') && E < .5) manual(1); });
 

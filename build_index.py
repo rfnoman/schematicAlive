@@ -244,7 +244,10 @@ chips = (f'<button class="chip" data-cat="all" aria-pressed="true">All<span clas
 
 # static cards too (search engines and no-JS visitors see every page); the script re-renders them
 def card(p):
-    return (f'<a class="card" href="{p["slug"]}/"><img src="{p["slug"]}/poster.jpg" alt="" loading="lazy">'
+    if not released(p["date"]):     # not out yet: blurred, no link (the Worker keeps the page closed)
+        return (f'<div class="card locked"><span class="thumb"><img src="{p["slug"]}/poster.jpg" alt="" loading="lazy"></span>'
+                f'<b>{html.escape(p["title"])}</b><span class="sub">Not out yet</span></div>')
+    return (f'<a class="card" href="{p["slug"]}/"><span class="thumb"><img src="{p["slug"]}/poster.jpg" alt="" loading="lazy"></span>'
             f'<b>{html.escape(p["title"])}</b><span class="sub">{html.escape(p["sub"])}</span></a>')
 
 
@@ -256,7 +259,7 @@ home_ld = json.dumps({"@context": "https://schema.org", "@graph": [
     ORG,
     {"@type": "ItemList", "name": "How things work: interactive machines", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": f"{DOMAIN}/{p['slug']}/", "name": p["title"]}
-        for i, p in enumerate(items)]},
+        for i, p in enumerate([p for p in items if released(p["date"])])]},
 ]}, ensure_ascii=False)
 if not (SITE / "assets" / "og-home.jpg").exists():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(SITE / "assets" / "logo-sketch.png"), "-filter_complex",
@@ -340,6 +343,8 @@ def _x(t):
 
 entries = [f"  <url><loc>{DOMAIN}/</loc></url>\n"]
 for p in pages:
+    if not released(p["date"]):     # closed until its video is out
+        continue
     loc = f"{DOMAIN}/{p['slug']}/"
     vid_xml = ""
     if released(p["date"]):
@@ -356,3 +361,41 @@ for p in pages:
 urls = entries
 (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
 print(f"sitemap: {len(urls)} urls")
+
+
+# ---- Cloudflare Worker: pages stay closed (404 "not out yet") until their video's release time ----
+closed = {p["slug"]: p["date"] + ":00+06:00" for p in pages if p["date"] and not released(p["date"])}
+upcoming = {p["slug"]: p["date"] + ":00+06:00" for p in pages if p["date"]}
+WORKER = """// Written by build_index.py: do not edit by hand.
+// Each page opens at its YouTube release time (GMT+6). Before that the page and its files answer 404,
+// except poster.jpg, which the home page shows blurred.
+const RELEASE = %s;
+const TITLE = %s;
+
+function closedPage(slug, t) {
+  const day = new Date(t).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Asia/Dhaka' });
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Coming soon | Schematic Alive</title><link rel="icon" href="/assets/logo-gear.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#000;
+background:#fff linear-gradient(rgba(191,191,191,.45) 2px,transparent 2px) 0 0/270px 270px,linear-gradient(90deg,rgba(191,191,191,.45) 2px,transparent 2px) 0 0/270px 270px,
+linear-gradient(rgba(191,191,191,.2) 1px,transparent 1px) 0 0/54px 54px,linear-gradient(90deg,rgba(191,191,191,.2) 1px,transparent 1px) 0 0/54px 54px}
+main{text-align:center;padding:24px;max-width:560px}img{width:64px}h1{font-size:40px;margin:12px 0 8px}p{font-size:20px;line-height:1.4}
+a{display:inline-block;margin-top:12px;padding:12px 20px;border:2px solid #000;border-radius:10px;color:#000;font-weight:700;text-decoration:none}</style></head>
+<body><main><img src="/assets/logo-gear.png" alt=""><h1>Not out yet</h1><p>${TITLE[slug] || 'This machine'} comes out on ${day}. Come back then to build it and run it.</p>
+<a href="/#machines">See the machines that are out</a></main></body></html>`;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const m = url.pathname.match(/^\\/([a-z0-9-]+)(\\/|$)/);
+    if (m && RELEASE[m[1]] && Date.now() < Date.parse(RELEASE[m[1]]) && !url.pathname.endsWith('/poster.jpg')) {
+      return new Response(closedPage(m[1], RELEASE[m[1]]), { status: 404,
+        headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+    }
+    return env.ASSETS.fetch(request);
+  },
+};
+""" % (json.dumps(upcoming, indent=1), json.dumps({p["slug"]: p["title"] for p in pages}, ensure_ascii=False))
+(SITE / "worker.js").write_text(WORKER, encoding="utf-8")
+print(f"worker: {len(closed)} pages closed until release")

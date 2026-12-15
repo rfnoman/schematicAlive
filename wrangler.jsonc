@@ -1,0 +1,8 @@
+// Cloudflare Worker "schematicalive": serves this folder; worker.js (written by build_index.py)
+// keeps a page closed until its video's release time.
+{
+  "name": "schematicalive",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": true }
+}

@@ -6,3 +6,7 @@ README.md
 .assetsignore
 .DS_Store
 seo.py
+worker.js
+wrangler.jsonc
+node_modules
+.wrangler
