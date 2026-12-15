@@ -4,7 +4,11 @@ Each page: the machine's parts lie in a tray, the visitor drags them into dashed
 
 - Engine (shared, do not edit when making a page): `assets/engine.js`, `assets/style.css`
 - Reference pages to copy: `brakes/index.html` (sliding parts, fluid, gauge) and `steering/index.html` (rotating parts, linkage solved per frame, turn-it-yourself interaction)
-- Home page list: `index.html`
+- Home page (`index.html`), the glass nav on every page, `sitemap.xml` and `robots.txt` are all written by `python3 build_index.py`. Don't edit them by hand.
+  - New page: add its slug to `CATEGORY` (filter group; unknown slugs fall under Other) and its YouTube ID with the Studio publish time (GMT+6) to `RELEASES` in `build_index.py`. A new filter group goes in `CATEGORIES`.
+  - Videos with a future date show "Coming <date>" on their card until that time passes; no rebuild needed.
+  - The hero (exploded car) is drawn in `hero_svg.py`; each part's `data-x/data-y` is how far it flies apart, and its link is its chapter page. Animation: `assets/hero.js`. Search, filter and sort: `assets/catalog.js`. Styles: `assets/home.css`.
+  - Deploy: commit and push to `main` (GitHub rfnoman/schematicAlive); Cloudflare redeploys schematicalive.com in about a minute.
 - Local server: `python3 -m http.server 8642 --directory site` (usually already running at http://localhost:8642)
 
 ## Rules

@@ -1,4 +1,6 @@
 build_index.py
+hero_svg.py
+__pycache__
 README.md
 .gitignore
 .assetsignore
