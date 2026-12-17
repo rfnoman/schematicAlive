@@ -284,21 +284,21 @@
 
   <aside class="side">
     <div id="video" class="video"><div id="player"></div></div>
-    <a class="yt-link" href="https://www.youtube.com/shorts/Uc4Nbr8YFjE" target="_blank" rel="noopener">Watch on YouTube: Medium vs Dark Roast, Explained</a>
+    <a class="yt-link" href="https://www.youtube.com/shorts/-Ch5e_dplW0" target="_blank" rel="noopener">Watch on YouTube: Medium vs Dark Roast, Explained</a>
     <ol id="steps" class="steps"></ol>
   </aside>
 </main>
 
-<!--explain--><section class="explain" data-name="Medium vs Dark Roast, Explained" data-duration="PT1M32S">
+<!--explain--><section class="explain" data-name="Medium vs Dark Roast, Explained" data-duration="PT1M43S">
   <h2>How Coffee Roasting Works, step by step</h2>
   <p class="summary">Green coffee beans tumble in a hot, spinning drum, turn yellow then brown in the Maillard reaction, and pop open at first crack, around 200 °C. Stop soon after for a medium roast, keep going for a dark roast.</p>
   <ol>
-    <li><b>Roasting</b> It all starts in a roaster! Green coffee beans tumble in a hot, spinning drum, so every bean heats evenly. Now watch the colour! Green turns yellow, then brown. Sugars and proteins react in the heat, and hundreds of new flavours appear. That’s the Maillard reaction!</li>
-    <li><b>First Crack</b> And then, crack! Here’s the clever part! Water inside each bean turns to steam, the pressure builds, and the bean pops open, like popcorn! That’s first crack, at around 200 °C.</li>
-    <li><b>Roast Level</b> Now the roaster decides. Stop soon after first crack, and you get a medium roast: brighter and fruitier, with more acidity. Keep going, toward second crack, and you get a dark roast: oilier, more bitter and chocolatey, with less acidity.</li>
-    <li><b>Coffee Roasting</b> Same bean, two very different cups! That’s how coffee is roasted.</li>
+    <li><b>Roasting</b> Let’s start where the flavour begins, in the roaster. Green coffee beans tumble in a hot, spinning drum. That way, every bean heats evenly. If you watch the colour, green turns yellow, and then brown. Now, let’s see what’s happening. Sugars and proteins react in the heat, and hundreds of new flavours appear. That’s the Maillard reaction!</li>
+    <li><b>First Crack</b> Then you hear a crack. Water inside each bean turns to steam, and the pressure builds. The bean pops open, just like popcorn. That’s first crack, at around 200 °C!</li>
+    <li><b>Roast Level</b> Now the roaster decides. If you stop soon after first crack, you get a medium roast. It tastes brighter and fruitier, with more acidity. If you keep going toward second crack, you get a dark roast. It tastes oilier, more bitter and chocolatey, with less acidity.</li>
+    <li><b>Coffee Roasting</b> Same bean, two very different cups. That’s how coffee is roasted!</li>
   </ol>
-  <p>Build it above, press Run, and the drawing moves with the narrated video: <a href="https://www.youtube.com/shorts/Uc4Nbr8YFjE" target="_blank" rel="noopener">Medium vs Dark Roast, Explained</a>.</p>
+  <p>Build it above, press Run, and the drawing moves with the narrated video: <a href="https://www.youtube.com/shorts/-Ch5e_dplW0" target="_blank" rel="noopener">Medium vs Dark Roast, Explained</a>.</p>
 </section><!--/explain-->
 
 <script src="../assets/engine.js?v=c72d0005"></script>
@@ -334,10 +334,10 @@
   const hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
   const mix = (a, b, k) => { const A = hex(a), B = hex(b); return 'rgb(' + A.map((v, j) => Math.round(v + (B[j] - v) * k)).join(',') + ')'; };
   function beanColour(t) {
-    if (t < 23.7) return '#1F9D4C';                                     // green
-    if (t < 25.2) return mix('#1F9D4C', '#D4A017', lin(t, 23.7, 25.0));  // turns yellow
-    if (t < 62.6) return mix('#D4A017', '#6E6E6E', lin(t, 25.2, 26.7));  // then brown (medium)
-    return mix('#6E6E6E', '#1E1E1E', lin(t, 62.6, 68.0));               // toward dark roast
+    if (t < 27.8) return '#1F9D4C';                                     // green
+    if (t < 29.85) return mix('#1F9D4C', '#D4A017', lin(t, 27.8, 29.8));  // turns yellow
+    if (t < 71.7) return mix('#D4A017', '#6E6E6E', lin(t, 29.85, 31.5));  // then brown (medium)
+    return mix('#6E6E6E', '#1E1E1E', lin(t, 71.7, 77.0));               // toward dark roast
   }
   // tumbling: carried up the rising side of the clockwise drum, then they fall back across it
   const P = 2.35, RIDE = 0.745;
@@ -354,7 +354,7 @@
   const cfg = {
     svg,
     builtViewBox: '0 30 1000 645',
-    video: { id: 'Uc4Nbr8YFjE', start: 8.6, end: 79.8, poster: 'poster.jpg' },
+    video: { id: '-Ch5e_dplW0', start: 14.23, end: 88.9, poster: 'poster.jpg' },
     parts: [
       { id: 'drum',   name: 'Roasting drum',          start: [200, 895],  hint: 'The drum is the big turning cylinder in the middle of the roaster. It sits right above the burner, so the beans heat while they tumble.' },
       { id: 'hopper', name: 'Hopper',                 start: [450, 800],  hint: 'The hopper is the funnel on top. Green beans wait in it, then drop through its gate down into the drum.' },
@@ -370,35 +370,35 @@
       cooler: { x: 660, y: 600, accepts: ['cooler'] },
     },
     steps: [
-      { t: 8.6,   name: 'Roaster',  label: 'Roasting',    caption: 'It all starts in a roaster!', focus: {} },
-      { t: 11.0,  name: 'Drum',     label: 'Roasting',    caption: 'Green coffee beans tumble in a hot, spinning drum, so every bean heats evenly.', focus: { drum: 'red', flames: 'gold' } },
-      { t: 21.27, name: 'Colour',   label: 'Roasting',    caption: 'Now watch the colour! Green turns yellow, then brown.', focus: {} },
-      { t: 26.67, name: 'Maillard', label: 'Roasting',    caption: 'Sugars and proteins react in the heat, and hundreds of new flavours appear. That’s the Maillard reaction!', focus: { flames: 'gold' } },
-      { t: 35.27, name: 'Crack',    label: 'First Crack', caption: 'And then, crack! Here’s the clever part!', focus: {} },
-      { t: 39.9,  name: 'Steam',    label: 'First Crack', caption: 'Water inside each bean turns to steam, the pressure builds, and the bean pops open, like popcorn!', focus: { steam: 'red' } },
-      { t: 47.87, name: '200 °C', label: 'First Crack', caption: 'That’s first crack, at around 200 °C.', focus: { gauge: 'red' } },
-      { t: 52.6,  name: 'Decide',   label: 'Roast Level', caption: 'Now the roaster decides.', focus: {} },
-      { t: 55.87, name: 'Medium',   label: 'Roast Level', caption: 'Stop soon after first crack, and you get a medium roast: brighter and fruitier, with more acidity.', focus: {} },
-      { t: 62.57, name: 'Dark',     label: 'Roast Level', caption: 'Keep going, toward second crack, and you get a dark roast: oilier, more bitter and chocolatey, with less acidity.', focus: {} },
-      { t: 72.6,  name: 'Roasted',  label: 'Coffee Roasting', caption: 'Same bean, two very different cups! That’s how coffee is roasted.', focus: {} },
+      { t: 14.23, name: 'Roaster',  label: 'Roasting',    caption: 'Let’s start where the flavour begins, in the roaster.', focus: {} },
+      { t: 18.17, name: 'Drum',     label: 'Roasting',    caption: 'Green coffee beans tumble in a hot, spinning drum. That way, every bean heats evenly.', focus: { drum: 'red', flames: 'gold' } },
+      { t: 26.9,  name: 'Colour',   label: 'Roasting',    caption: 'If you watch the colour, green turns yellow, and then brown.', focus: {} },
+      { t: 31.9,  name: 'Maillard', label: 'Roasting',    caption: 'Now, let’s see what’s happening. Sugars and proteins react in the heat, and hundreds of new flavours appear. That’s the Maillard reaction!', focus: { flames: 'gold' } },
+      { t: 42.63, name: 'Crack',    label: 'First Crack', caption: 'Then you hear a crack.', focus: {} },
+      { t: 45.37, name: 'Steam',    label: 'First Crack', caption: 'Water inside each bean turns to steam, and the pressure builds. The bean pops open, just like popcorn.', focus: { steam: 'red' } },
+      { t: 54.47, name: '200 °C',   label: 'First Crack', caption: 'That’s first crack, at around 200 °C!', focus: { gauge: 'red' } },
+      { t: 59.97, name: 'Decide',   label: 'Roast Level', caption: 'Now the roaster decides.', focus: {} },
+      { t: 62.8,  name: 'Medium',   label: 'Roast Level', caption: 'If you stop soon after first crack, you get a medium roast. It tastes brighter and fruitier, with more acidity.', focus: {} },
+      { t: 71.7,  name: 'Dark',     label: 'Roast Level', caption: 'If you keep going toward second crack, you get a dark roast. It tastes oilier, more bitter and chocolatey, with less acidity.', focus: {} },
+      { t: 81.73, name: 'Roasted',  label: 'Coffee Roasting', caption: 'Same bean, two very different cups. That’s how coffee is roasted!', focus: {} },
     ],
-    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. But you can’t brew a whole bean. How does a grinder turn it into the perfect powder? Find out how a great cup of coffee is made in the full video!' },
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. But you can’t brew a whole bean. So how does a grinder turn it into the perfect powder? Find out how a great cup of coffee is made, in the full video!' },
 
     animate(t, dt, mode) {
       const on = mode !== 'build';
 
       // hopper gate slides open, the beans drop into the drum
-      const gate = on ? sm(t, 9.0, 9.3) * (1 - sm(t, 11.0, 11.4)) : 0;
+      const gate = on ? sm(t, 14.67, 14.97) * (1 - sm(t, 16.67, 17.07)) : 0;
       $('gate').setAttribute('transform', `translate(${40 * gate} 0)`);
       $('gateKnob').setAttribute('transform', `translate(${40 * gate} 0)`);
-      const heap = on ? 1 - sm(t, 9.25, 10.9) : 1;
+      const heap = on ? 1 - sm(t, 14.92, 16.57) : 1;
       $('hopHeap').setAttribute('transform', `translate(0 8) scale(1 ${Math.max(0.001, heap).toFixed(3)}) translate(0 -8)`);
 
       // drum turns clockwise the whole time it is roasting
       if (on) cfg.moveSlot('drum', 0, 0, (80 * t) % 360);
 
       // burner: lit for the roast, off when the beans are dropped
-      const fire = on ? sm(t, 8.7, 9.3) * (1 - sm(t, 72.6, 73.4)) : 0;
+      const fire = on ? sm(t, 14.37, 14.97) * (1 - sm(t, 81.5, 82.3)) : 0;
       $('flames').setAttribute('opacity', fire > 0.01 ? 1 : 0);
       for (let k = 0; k < 7; k++) {
         const x = -90 + 30 * k, s = fire * (0.85 + 0.12 * Math.sin(t * 17 + k * 1.7) + 0.06 * Math.sin(t * 29 + k));
@@ -407,11 +407,11 @@
 
       // bean temperature on the gauge: 200 °C at first crack, hotter toward a dark roast
       let T = 20;
-      if (on) T = 30 + 170 * lin(t, 9.0, 47.9) + 10 * sm(t, 47.9, 56) + 15 * sm(t, 62.6, 70) - 120 * sm(t, 74, 79.5);
+      if (on) T = 30 + 170 * lin(t, 14.67, 54.47) + 10 * sm(t, 54.47, 62.8) + 15 * sm(t, 71.7, 79) - 120 * sm(t, 83.2, 88.7);
       $('needle').setAttribute('transform', `translate(480 250) rotate(${(-135 + 270 * T / 250).toFixed(2)})`);
 
       // smoke from the chimney once the beans are hot
-      const smoke = on ? 0.55 * sm(t, 24, 30) * (1 - sm(t, 73, 78)) : 0;
+      const smoke = on ? 0.55 * sm(t, 28.5, 34.5) * (1 - sm(t, 82, 87)) : 0;
       $('smoke').setAttribute('opacity', smoke);
       if (smoke > 0) {
         const w = 6 * Math.sin(t * 1.7), v = 5 * Math.sin(t * 2.3 + 1);
@@ -419,18 +419,18 @@
       }
 
       // door swings open and the beans pour down the chute into the cooling tray
-      const door = on ? sm(t, 73.1, 73.8) : 0;
+      const door = on ? sm(t, 82.0, 82.8) : 0;
       $('doorFlap').setAttribute('transform', `rotate(${(-95 * door).toFixed(2)} -3 -24)`);
-      const arm = on ? 70 * Math.max(0, t - 73.6) : 0;
+      const arm = on ? 70 * Math.max(0, t - 82.5) : 0;
       $('coolArm').setAttribute('transform', `translate(0 -32) scale(${Math.cos(arm * rad).toFixed(3)} 1)`);
 
       const col = beanColour(t);
       for (let i = 0; i < N; i++) {
         const b = beans[i];
-        const t0 = 9.3 + i * 0.045;
+        const t0 = 14.97 + i * 0.045;
         if (!on || t < t0) { b.g.setAttribute('opacity', 0); continue; }
         let x, y, r;
-        const td = 73.9 + i * 0.11;
+        const td = 82.8 + i * 0.11;
         if (t < td) {
           [x, y, r] = tumble(i, t);
           const k = sm(t, t0, t0 + 0.8);
@@ -448,31 +448,31 @@
       }
 
       // inset: one bean, cut open (first crack), then medium vs dark
-      const kc = on ? win(t, 35.1, 52.4, 0.4) : 0, kr = on ? win(t, 52.5, 72.3, 0.4) : 0;
+      const kc = on ? win(t, 42.4, 59.7, 0.4) : 0, kr = on ? win(t, 59.8, 81.5, 0.4) : 0;
       $('inset').setAttribute('opacity', Math.max(kc, kr).toFixed(3));
       $('leader').setAttribute('opacity', Math.max(kc, kr).toFixed(3));
       $('crackInset').setAttribute('opacity', kc > 0.001 ? 1 : 0);
       $('roastInset').setAttribute('opacity', kr > 0.001 ? 1 : 0);
 
       // steam builds inside, the bean pops open, steam and chaff escape
-      const press = sm(t, 40.0, 45.0), pop = sm(t, 45.1, 45.5), vent = sm(t, 45.3, 47.3);
-      const shake = (win(t, 35.3, 36.2, 0.15) + win(t, 44.6, 45.3, 0.15)) * 2.5 * Math.sin(t * 70);
-      const open = 7 * pop - 3 * sm(t, 48, 51);
+      const press = sm(t, 47.7, 51.2), pop = sm(t, 51.33, 51.73), vent = sm(t, 51.53, 53.53);
+      const shake = (win(t, 43.53, 44.43, 0.15) + win(t, 50.83, 51.53, 0.15)) * 2.5 * Math.sin(t * 70);
+      const open = 7 * pop - 3 * sm(t, 54.2, 57.2);
       $('halfL').setAttribute('transform', `translate(${shake.toFixed(2)} 0) rotate(${(-open).toFixed(2)} 800 398)`);
       $('halfR').setAttribute('transform', `translate(${shake.toFixed(2)} 0) rotate(${open.toFixed(2)} 800 398)`);
       const grow = 0.25 + 0.95 * press - 0.75 * vent;
       [['pL0', 14, 9], ['pL1', 10, 7], ['pL2', 12, 8], ['pR0', 14, 9], ['pR1', 10, 7], ['pR2', 12, 8]].forEach(([id, rx, ry]) => {
         $(id).setAttribute('rx', (rx * grow).toFixed(2)); $(id).setAttribute('ry', (ry * grow).toFixed(2));
       });
-      const jet = win(t, 45.15, 49.8, 0.3);
+      const jet = win(t, 51.38, 56.0, 0.3);
       $('jet').setAttribute('opacity', jet.toFixed(3));
       if (jet > 0) {
-        const w = 7 * Math.sin(t * 5), h = 0.4 + 0.6 * sm(t, 45.15, 45.8);
+        const w = 7 * Math.sin(t * 5), h = 0.4 + 0.6 * sm(t, 51.38, 52.03);
         const top = 246 - 96 * h;
         $('jetPath').setAttribute('d', `M792 248 C786 220 ${782 + w} 200 ${788 + w} ${(246 + top) / 2} C${792 + w} ${top + 30} ${784 + w} ${top + 14} ${800 + w} ${top} C${816 + w} ${top + 14} ${810 + w} ${top + 30} ${812 + w} ${(246 + top) / 2} C${818 + w} 200 814 220 808 248 Z`);
       }
       for (let k = 0; k < 5; k++) {
-        const s = t - 45.2 - k * 0.07, el = $('ch' + k);
+        const s = t - 51.43 - k * 0.07, el = $('ch' + k);
         if (s < 0 || s > 1.6) { el.setAttribute('opacity', 0); continue; }
         const vx = [-80, -40, 15, 50, 85][k], vy = [-120, -160, -175, -150, -115][k];
         const x = 800 + (k - 2) * 8 + vx * s, y = 244 + vy * s + 190 * s * s;
@@ -484,7 +484,7 @@
       const sw = 6 * Math.sin(t * 0.9);
       $('beanM').setAttribute('transform', `translate(725 300) rotate(${(-12 + sw).toFixed(2)})`);
       $('beanD').setAttribute('transform', `translate(875 300) rotate(${(12 - sw).toFixed(2)})`);
-      $('oil').setAttribute('opacity', on ? sm(t, 64.3, 65.3).toFixed(3) : 0);
+      $('oil').setAttribute('opacity', on ? sm(t, 75.0, 76.0).toFixed(3) : 0);
     },
   };
   SchematicPlay.mount(cfg);

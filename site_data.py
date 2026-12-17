@@ -35,7 +35,7 @@ CATEGORY = {
 # YouTube publish time (GMT+6, the channel's Studio time), read from Studio on 2026-12-15.
 # Same-day uploads keep Studio's order through the minutes.
 RELEASES = {
-    "JO3mDQUjP7U": "2026-12-28T23:00",
+    "JO3mDQUjP7U": "2027-01-01T23:00",
     "XNH3dTPAqxg": "2026-11-25T12:00", "LcvqI1PM55Y": "2026-11-25T12:01", "52zkXxgZg5w": "2026-11-25T12:02",
     "lshbeR0ziwM": "2026-11-25T12:03", "P5QlsvrbyXA": "2026-11-25T12:04", "BVDiNkK-3Sg": "2026-11-25T12:05",
     "wvN5kBEjQw8": "2026-11-25T12:06", "bb9Uu0xazXI": "2026-11-25T12:07", "gQGakfsYLQ0": "2026-11-26T12:00",
@@ -46,10 +46,10 @@ RELEASES = {
     "6oDV2I1EdjM": "2026-12-08T23:00", "GRMYF4vjGfk": "2026-12-09T23:00", "IYnsCoaR_yY": "2026-12-10T23:00",
     "7bW9lySFfNQ": "2026-12-11T23:00", "5szYLl_M6BU": "2026-12-12T23:00", "ouHLuXWisx8": "2026-12-14T00:00",
     "ynLOBmp9ovw": "2026-12-14T23:00", "xfU2CkWV8j0": "2026-12-15T23:00", "RuxpD23HR1I": "2026-12-16T23:00",
-    "MBSIssxQm-g": "2026-12-17T23:00", "kMfKCzsYfHQ": "2026-12-18T23:00", "3dJTq0A_Qpo": "2026-12-19T23:00",
-    "HIrrNAzf0Cs": "2026-12-20T23:00", "BAjrADk4FZg": "2026-12-21T23:00", "dtzlHWxQyWI": "2026-12-22T23:00",
-    "VEYA_lGR-OU": "2026-12-23T23:00", "VYDLCWLdvbY": "2026-12-24T23:00", "DTzMLEpZgF8": "2026-12-25T23:00",
-    "Zc_oEjiVLF8": "2026-12-26T23:00", "gJmNobIluU8": "2026-12-27T23:00",
-    "Uc4Nbr8YFjE": "2026-12-29T23:00", "UiiHi4G1iGg": "2026-12-30T23:00", "12YXA8T01Fs": "2026-12-31T23:00",
-    "jK1PZgDQrBw": "2027-01-01T23:00",
+    "MBSIssxQm-g": "2026-12-17T23:00", "kMfKCzsYfHQ": "2026-12-22T23:00", "3dJTq0A_Qpo": "2026-12-23T23:00",
+    "HIrrNAzf0Cs": "2026-12-24T23:00", "BAjrADk4FZg": "2026-12-25T23:00", "dtzlHWxQyWI": "2026-12-26T23:00",
+    "VEYA_lGR-OU": "2026-12-27T23:00", "VYDLCWLdvbY": "2026-12-28T23:00", "DTzMLEpZgF8": "2026-12-29T23:00",
+    "Zc_oEjiVLF8": "2026-12-30T23:00", "gJmNobIluU8": "2026-12-31T23:00",
+    "-Ch5e_dplW0": "2026-12-18T23:00", "UiiHi4G1iGg": "2026-12-19T23:00", "rtte9KwuMaA": "2026-12-20T23:00",
+    "jK1PZgDQrBw": "2026-12-21T23:00",
 }

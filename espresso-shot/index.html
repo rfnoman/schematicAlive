@@ -308,26 +308,26 @@
 
   <aside class="side">
     <div id="video" class="video"><div id="player"></div></div>
-    <a class="yt-link" href="https://www.youtube.com/shorts/12YXA8T01Fs" target="_blank" rel="noopener">Watch on YouTube: How an Espresso Shot Is Made</a>
+    <a class="yt-link" href="https://www.youtube.com/shorts/rtte9KwuMaA" target="_blank" rel="noopener">Watch on YouTube: How an Espresso Shot Is Made</a>
     <ol id="steps" class="steps"></ol>
   </aside>
 </main>
 
-<!--explain--><section class="explain" data-name="How an Espresso Shot Is Made #howitworks #engineering #coffee" data-duration="PT2M1S">
+<!--explain--><section class="explain" data-name="How an Espresso Shot Is Made #howitworks #engineering #coffee" data-duration="PT2M8S">
   <h2>How an Espresso Machine Works, step by step</h2>
   <p class="summary">The tamper packs 18 g of grounds into a firm puck, the portafilter locks into the group head, a thermostat holds the water at about 93 °C and a pump pushes it at about 9 bar through the shower screen. In 25 to 30 seconds out comes about 36 g of espresso with crema on top.</p>
   <ol>
-    <li><b>Dose</b> First, about 18 grams of fresh grounds go into the basket of the portafilter.</li>
-    <li><b>Tamp</b> Then the tamper presses them hard and flat, into a firm puck. Why? Water is lazy! It races through any loose spot, and the coffee there gets washed out, while the rest stays weak.</li>
-    <li><b>Group head</b> Click! The portafilter locks into the group head.</li>
-    <li><b>Boiler</b> Inside, a heater warms the water, and a thermostat holds it at about 93 °C. Too hot, and the coffee tastes bitter. Too cold, and it tastes sour!</li>
-    <li><b>Pump</b> Here’s the clever part! A pump pushes that water at about 9 bar. That’s nine times the air pressure all around you!</li>
-    <li><b>Shower screen</b> The shower screen spreads it out evenly, over the whole puck.</li>
-    <li><b>Extraction</b> And here it comes! Thick, dark espresso pours out. In about 25 to 30 seconds, 18 grams of coffee become about 36 grams of espresso.</li>
-    <li><b>Crema</b> And look at the top! That golden foam is crema: coffee oils and tiny bubbles of carbon dioxide from the fresh roast.</li>
+    <li><b>Dose</b> Let’s make a shot. First, about 18 grams of fresh grounds go into the basket of the portafilter.</li>
+    <li><b>Tamp</b> Then you press them hard and flat with the tamper, into a firm puck. Now, let’s see why that matters. Water is lazy, and it takes the easiest path. It races through any loose spot and washes that coffee out, while the rest stays weak.</li>
+    <li><b>Group head</b> The portafilter clicks into the group head.</li>
+    <li><b>Boiler</b> Inside, a heater warms the water, and a thermostat holds it at about 93 °C. If it’s too hot, the coffee tastes bitter. If it’s too cold, it tastes sour.</li>
+    <li><b>Pump</b> Now, let’s see what pushes the water. A pump pushes it at about 9 bar. That’s nine times the air pressure all around you!</li>
+    <li><b>Shower screen</b> The shower screen spreads the water evenly over the whole puck.</li>
+    <li><b>Extraction</b> And here it comes. Thick, dark espresso pours out. In about 25 to 30 seconds, 18 grams of coffee become about 36 grams of espresso.</li>
+    <li><b>Crema</b> If you look at the top, you see a golden foam. That’s crema! It’s made of coffee oils, and tiny bubbles of carbon dioxide from the fresh roast.</li>
     <li><b>Espresso shot</b> Pressure, heat and time, all in balance. That’s how an espresso shot is made! But a latte needs one more thing. So how does steam turn cold milk into silky foam?</li>
   </ol>
-  <p>Build it above, press Run, and the drawing moves with the narrated video: <a href="https://www.youtube.com/shorts/12YXA8T01Fs" target="_blank" rel="noopener">How an Espresso Shot Is Made #howitworks #engineering #coffee</a>.</p>
+  <p>Build it above, press Run, and the drawing moves with the narrated video: <a href="https://www.youtube.com/shorts/rtte9KwuMaA" target="_blank" rel="noopener">How an Espresso Shot Is Made #howitworks #engineering #coffee</a>.</p>
 </section><!--/explain-->
 
 <script src="../assets/engine.js?v=c72d0005"></script>
@@ -348,7 +348,7 @@
   const cfg = {
     svg,
     builtViewBox: '0 20 1000 650',
-    video: { id: '12YXA8T01Fs', start: 9.0, end: 120.0, poster: 'poster.jpg' },
+    video: { id: 'rtte9KwuMaA', start: 11.17, end: 127.5, poster: 'poster.jpg' },
     parts: [
       { id: 'boiler', name: 'Boiler (heater + thermostat)', start: [180, 835], hint: 'The boiler sits high inside the machine, between the pump and the group head. Its heater warms the water; the thermostat on top holds it at about 93 °C.' },
       { id: 'pump', name: 'Pump', start: [450, 790], hint: 'The pump sits low, between the water tank and the boiler. It pushes the water on at about 9 bar.' },
@@ -366,29 +366,30 @@
       cup:         { x: 520, y: 605, accepts: ['cup'] },
     },
     steps: [
-      { t: 9.0,   name: 'Dose',          label: 'Dose',          caption: 'First, about 18 grams of fresh grounds go into the basket of the portafilter.', focus: { coffee: 'red', basket: 'gold' } },
-      { t: 17.0,  name: 'Tamp',          label: 'Tamp',          caption: 'Then the tamper presses them hard and flat, into a firm puck.', focus: { tamper: 'red', coffee: 'gold' } },
-      { t: 22.5,  name: 'Why?',          label: 'Tamp',          caption: 'Why? Water is lazy!', focus: { jet: 'green', coffee: 'gold' } },
-      { t: 26.03, name: 'Loose spot',    label: 'Tamp',          caption: 'It races through any loose spot, and the coffee there gets washed out, while the rest stays weak.', focus: { jet: 'green', coffee: 'gold' } },
-      { t: 33.37, name: 'Lock',          label: 'Group head',    caption: 'Click! The portafilter locks into the group head.', focus: { pf: 'red', basket: 'red', group: 'gold' } },
-      { t: 39.37, name: 'Heater',        label: 'Boiler',        caption: 'Inside, a heater warms the water, and a thermostat holds it at about 93 °C.', focus: { element: 'red', thermostat: 'gold', water: 'green' } },
-      { t: 46.03, name: 'Hot or cold',   label: 'Boiler',        caption: 'Too hot, and the coffee tastes bitter. Too cold, and it tastes sour!', focus: { element: 'red', thermostat: 'gold', water: 'green' } },
-      { t: 53.17, name: 'Pump',          label: 'Pump',          caption: 'Here’s the clever part! A pump pushes that water at about 9 bar.', focus: { pump: 'red', needle: 'gold', water: 'green' } },
-      { t: 58.47, name: '9 bar',         label: 'Pump',          caption: 'That’s nine times the air pressure all around you!', focus: { pump: 'red', needle: 'gold', water: 'green' } },
-      { t: 65.83, name: 'Shower screen', label: 'Shower screen', caption: 'The shower screen spreads it out evenly, over the whole puck.', focus: { screen: 'red', group: 'gold', water: 'green' } },
-      { t: 73.5,  name: 'Pour',          label: 'Extraction',    caption: 'And here it comes! Thick, dark espresso pours out.', focus: { espresso: 'red', group: 'gold', water: 'green' } },
-      { t: 78.53, name: '18 g to 36 g',  label: 'Extraction',    caption: 'In about 25 to 30 seconds, 18 grams of coffee become about 36 grams of espresso.', focus: { espresso: 'red', group: 'gold', water: 'green' } },
-      { t: 89.5,  name: 'Crema',         label: 'Crema',         caption: 'And look at the top! That golden foam is crema: coffee oils and tiny bubbles of carbon dioxide from the fresh roast.', focus: { crema: 'red' } },
-      { t: 100.5, name: 'Balance',       label: 'Espresso shot', caption: 'Pressure, heat and time, all in balance. That’s how an espresso shot is made!', focus: { espresso: 'green' } },
-      { t: 108.17, name: 'Next: milk',   label: 'Espresso shot', caption: 'But a latte needs one more thing. So how does steam turn cold milk into silky foam?', focus: {} },
+      { t: 11.17,  name: 'Dose',          label: 'Dose',          caption: 'Let’s make a shot. First, about 18 grams of fresh grounds go into the basket of the portafilter.', focus: { coffee: 'red', basket: 'gold' } },
+      { t: 19.17,  name: 'Tamp',          label: 'Tamp',          caption: 'Then you press them hard and flat with the tamper, into a firm puck.', focus: { tamper: 'red', coffee: 'gold' } },
+      { t: 24.7,   name: 'Why?',          label: 'Tamp',          caption: 'Now, let’s see why that matters. Water is lazy, and it takes the easiest path.', focus: { jet: 'green', coffee: 'gold' } },
+      { t: 31.97,  name: 'Loose spot',    label: 'Tamp',          caption: 'It races through any loose spot and washes that coffee out, while the rest stays weak.', focus: { jet: 'green', coffee: 'gold' } },
+      { t: 38.33,  name: 'Lock',          label: 'Group head',    caption: 'The portafilter clicks into the group head.', focus: { pf: 'red', basket: 'red', group: 'gold' } },
+      { t: 44.33,  name: 'Heater',        label: 'Boiler',        caption: 'Inside, a heater warms the water, and a thermostat holds it at about 93 °C.', focus: { element: 'red', thermostat: 'gold', water: 'green' } },
+      { t: 51.37,  name: 'Hot or cold',   label: 'Boiler',        caption: 'If it’s too hot, the coffee tastes bitter. If it’s too cold, it tastes sour.', focus: { element: 'red', thermostat: 'gold', water: 'green' } },
+      { t: 58.53,  name: 'Pump',          label: 'Pump',          caption: 'Now, let’s see what pushes the water. A pump pushes it at about 9 bar.', focus: { pump: 'red', needle: 'gold', water: 'green' } },
+      { t: 64.97,  name: '9 bar',         label: 'Pump',          caption: 'That’s nine times the air pressure all around you!', focus: { pump: 'red', needle: 'gold', water: 'green' } },
+      { t: 71.2,   name: 'Shower screen', label: 'Shower screen', caption: 'The shower screen spreads the water evenly over the whole puck.', focus: { screen: 'red', group: 'gold', water: 'green' } },
+      { t: 78.87,  name: 'Pour',          label: 'Extraction',    caption: 'And here it comes. Thick, dark espresso pours out.', focus: { espresso: 'red', group: 'gold', water: 'green' } },
+      { t: 84.17,  name: '18 g to 36 g',  label: 'Extraction',    caption: 'In about 25 to 30 seconds, 18 grams of coffee become about 36 grams of espresso.', focus: { espresso: 'red', group: 'gold', water: 'green' } },
+      { t: 94.87,  name: 'Crema',         label: 'Crema',         caption: 'If you look at the top, you see a golden foam. That’s crema!', focus: { crema: 'red' } },
+      { t: 101.47, name: 'Oils + CO₂',    label: 'Crema',         caption: 'It’s made of coffee oils, and tiny bubbles of carbon dioxide from the fresh roast.', focus: { crema: 'red' } },
+      { t: 107.6,  name: 'Balance',       label: 'Espresso shot', caption: 'Pressure, heat and time, all in balance. That’s how an espresso shot is made!', focus: { espresso: 'green' } },
+      { t: 115.27, name: 'Next: milk',    label: 'Espresso shot', caption: 'But a latte needs one more thing. So how does steam turn cold milk into silky foam?', focus: {} },
     ],
-    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. So how does steam turn cold milk into silky foam? Find out how a great cup of coffee is made in the full video!' },
+    outro: { label: 'Your turn', caption: 'Press Run again or tap a step. So how does steam turn cold milk into silky foam? Find out how a great cup of coffee is made, in the full video!' },
 
     animate(t, dt, mode) {
       // ---- dose: grounds pour into the basket and heap up
-      const dose = sm(t, 9.4, 15.0);
+      const dose = sm(t, 11.6, 17.4);
       // ---- tamp: the heap is pressed into a flat puck
-      const c = sm(t, 19.4, 21.2);
+      const c = sm(t, 21.0, 22.4);
       const level = lerp(20 - 30 * dose, 4, c);          // flat surface of the grounds (local y)
       const dome = lerp(14 * dose, 0, c);                 // heap in the middle
       const top = level - dome;
@@ -398,20 +399,20 @@
 
       // tamper: up, over, down onto the grounds, press, back to rest
       let tdy;
-      if (t < 19.4) tdy = -130 * sm(t, 16.9, 18.0) + 60 * sm(t, 18.8, 19.4);
-      else if (t < 21.6) tdy = -46 + lerp(-24, 4, c);
-      else tdy = -42 - 88 * sm(t, 21.6, 22.4) + 130 * sm(t, 23.1, 23.8);
-      const tdx = -98 * (sm(t, 18.0, 18.8) - sm(t, 22.4, 23.1));
+      if (t < 21.0) tdy = -130 * sm(t, 19.2, 20.0) + 60 * sm(t, 20.5, 21.0);
+      else if (t < 22.8) tdy = -46 + lerp(-24, 4, c);
+      else tdy = -42 - 88 * sm(t, 22.8, 23.5) + 130 * sm(t, 24.1, 24.8);
+      const tdx = -98 * (sm(t, 20.0, 20.5) - sm(t, 23.5, 24.1));
       cfg.moveSlot('tamper', tdx, tdy);
 
       // portafilter: rise, slide under the group head, click up into it
-      const ldx = (LOCK.x - PF.x) * sm(t, 33.7, 34.4);
-      const ldy = -97 * sm(t, 33.1, 33.7) + (LOCK.y - PF.y + 97) * sm(t, 34.4, 34.7);
+      const ldx = (LOCK.x - PF.x) * sm(t, 38.7, 39.4);
+      const ldy = -97 * sm(t, 38.1, 38.7) + (LOCK.y - PF.y + 97) * sm(t, 39.4, 39.7);
       cfg.moveSlot('portafilter', ldx, ldy);
 
       // falling ribbon of grounds while dosing (only while the portafilter is on the counter)
       const pour = $('pour');
-      const head = sm(t, 9.3, 9.9), tail = sm(t, 14.3, 14.9);
+      const head = sm(t, 11.5, 12.1), tail = sm(t, 16.7, 17.3);
       const bot = PF.y + top;
       if (cfg.isPlaced('portafilter') && head > tail + 0.01) {
         const y0 = lerp(470, bot, tail), y1 = lerp(470, bot, head);
@@ -420,26 +421,26 @@
       } else pour.setAttribute('opacity', 0);
 
       // ---- loose-spot inset
-      const inset = sm(t, 22.3, 22.9) * (1 - sm(t, 32.7, 33.2));
+      const inset = sm(t, 24.9, 25.5) * (1 - sm(t, 37.7, 38.2));
       $('inset').setAttribute('opacity', inset);
-      const drain = sm(t, 26.3, 32.0);
+      const drain = sm(t, 28.3, 36.5);
       const wt = lerp(262, 300, drain), xl = 724 + 14 * (wt - 220) / 158, xr = 936 - 14 * (wt - 220) / 158;
       $('insetWater').setAttribute('d', `M${xl.toFixed(1)} ${wt.toFixed(1)} H${xr.toFixed(1)} L926.3 330 H805 Q790 350 775 330 H733.7 Z`);
-      $('chan').setAttribute('opacity', sm(t, 26.2, 26.8));
-      $('washed').setAttribute('rx', lerp(4, 16, sm(t, 29.2, 31.5)));
+      $('chan').setAttribute('opacity', sm(t, 27.3, 27.9));
+      $('washed').setAttribute('rx', lerp(4, 16, sm(t, 32.5, 35.5)));
 
       // ---- boiler: thermostat switches the heater on and off to hold the temperature
-      $('tempText').setAttribute('opacity', sm(t, 39.8, 40.3) * (1 - sm(t, 52.8, 53.2)));
-      const cyc = t > 41.7 && t < 53 ? Math.floor((t - 41.7) / 1.3) % 2 : 0;
+      $('tempText').setAttribute('opacity', sm(t, 44.6, 45.1) * (1 - sm(t, 58.1, 58.5)));
+      const cyc = t > 46.7 && t < 58.2 ? Math.floor((t - 46.7) / 1.3) % 2 : 0;
       $('thermoArm').setAttribute('d', cyc ? 'M56 -86 L74 -82' : 'M56 -86 L74 -90');
 
       // ---- pump runs from the pump step to the end of the shot
-      const run = sm(t, 53.6, 54.2) * (1 - sm(t, 87.8, 88.4));
+      const run = sm(t, 58.9, 59.5) * (1 - sm(t, 93.6, 94.2));
       cfg.moveSlot('pump', run * 1.4 * Math.sin(t * 95), 0);
-      const bar = 9 * sm(t, 55.3, 57.6) * (1 - sm(t, 88.0, 89.5));
+      const bar = 9 * sm(t, 61.8, 64.0) * (1 - sm(t, 93.8, 95.3));
       $('needle').setAttribute('transform', `translate(235 150) rotate(${-120 + bar * 20})`);
       $('barText').textContent = Math.round(bar) + ' bar';
-      const flowOn = run > 0.5 && t > 55.3;
+      const flowOn = run > 0.5 && t > 61.8;
       document.querySelectorAll('.wpulse').forEach((p) => {
         p.style.opacity = flowOn ? 0.85 : 0;
         p.style.strokeDashoffset = -((t * 90) % 144);
@@ -447,8 +448,8 @@
 
       // ---- shower screen spreads the water over the whole puck
       const sw = $('screenWater');
-      const spread = sm(t, 66.0, 68.5) * (1 - sm(t, 88.0, 89.5));
-      const locked = cfg.isPlaced('grouphead') && cfg.isPlaced('portafilter') && t > 34.7;
+      const spread = sm(t, 71.4, 73.9) * (1 - sm(t, 93.8, 95.3));
+      const locked = cfg.isPlaced('grouphead') && cfg.isPlaced('portafilter') && t > 39.7;
       if (locked && spread > 0.01) {
         const k = spread;
         sw.setAttribute('d', `M${520 - 46 * k} 479 H${520 + 46 * k} L${520 + 42.8 * k} 506 H${520 - 42.8 * k} Z`);
@@ -456,13 +457,13 @@
       } else sw.setAttribute('opacity', 0);
 
       // ---- extraction: two streams fill the cup; crema rides on top
-      const e = sm(t, 74.4, 87.6);
+      const e = sm(t, 79.6, 93.4);
       const Ly = 6 - 22 * e, cr = 6 * e;
       if (e > 0.003) {
         $('espresso').setAttribute('d', `M${-cw(Ly + cr)} ${Ly + cr} H${cw(Ly + cr)} L30 6 H-30 Z`);
         $('crema').setAttribute('d', `M${-cw(Ly)} ${Ly} H${cw(Ly)} L${cw(Ly + cr)} ${Ly + cr} H${-cw(Ly + cr)} Z`);
       } else { $('espresso').setAttribute('d', 'M0 0'); $('crema').setAttribute('d', 'M0 0'); }
-      const sHead = sm(t, 74.0, 74.5), sTail = sm(t, 87.6, 88.2);
+      const sHead = sm(t, 79.2, 79.7), sTail = sm(t, 93.4, 94.0);
       const surf = 605 + Ly, spout = 549;
       const showS = locked && cfg.isPlaced('cup') && sHead > sTail + 0.01;
       [['s1', 510], ['s2', 530]].forEach(([id, x]) => {
@@ -471,9 +472,9 @@
         el.setAttribute('d', `M${x} ${lerp(spout, surf, sTail)} V${lerp(spout, surf, sHead)}`);
         el.setAttribute('opacity', 1);
       });
-      $('cupInset').setAttribute('opacity', cfg.isPlaced('cup') ? sm(t, 89.3, 89.9) * (1 - sm(t, 100.2, 100.7)) : 0);
+      $('cupInset').setAttribute('opacity', cfg.isPlaced('cup') ? sm(t, 94.7, 95.3) * (1 - sm(t, 107.2, 107.7)) : 0);
       $('scaleText').textContent = (36 * e).toFixed(1) + ' g';
-      $('ratioText').setAttribute('opacity', sm(t, 74.6, 75.1) * (1 - sm(t, 89.0, 89.4)));
+      $('ratioText').setAttribute('opacity', sm(t, 80.1, 80.6) * (1 - sm(t, 94.4, 94.8)));
     },
   };
   SchematicPlay.mount(cfg);
