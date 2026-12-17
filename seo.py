@@ -59,6 +59,7 @@ DESC = {
 LONG = {
     "gcKSmrLhywU": "How a Car Works: Every System Inside, Brought to Life",
     "7TVRQF6-Vhg": "How Can a Car Hang Upside Down? Tesla Roadster Explained",
+    "z-F_GAd72sY": "From Green Bean to Latte: How Coffee Works",
 }
 
 # page slug -> the long video its Short is a chapter of
@@ -67,4 +68,5 @@ FULL = {
                                   "exhaust", "cooling", "oil", "clutch", "gearbox", "differential", "brakes",
                                   "steering", "suspension", "car-together")},
     **{s: "7TVRQF6-Vhg" for s in ("tesla-wall", "tesla-fly", "tesla-launch")},
+    **{s: "z-F_GAd72sY" for s in ("coffee-roasting", "coffee-grinder", "espresso-shot", "steam-wand")},
 }
